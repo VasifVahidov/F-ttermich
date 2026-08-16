@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-08-03T19:25:00.000Z",
+  "packs": [
+    {
+      "id": "pack.german-everyday",
+      "type": "cuisine",
+      "version": "1.0.0",
+      "title": {
+        "de": "Deutsch & Mitteleuropäisch",
+        "en": "German & Central European"
+      },
+      "description": {
+        "de": "Acht einfache Alltagsrezepte mit Kartoffelsuppe, Käsespätzle, Linseneintopf, Kartoffelpuffern und mehr.",
+        "en": "Eight easy everyday recipes including potato soup, cheese spätzle, lentil stew, potato pancakes and more."
+      },
+      "recipeCount": 8,
+      "ingredientCount": 5,
+      "templateCount": 0,
+      "ingredientKnowledgeCount": 3,
+      "tipCount": 2,
+      "searchConceptCount": 6,
+      "searchModelCount": 0,
+      "barcodeProductCount": 0,
+      "approxSizeKb": 92,
+      "minimumAppVersion": "0.1.0",
+      "manifestUrl": "embedded://pack.german-everyday/manifest.json",
+      "contentsUrl": "embedded://pack.german-everyday/contents.json",
+      "status": "available",
+      "emoji": "🇩🇪",
+      "scene": "potato",
+      "tags": [
+        "cuisine",
+        "beginner",
+        "offline",
+        "german"
+      ]
+    },
+    {
+      "id": "pack.turkish-alltag",
+      "type": "cuisine",
+      "version": "1.0.1",
+      "title": {
+        "de": "Türkische Alltagsküche",
+        "en": "Turkish everyday cooking"
+      },
+      "description": {
+        "de": "Fünf einfache Rezepte: Linsensuppe, Menemen, Kichererbsen-Reis, Cacık und Bulgur-Pilav.",
+        "en": "Five simple recipes: lentil soup, menemen, chickpea rice, cacık and bulgur pilaf."
+      },
+      "recipeCount": 5,
+      "ingredientCount": 4,
+      "approxSizeKb": 48,
+      "minimumAppVersion": "0.1.0",
+      "manifestUrl": "embedded://pack.turkish-alltag/manifest.json",
+      "contentsUrl": "embedded://pack.turkish-alltag/contents.json",
+      "status": "available",
+      "emoji": "🇹🇷",
+      "scene": "soup",
+      "tags": [
+        "cuisine",
+        "beginner",
+        "offline"
+      ],
+      "searchConceptCount": 0
+    },
+    {
+      "id": "pack.food-knowledge-starter",
+      "type": "ingredient-knowledge",
+      "version": "1.0.0",
+      "title": {
+        "de": "Lebensmittelwissen Starter",
+        "en": "Food knowledge starter"
+      },
+      "description": {
+        "de": "Vier zusätzliche Zutatenprofile plus zwei offline verfügbare Tipps und Artikel.",
+        "en": "Four additional ingredient profiles plus two offline tips and articles."
+      },
+      "recipeCount": 0,
+      "ingredientCount": 0,
+      "templateCount": 0,
+      "ingredientKnowledgeCount": 4,
+      "tipCount": 2,
+      "approxSizeKb": 32,
+      "minimumAppVersion": "0.1.0",
+      "manifestUrl": "embedded://pack.food-knowledge-starter/manifest.json",
+      "contentsUrl": "embedded://pack.food-knowledge-starter/contents.json",
+      "status": "available",
+      "emoji": "📚",
+      "scene": "herbs",
+      "tags": [
+        "knowledge",
+        "tips",
+        "offline"
+      ],
+      "searchConceptCount": 0
+    },
+    {
+      "id": "pack.smart-search-starter",
+      "type": "semantic-search",
+      "version": "1.1.0",
+      "title": {
+        "de": "Smart Search Starter",
+        "en": "Smart Search Starter"
+      },
+      "description": {
+        "de": "33 Offline-Suchkonzepte plus ein winziges quantisiertes ML-Modell verstehen auch neue Umschreibungen ohne Internet.",
+        "en": "33 offline search concepts plus a tiny quantized ML model understand new paraphrases without internet."
+      },
+      "recipeCount": 0,
+      "ingredientCount": 0,
+      "templateCount": 0,
+      "ingredientKnowledgeCount": 0,
+      "tipCount": 0,
+      "searchConceptCount": 33,
+      "approxSizeKb": 132,
+      "minimumAppVersion": "0.1.0",
+      "manifestUrl": "embedded://pack.smart-search-starter/manifest.json",
+      "contentsUrl": "embedded://pack.smart-search-starter/contents.json",
+      "status": "available",
+      "emoji": "🧠",
+      "scene": "quick",
+      "tags": [
+        "search",
+        "offline",
+        "semantic"
+      ],
+      "searchModelCount": 1
+    },
+    {
+      "id": "pack.barcode-starter",
+      "type": "barcode-index",
+      "version": "1.0.0",
+      "title": {
+        "de": "Barcode Starter (Demo)",
+        "en": "Barcode starter (demo)"
+      },
+      "description": {
+        "de": "Zwölf interne Testprodukte für den echten Offline-Barcode-Workflow. Unbekannte Barcodes können einmalig selbst zugeordnet werden.",
+        "en": "Twelve internal test products for the real offline barcode workflow. Unknown barcodes can be mapped once by the user."
+      },
+      "recipeCount": 0,
+      "ingredientCount": 0,
+      "templateCount": 0,
+      "ingredientKnowledgeCount": 0,
+      "tipCount": 0,
+      "searchConceptCount": 0,
+      "searchModelCount": 0,
+      "barcodeProductCount": 12,
+      "approxSizeKb": 18,
+      "minimumAppVersion": "0.1.0",
+      "manifestUrl": "embedded://pack.barcode-starter/manifest.json",
+      "contentsUrl": "embedded://pack.barcode-starter/contents.json",
+      "status": "available",
+      "emoji": "▥",
+      "scene": "quick",
+      "tags": [
+        "barcode",
+        "offline",
+        "scanner"
+      ]
+    },
+    {
+      "id": "pack.quick-weeknights",
+      "type": "recipe-collection",
+      "version": "1.0.0",
+      "title": {
+        "de": "Schnelle Feierabendküche",
+        "en": "Quick weeknight cooking"
+      },
+      "description": {
+        "de": "Kurze Rezepte für hungrige Abende. Dieses Paket ist als nächstes geplant.",
+        "en": "Short recipes for hungry evenings. This pack is planned next."
+      },
+      "recipeCount": 24,
+      "ingredientCount": 0,
+      "approxSizeKb": 130,
+      "minimumAppVersion": "0.1.0",
+      "manifestUrl": "",
+      "contentsUrl": "",
+      "status": "planned",
+      "emoji": "⚡",
+      "scene": "quick",
+      "tags": [
+        "quick",
+        "planned"
+      ]
+    },
+    {
+      "id": "pack.soups-stews",
+      "type": "recipe-collection",
+      "version": "1.0.0",
+      "title": {
+        "de": "Suppen & Eintöpfe",
+        "en": "Soups & stews"
+      },
+      "description": {
+        "de": "Wärmende, günstige Gerichte für Topf und Vorrat. In Planung.",
+        "en": "Warm, inexpensive pot meals for the pantry. Planned."
+      },
+      "recipeCount": 20,
+      "ingredientCount": 0,
+      "approxSizeKb": 115,
+      "minimumAppVersion": "0.1.0",
+      "manifestUrl": "",
+      "contentsUrl": "",
+      "status": "planned",
+      "emoji": "🍲",
+      "scene": "soup",
+      "tags": [
+        "one-pot",
+        "planned"
+      ]
+    }
+  ]
+}

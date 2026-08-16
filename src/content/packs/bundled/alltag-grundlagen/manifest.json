@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "pack.alltag-grundlagen",
+  "type": "core",
+  "title": {
+    "de": "Alltag / Grundlagen",
+    "en": "Everyday / Basics"
+  },
+  "version": "1.2.0",
+  "languages": [
+    "de",
+    "en"
+  ],
+  "recipeCount": 9,
+  "ingredientCount": 58,
+  "license": "MIT (original content, © FütterMich contributors)",
+  "attribution": "FütterMich",
+  "checksum": "bundled",
+  "bundled": true,
+  "minimumAppVersion": "0.1.0",
+  "templateCount": 8,
+  "ingredientKnowledgeCount": 7,
+  "tipCount": 9,
+  "searchConceptCount": 0,
+  "barcodeProductCount": 0
+}

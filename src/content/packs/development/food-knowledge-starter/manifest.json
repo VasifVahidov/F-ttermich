@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "pack.food-knowledge-starter",
+  "type": "ingredient-knowledge",
+  "title": {
+    "de": "Lebensmittelwissen Starter",
+    "en": "Food knowledge starter"
+  },
+  "version": "1.0.0",
+  "languages": [
+    "de",
+    "en"
+  ],
+  "recipeCount": 0,
+  "ingredientCount": 0,
+  "templateCount": 0,
+  "ingredientKnowledgeCount": 4,
+  "tipCount": 2,
+  "license": "MIT",
+  "attribution": "Original FütterMich knowledge content",
+  "checksum": "sha256:76459f7efc44e42ab267a6c78a6ca024f37985b90cb1c5acee9fa592f1b1716b",
+  "bundled": false,
+  "minimumAppVersion": "0.1.0",
+  "dependencies": [
+    {
+      "packId": "pack.alltag-grundlagen",
+      "minimumVersion": "1.2.0"
+    }
+  ],
+  "searchConceptCount": 0,
+  "barcodeProductCount": 0
+}

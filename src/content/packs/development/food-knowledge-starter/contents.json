@@ -1,0 +1,460 @@
+{
+  "schemaVersion": 1,
+  "packId": "pack.food-knowledge-starter",
+  "version": "1.0.0",
+  "ingredients": [],
+  "recipes": [],
+  "templates": [],
+  "ingredientKnowledge": [
+    {
+      "ingredientId": "banana",
+      "latinName": "Musa spp.",
+      "tags": {
+        "de": [
+          "Obst",
+          "Süß"
+        ],
+        "en": [
+          "Fruit",
+          "Sweet"
+        ]
+      },
+      "nutritionPer100g": {
+        "energyKcal": 89,
+        "proteinG": 1.1,
+        "fatG": 0.3,
+        "carbohydratesG": 22.8,
+        "fiberG": 2.6,
+        "waterPercent": 75
+      },
+      "storageTips": [
+        {
+          "id": "counter",
+          "title": {
+            "de": "Bei Raumtemperatur",
+            "en": "At room temperature"
+          },
+          "text": {
+            "de": "Unreife Bananen offen bei Raumtemperatur nachreifen lassen.",
+            "en": "Let unripe bananas ripen uncovered at room temperature."
+          },
+          "icon": "counter"
+        },
+        {
+          "id": "separate",
+          "title": {
+            "de": "Reifung steuern",
+            "en": "Control ripening"
+          },
+          "text": {
+            "de": "Getrennt von anderem Obst lagern, wenn es langsamer reifen soll.",
+            "en": "Keep separate from other fruit when you want slower ripening."
+          },
+          "icon": "airflow"
+        },
+        {
+          "id": "freeze",
+          "title": {
+            "de": "Reif einfrieren",
+            "en": "Freeze when ripe"
+          },
+          "text": {
+            "de": "Geschält und in Stücken einfrieren – ideal für Smoothies.",
+            "en": "Peel, cut and freeze; useful for smoothies."
+          },
+          "icon": "freezer"
+        }
+      ],
+      "pairingIngredientIds": [
+        "oats",
+        "milk",
+        "bread",
+        "yogurt"
+      ],
+      "season": {
+        "region": "Import",
+        "label": {
+          "de": "Ganzjährig erhältlich",
+          "en": "Available year-round"
+        },
+        "activeMonths": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      "rescue": {
+        "title": {
+          "de": "Sehr braun geworden?",
+          "en": "Very brown?"
+        },
+        "text": {
+          "de": "Für Smoothies, Haferbrei oder Backen verwenden. Bei Schimmel oder gärigem Geruch entsorgen.",
+          "en": "Use in smoothies, porridge or baking. Discard if mouldy or fermenting-smelling."
+        },
+        "actionLabel": {
+          "de": "Schnell verwerten",
+          "en": "Use soon"
+        },
+        "methodId": "smoothie-or-bake"
+      },
+      "sourceNote": {
+        "de": "Ungefähre Referenzwerte; Sorte, Marke und Zubereitung können die Werte verändern.",
+        "en": "Approximate reference values; variety, brand and preparation can change them."
+      },
+      "packId": "pack.food-knowledge-starter",
+      "version": 1
+    },
+    {
+      "ingredientId": "cucumber",
+      "latinName": "Cucumis sativus",
+      "tags": {
+        "de": [
+          "Gemüse",
+          "Frisch"
+        ],
+        "en": [
+          "Vegetable",
+          "Fresh"
+        ]
+      },
+      "nutritionPer100g": {
+        "energyKcal": 15,
+        "proteinG": 0.7,
+        "fatG": 0.1,
+        "carbohydratesG": 3.6,
+        "fiberG": 0.5,
+        "waterPercent": 95
+      },
+      "storageTips": [
+        {
+          "id": "fridge",
+          "title": {
+            "de": "Kühl lagern",
+            "en": "Keep cool"
+          },
+          "text": {
+            "de": "Im Gemüsefach lagern, aber vor sehr kalten Stellen schützen.",
+            "en": "Keep in the vegetable drawer, away from the coldest spots."
+          },
+          "icon": "fridge"
+        },
+        {
+          "id": "dry",
+          "title": {
+            "de": "Trocken halten",
+            "en": "Keep dry"
+          },
+          "text": {
+            "de": "Kondenswasser abwischen und angeschnittene Gurke abdecken.",
+            "en": "Wipe away condensation and cover cut cucumber."
+          },
+          "icon": "container"
+        },
+        {
+          "id": "use-cut",
+          "title": {
+            "de": "Angeschnitten bald nutzen",
+            "en": "Use cut cucumber soon"
+          },
+          "text": {
+            "de": "Die Schnittfläche sauber abdecken und zeitnah verbrauchen.",
+            "en": "Cover the cut surface cleanly and use promptly."
+          },
+          "icon": "container"
+        }
+      ],
+      "pairingIngredientIds": [
+        "yogurt",
+        "garlic",
+        "tomato",
+        "onion"
+      ],
+      "season": {
+        "region": "DE",
+        "label": {
+          "de": "Juni – September",
+          "en": "June – September"
+        },
+        "activeMonths": [
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "rescue": {
+        "title": {
+          "de": "Etwas weich?",
+          "en": "A little soft?"
+        },
+        "text": {
+          "de": "Weiche Enden entfernen und den festen Rest für Suppe, Sauce oder Salat prüfen. Bei Schleim oder Schimmel entsorgen.",
+          "en": "Trim soft ends and inspect the firm part for soup, sauce or salad. Discard if slimy or mouldy."
+        },
+        "actionLabel": {
+          "de": "Prüfen & schneiden",
+          "en": "Inspect and trim"
+        },
+        "methodId": "trim-check"
+      },
+      "sourceNote": {
+        "de": "Ungefähre Referenzwerte; Sorte, Marke und Zubereitung können die Werte verändern.",
+        "en": "Approximate reference values; variety, brand and preparation can change them."
+      },
+      "packId": "pack.food-knowledge-starter",
+      "version": 1
+    },
+    {
+      "ingredientId": "bread",
+      "latinName": "Panis",
+      "tags": {
+        "de": [
+          "Getreide",
+          "Alltag"
+        ],
+        "en": [
+          "Grain",
+          "Everyday"
+        ]
+      },
+      "storageTips": [
+        {
+          "id": "bread-box",
+          "title": {
+            "de": "Atmungsaktiv lagern",
+            "en": "Store with airflow"
+          },
+          "text": {
+            "de": "Brotkasten oder Stoffbeutel schützt vor Austrocknen, ohne Feuchtigkeit einzuschließen.",
+            "en": "A bread box or cloth bag limits drying without trapping moisture."
+          },
+          "icon": "container"
+        },
+        {
+          "id": "freeze",
+          "title": {
+            "de": "Portionsweise einfrieren",
+            "en": "Freeze in portions"
+          },
+          "text": {
+            "de": "In Scheiben einfrieren und nur benötigte Mengen auftauen.",
+            "en": "Freeze in slices and thaw only what you need."
+          },
+          "icon": "freezer"
+        },
+        {
+          "id": "check-mould",
+          "title": {
+            "de": "Schimmel ernst nehmen",
+            "en": "Take mould seriously"
+          },
+          "text": {
+            "de": "Bei sichtbarem Schimmel das ganze Brot entsorgen, nicht nur die Stelle abschneiden.",
+            "en": "If mould is visible, discard the whole loaf rather than cutting off one spot."
+          },
+          "icon": "container"
+        }
+      ],
+      "pairingIngredientIds": [
+        "egg",
+        "tomato",
+        "cheese",
+        "cucumber"
+      ],
+      "rescue": {
+        "title": {
+          "de": "Trocken, aber schimmelfrei?",
+          "en": "Dry but mould-free?"
+        },
+        "text": {
+          "de": "Für Croutons, Paniermehl oder Brotauflauf verwenden.",
+          "en": "Use for croutons, breadcrumbs or bread pudding."
+        },
+        "actionLabel": {
+          "de": "Reste-Idee öffnen",
+          "en": "Open leftover idea"
+        },
+        "methodId": "breadcrumbs"
+      },
+      "sourceNote": {
+        "de": "Ungefähre Referenzwerte; Sorte, Marke und Zubereitung können die Werte verändern.",
+        "en": "Approximate reference values; variety, brand and preparation can change them."
+      },
+      "packId": "pack.food-knowledge-starter",
+      "version": 1
+    },
+    {
+      "ingredientId": "oats",
+      "latinName": "Avena sativa",
+      "tags": {
+        "de": [
+          "Getreide",
+          "Vorrat"
+        ],
+        "en": [
+          "Grain",
+          "Pantry"
+        ]
+      },
+      "nutritionPer100g": {
+        "energyKcal": 389,
+        "proteinG": 16.9,
+        "fatG": 6.9,
+        "carbohydratesG": 66.3,
+        "fiberG": 10.6,
+        "waterPercent": 8
+      },
+      "storageTips": [
+        {
+          "id": "airtight",
+          "title": {
+            "de": "Trocken & luftdicht",
+            "en": "Dry and airtight"
+          },
+          "text": {
+            "de": "Nach dem Öffnen gut verschlossen und vor Feuchtigkeit geschützt lagern.",
+            "en": "After opening, keep tightly closed and protected from moisture."
+          },
+          "icon": "container"
+        },
+        {
+          "id": "cool-dark",
+          "title": {
+            "de": "Kühl & dunkel",
+            "en": "Cool and dark"
+          },
+          "text": {
+            "de": "Nicht neben Herd oder sonnigem Fenster lagern.",
+            "en": "Keep away from the stove and sunny windows."
+          },
+          "icon": "cool-dark"
+        },
+        {
+          "id": "smell-check",
+          "title": {
+            "de": "Geruch prüfen",
+            "en": "Check the smell"
+          },
+          "text": {
+            "de": "Bei ranzigem oder muffigem Geruch nicht mehr verwenden.",
+            "en": "Do not use if the smell is rancid or musty."
+          },
+          "icon": "container"
+        }
+      ],
+      "pairingIngredientIds": [
+        "banana",
+        "milk",
+        "yogurt",
+        "apple"
+      ],
+      "season": {
+        "region": "DE",
+        "label": {
+          "de": "Ernte: Juli – August",
+          "en": "Harvest: July – August"
+        },
+        "activeMonths": [
+          6,
+          7
+        ]
+      },
+      "rescue": {
+        "title": {
+          "de": "Schon lange geöffnet?",
+          "en": "Open for a long time?"
+        },
+        "text": {
+          "de": "Geruch, Trockenheit und Schädlingsspuren prüfen. Bei Auffälligkeiten entsorgen.",
+          "en": "Check smell, dryness and signs of pests. Discard if anything seems wrong."
+        },
+        "actionLabel": {
+          "de": "Vorrat prüfen",
+          "en": "Check pantry"
+        },
+        "methodId": "pantry-check"
+      },
+      "sourceNote": {
+        "de": "Ungefähre Referenzwerte; Sorte, Marke und Zubereitung können die Werte verändern.",
+        "en": "Approximate reference values; variety, brand and preparation can change them."
+      },
+      "packId": "pack.food-knowledge-starter",
+      "version": 1
+    }
+  ],
+  "tips": [
+    {
+      "id": "bread-freeze-portions",
+      "kind": "tip",
+      "category": "store",
+      "title": {
+        "de": "Brot portionsweise einfrieren",
+        "en": "Freeze bread in portions"
+      },
+      "summary": {
+        "de": "Scheiben einzeln oder in kleinen Portionen einfrieren – so taust du nur auf, was du brauchst.",
+        "en": "Freeze slices individually or in small portions so you thaw only what you need."
+      },
+      "label": {
+        "de": "Lagern",
+        "en": "Storage"
+      },
+      "scene": "jars",
+      "featured": false,
+      "body": {
+        "de": [
+          "Brot vollständig abkühlen lassen.",
+          "In Scheiben oder kleine Portionen teilen und luftdicht einfrieren.",
+          "Direkt toasten oder bei Raumtemperatur auftauen."
+        ],
+        "en": [
+          "Let bread cool completely.",
+          "Divide into slices or small portions and freeze airtight.",
+          "Toast from frozen or thaw at room temperature."
+        ]
+      },
+      "packId": "pack.food-knowledge-starter",
+      "version": 1
+    },
+    {
+      "id": "banana-ripening-control",
+      "kind": "article",
+      "category": "shelf",
+      "title": {
+        "de": "Bananenreifung steuern",
+        "en": "Control banana ripening"
+      },
+      "summary": {
+        "de": "Nähe zu anderem Obst beschleunigt die Reifung; getrennte Lagerung kann sie verlangsamen.",
+        "en": "Nearby fruit speeds ripening; separate storage can slow it down."
+      },
+      "scene": "season",
+      "readingMinutes": 3,
+      "body": {
+        "de": [
+          "Reife Früchte geben Reifegase ab, die anderes Obst schneller reifen lassen können.",
+          "Für schnellere Reifung zusammen lagern; für langsamere Reifung Abstand halten."
+        ],
+        "en": [
+          "Ripe fruit releases gases that can make nearby fruit ripen faster.",
+          "Store together for faster ripening or apart for slower ripening."
+        ]
+      },
+      "packId": "pack.food-knowledge-starter",
+      "version": 1
+    }
+  ],
+  "substitutionRules": [],
+  "searchConcepts": [],
+  "barcodeProducts": []
+}

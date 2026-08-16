@@ -1,0 +1,5083 @@
+{
+  "schemaVersion": 1,
+  "packId": "pack.alltag-grundlagen",
+  "version": "1.2.0",
+  "ingredients": [
+    {
+      "id": "carrot",
+      "category": "vegetable",
+      "illustrationId": "carrot",
+      "growable": false,
+      "names": {
+        "de": {
+          "one": "Karotte",
+          "other": "Karotten",
+          "aliases": [
+            "möhre",
+            "möhren",
+            "moehre",
+            "moehren",
+            "mohrrübe",
+            "karrotte",
+            "karrotten"
+          ]
+        },
+        "en": {
+          "one": "Carrot",
+          "other": "Carrots",
+          "aliases": [
+            "carot"
+          ]
+        }
+      },
+      "shelfLife": {
+        "fridge": [
+          14,
+          28
+        ],
+        "pantry": [
+          5,
+          10
+        ]
+      },
+      "defaultLocation": "fridge",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "onion",
+      "category": "vegetable",
+      "illustrationId": "onion",
+      "names": {
+        "de": {
+          "one": "Zwiebel",
+          "other": "Zwiebeln",
+          "aliases": [
+            "zwibel",
+            "zwibeln",
+            "gelbe zwiebel"
+          ]
+        },
+        "en": {
+          "one": "Onion",
+          "other": "Onions",
+          "aliases": [
+            "yellow onion"
+          ]
+        }
+      },
+      "shelfLife": {
+        "pantry": [
+          21,
+          45
+        ],
+        "fridge": [
+          21,
+          45
+        ]
+      },
+      "defaultLocation": "pantry",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "red-onion",
+      "category": "vegetable",
+      "names": {
+        "de": {
+          "one": "Rote Zwiebel",
+          "other": "Rote Zwiebeln"
+        },
+        "en": {
+          "one": "Red onion",
+          "other": "Red onions"
+        }
+      },
+      "shelfLife": {
+        "pantry": [
+          21,
+          40
+        ]
+      },
+      "defaultLocation": "pantry",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "spring-onion",
+      "category": "vegetable",
+      "illustrationId": "spring-onion",
+      "growable": true,
+      "names": {
+        "de": {
+          "one": "Frühlingszwiebel",
+          "other": "Frühlingszwiebeln",
+          "aliases": [
+            "lauchzwiebel",
+            "lauchzwiebeln",
+            "jungzwiebel"
+          ]
+        },
+        "en": {
+          "one": "Spring onion",
+          "other": "Spring onions",
+          "aliases": [
+            "scallion",
+            "scallions",
+            "green onion",
+            "green onions"
+          ]
+        }
+      },
+      "shelfLife": {
+        "fridge": [
+          5,
+          9
+        ]
+      },
+      "defaultLocation": "fridge",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "garlic",
+      "category": "vegetable",
+      "illustrationId": "garlic",
+      "names": {
+        "de": {
+          "one": "Knoblauch",
+          "other": "Knoblauch",
+          "aliases": [
+            "knobi",
+            "knoblauchzehe",
+            "knoblauchzehen"
+          ]
+        },
+        "en": {
+          "one": "Garlic",
+          "other": "Garlic",
+          "aliases": [
+            "garlic clove",
+            "garlic cloves"
+          ]
+        }
+      },
+      "shelfLife": {
+        "pantry": [
+          30,
+          90
+        ]
+      },
+      "defaultLocation": "pantry",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "potato",
+      "category": "vegetable",
+      "illustrationId": "potato",
+      "growable": true,
+      "preservable": [
+        "store-dark"
+      ],
+      "names": {
+        "de": {
+          "one": "Kartoffel",
+          "other": "Kartoffeln",
+          "aliases": [
+            "erdapfel",
+            "erdäpfel",
+            "kartofeln",
+            "kartoffel festkochend"
+          ]
+        },
+        "en": {
+          "one": "Potato",
+          "other": "Potatoes",
+          "aliases": [
+            "potatos",
+            "spud",
+            "spuds"
+          ]
+        }
+      },
+      "shelfLife": {
+        "pantry": [
+          21,
+          60
+        ],
+        "cellar": [
+          30,
+          90
+        ]
+      },
+      "defaultLocation": "pantry",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "tomato",
+      "category": "vegetable",
+      "illustrationId": "tomato",
+      "growable": true,
+      "preservable": [
+        "cook-sauce",
+        "freeze-after-prep"
+      ],
+      "names": {
+        "de": {
+          "one": "Tomate",
+          "other": "Tomaten",
+          "aliases": [
+            "tomatte",
+            "strauchtomate",
+            "strauchtomaten"
+          ]
+        },
+        "en": {
+          "one": "Tomato",
+          "other": "Tomatoes",
+          "aliases": [
+            "tomatoe",
+            "tomatos"
+          ]
+        }
+      },
+      "shelfLife": {
+        "counter": [
+          3,
+          7
+        ],
+        "fridge": [
+          5,
+          10
+        ]
+      },
+      "defaultLocation": "counter",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "cherry-tomato",
+      "category": "vegetable",
+      "growable": true,
+      "names": {
+        "de": {
+          "one": "Kirschtomate",
+          "other": "Kirschtomaten",
+          "aliases": [
+            "cocktailtomate",
+            "cocktailtomaten"
+          ]
+        },
+        "en": {
+          "one": "Cherry tomato",
+          "other": "Cherry tomatoes"
+        }
+      },
+      "shelfLife": {
+        "counter": [
+          3,
+          7
+        ]
+      },
+      "defaultLocation": "counter",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "cucumber",
+      "category": "vegetable",
+      "preservable": [
+        "pickle-fridge",
+        "salad"
+      ],
+      "names": {
+        "de": {
+          "one": "Gurke",
+          "other": "Gurken",
+          "aliases": [
+            "salatgurke",
+            "salatgurken"
+          ]
+        },
+        "en": {
+          "one": "Cucumber",
+          "other": "Cucumbers"
+        }
+      },
+      "shelfLife": {
+        "fridge": [
+          5,
+          10
+        ]
+      },
+      "defaultLocation": "fridge",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "bell-pepper-red",
+      "category": "vegetable",
+      "growable": true,
+      "names": {
+        "de": {
+          "one": "Rote Paprika",
+          "other": "Rote Paprika",
+          "aliases": [
+            "paprikaschote",
+            "paprikaschoten"
+          ]
+        },
+        "en": {
+          "one": "Red bell pepper",
+          "other": "Red bell peppers",
+          "aliases": [
+            "bell pepper",
+            "bell peppers",
+            "capsicum"
+          ]
+        }
+      },
+      "shelfLife": {
+        "fridge": [
+          7,
+          14
+        ]
+      },
+      "defaultLocation": "fridge",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "zucchini",
+      "category": "vegetable",
+      "names": {
+        "de": {
+          "one": "Zucchini",
+          "other": "Zucchini",
+          "aliases": [
+            "zuccini",
+            "zucchinis"
+          ]
+        },
+        "en": {
+          "one": "Zucchini",
+          "other": "Zucchini",
+          "aliases": [
+            "courgette",
+            "courgettes"
+          ]
+        }
+      },
+      "shelfLife": {
+        "fridge": [
+          5,
+          10
+        ]
+      },
+      "defaultLocation": "fridge",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "leek",
+      "category": "vegetable",
+      "names": {
+        "de": {
+          "one": "Lauch",
+          "other": "Lauch",
+          "aliases": [
+            "porree",
+            "lauchstange",
+            "lauchstangen"
+          ]
+        },
+        "en": {
+          "one": "Leek",
+          "other": "Leeks"
+        }
+      },
+      "shelfLife": {
+        "fridge": [
+          7,
+          14
+        ]
+      },
+      "defaultLocation": "fridge",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "celeriac",
+      "category": "vegetable",
+      "allergens": [
+        "celery"
+      ],
+      "names": {
+        "de": {
+          "one": "Knollensellerie",
+          "other": "Knollensellerie",
+          "aliases": [
+            "sellerie",
+            "sellerie"
+          ]
+        },
+        "en": {
+          "one": "Celeriac",
+          "other": "Celeriac",
+          "aliases": [
+            "celery root"
+          ]
+        }
+      },
+      "shelfLife": {
+        "fridge": [
+          14,
+          28
+        ]
+      },
+      "defaultLocation": "fridge",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "mushroom",
+      "category": "vegetable",
+      "names": {
+        "de": {
+          "one": "Champignon",
+          "other": "Champignons",
+          "aliases": [
+            "pilz",
+            "pilze",
+            "champingnons"
+          ]
+        },
+        "en": {
+          "one": "Mushroom",
+          "other": "Mushrooms"
+        }
+      },
+      "shelfLife": {
+        "fridge": [
+          3,
+          6
+        ]
+      },
+      "defaultLocation": "fridge",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "spinach",
+      "category": "vegetable",
+      "names": {
+        "de": {
+          "one": "Spinat",
+          "other": "Spinat",
+          "aliases": [
+            "blattspinat"
+          ]
+        },
+        "en": {
+          "one": "Spinach",
+          "other": "Spinach"
+        }
+      },
+      "shelfLife": {
+        "fridge": [
+          2,
+          4
+        ]
+      },
+      "defaultLocation": "fridge",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "frozen-peas",
+      "category": "vegetable",
+      "names": {
+        "de": {
+          "one": "Erbsen (TK)",
+          "other": "Erbsen (TK)",
+          "aliases": [
+            "erbsen",
+            "tk-erbsen",
+            "tiefkühlerbsen"
+          ]
+        },
+        "en": {
+          "one": "Frozen peas",
+          "other": "Frozen peas",
+          "aliases": [
+            "peas"
+          ]
+        }
+      },
+      "shelfLife": {
+        "freezer": [
+          180,
+          365
+        ]
+      },
+      "defaultLocation": "freezer",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "parsley",
+      "category": "herb",
+      "growable": true,
+      "preservable": [
+        "freeze-chopped",
+        "dry-herbs"
+      ],
+      "names": {
+        "de": {
+          "one": "Petersilie",
+          "other": "Petersilie",
+          "aliases": [
+            "petersillie",
+            "peterle"
+          ]
+        },
+        "en": {
+          "one": "Parsley",
+          "other": "Parsley"
+        }
+      },
+      "shelfLife": {
+        "fridge": [
+          4,
+          8
+        ]
+      },
+      "defaultLocation": "fridge",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "chives",
+      "category": "herb",
+      "growable": true,
+      "preservable": [
+        "freeze-chopped"
+      ],
+      "names": {
+        "de": {
+          "one": "Schnittlauch",
+          "other": "Schnittlauch"
+        },
+        "en": {
+          "one": "Chives",
+          "other": "Chives"
+        }
+      },
+      "shelfLife": {
+        "fridge": [
+          4,
+          8
+        ]
+      },
+      "defaultLocation": "fridge",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "basil",
+      "category": "herb",
+      "growable": true,
+      "names": {
+        "de": {
+          "one": "Basilikum",
+          "other": "Basilikum",
+          "aliases": [
+            "basilkum"
+          ]
+        },
+        "en": {
+          "one": "Basil",
+          "other": "Basil"
+        }
+      },
+      "shelfLife": {
+        "counter": [
+          3,
+          6
+        ]
+      },
+      "defaultLocation": "counter",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "apple",
+      "category": "fruit",
+      "names": {
+        "de": {
+          "one": "Apfel",
+          "other": "Äpfel",
+          "aliases": [
+            "äpfel",
+            "aepfel",
+            "apfel"
+          ]
+        },
+        "en": {
+          "one": "Apple",
+          "other": "Apples"
+        }
+      },
+      "shelfLife": {
+        "fridge": [
+          21,
+          45
+        ],
+        "counter": [
+          5,
+          10
+        ]
+      },
+      "defaultLocation": "fridge",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "banana",
+      "category": "fruit",
+      "preservable": [
+        "freeze-banana",
+        "bake-banana"
+      ],
+      "names": {
+        "de": {
+          "one": "Banane",
+          "other": "Bananen",
+          "aliases": [
+            "bananne"
+          ]
+        },
+        "en": {
+          "one": "Banana",
+          "other": "Bananas"
+        }
+      },
+      "shelfLife": {
+        "counter": [
+          3,
+          6
+        ]
+      },
+      "defaultLocation": "counter",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "lemon",
+      "category": "fruit",
+      "illustrationId": "lemon",
+      "names": {
+        "de": {
+          "one": "Zitrone",
+          "other": "Zitronen",
+          "aliases": [
+            "zitrohne"
+          ]
+        },
+        "en": {
+          "one": "Lemon",
+          "other": "Lemons"
+        }
+      },
+      "shelfLife": {
+        "fridge": [
+          21,
+          40
+        ],
+        "counter": [
+          7,
+          14
+        ]
+      },
+      "defaultLocation": "fridge",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "egg",
+      "category": "protein",
+      "illustrationId": "egg",
+      "allergens": [
+        "egg"
+      ],
+      "highRisk": true,
+      "names": {
+        "de": {
+          "one": "Ei",
+          "other": "Eier",
+          "aliases": [
+            "eier"
+          ]
+        },
+        "en": {
+          "one": "Egg",
+          "other": "Eggs"
+        }
+      },
+      "shelfLife": {
+        "fridge": [
+          14,
+          28
+        ]
+      },
+      "defaultLocation": "fridge",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "chickpeas-canned",
+      "category": "canned",
+      "names": {
+        "de": {
+          "one": "Kichererbsen (Dose)",
+          "other": "Kichererbsen (Dose)",
+          "aliases": [
+            "kichererbsen",
+            "kichererbsen dose"
+          ]
+        },
+        "en": {
+          "one": "Canned chickpeas",
+          "other": "Canned chickpeas",
+          "aliases": [
+            "chickpeas",
+            "chick peas"
+          ]
+        }
+      },
+      "shelfLife": {
+        "pantry": [
+          365,
+          720
+        ]
+      },
+      "defaultLocation": "pantry",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "red-lentils",
+      "category": "grain",
+      "illustrationId": "red-lentils",
+      "names": {
+        "de": {
+          "one": "Rote Linsen",
+          "other": "Rote Linsen",
+          "aliases": [
+            "linsen rot",
+            "rote linse"
+          ]
+        },
+        "en": {
+          "one": "Red lentils",
+          "other": "Red lentils",
+          "aliases": [
+            "red lentil",
+            "lentils"
+          ]
+        }
+      },
+      "shelfLife": {
+        "pantry": [
+          365,
+          720
+        ]
+      },
+      "defaultLocation": "pantry",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "tofu",
+      "category": "protein",
+      "allergens": [
+        "soy"
+      ],
+      "names": {
+        "de": {
+          "one": "Tofu",
+          "other": "Tofu"
+        },
+        "en": {
+          "one": "Tofu",
+          "other": "Tofu"
+        }
+      },
+      "shelfLife": {
+        "fridge": [
+          3,
+          7
+        ]
+      },
+      "defaultLocation": "fridge",
+      "highRisk": true,
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "milk",
+      "category": "dairy",
+      "illustrationId": "milk",
+      "allergens": [
+        "milk"
+      ],
+      "highRisk": true,
+      "names": {
+        "de": {
+          "one": "Milch",
+          "other": "Milch",
+          "aliases": [
+            "vollmilch",
+            "frischmilch"
+          ]
+        },
+        "en": {
+          "one": "Milk",
+          "other": "Milk"
+        }
+      },
+      "shelfLife": {
+        "fridge": [
+          3,
+          6
+        ]
+      },
+      "defaultLocation": "fridge",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "butter",
+      "category": "dairy",
+      "allergens": [
+        "milk"
+      ],
+      "names": {
+        "de": {
+          "one": "Butter",
+          "other": "Butter",
+          "aliases": [
+            "buter"
+          ]
+        },
+        "en": {
+          "one": "Butter",
+          "other": "Butter"
+        }
+      },
+      "shelfLife": {
+        "fridge": [
+          21,
+          45
+        ]
+      },
+      "defaultLocation": "fridge",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "yogurt",
+      "category": "dairy",
+      "allergens": [
+        "milk"
+      ],
+      "highRisk": true,
+      "names": {
+        "de": {
+          "one": "Joghurt",
+          "other": "Joghurt",
+          "aliases": [
+            "jogurt",
+            "naturjoghurt"
+          ]
+        },
+        "en": {
+          "one": "Yogurt",
+          "other": "Yogurt",
+          "aliases": [
+            "yoghurt"
+          ]
+        }
+      },
+      "shelfLife": {
+        "fridge": [
+          5,
+          14
+        ]
+      },
+      "defaultLocation": "fridge",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "quark",
+      "category": "dairy",
+      "allergens": [
+        "milk"
+      ],
+      "highRisk": true,
+      "names": {
+        "de": {
+          "one": "Quark",
+          "other": "Quark",
+          "aliases": [
+            "magerquark",
+            "speisequark"
+          ]
+        },
+        "en": {
+          "one": "Quark",
+          "other": "Quark"
+        }
+      },
+      "shelfLife": {
+        "fridge": [
+          5,
+          12
+        ]
+      },
+      "defaultLocation": "fridge",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "cheese",
+      "category": "dairy",
+      "allergens": [
+        "milk"
+      ],
+      "names": {
+        "de": {
+          "one": "Käse",
+          "other": "Käse",
+          "aliases": [
+            "gouda",
+            "käse gerieben",
+            "reibekäse"
+          ]
+        },
+        "en": {
+          "one": "Cheese",
+          "other": "Cheese"
+        }
+      },
+      "shelfLife": {
+        "fridge": [
+          10,
+          21
+        ]
+      },
+      "defaultLocation": "fridge",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "cream",
+      "category": "dairy",
+      "allergens": [
+        "milk"
+      ],
+      "highRisk": true,
+      "names": {
+        "de": {
+          "one": "Sahne",
+          "other": "Sahne",
+          "aliases": [
+            "schlagsahne",
+            "kochsahne"
+          ]
+        },
+        "en": {
+          "one": "Cream",
+          "other": "Cream",
+          "aliases": [
+            "heavy cream"
+          ]
+        }
+      },
+      "shelfLife": {
+        "fridge": [
+          4,
+          8
+        ]
+      },
+      "defaultLocation": "fridge",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "oat-milk",
+      "category": "dairy",
+      "names": {
+        "de": {
+          "one": "Haferdrink",
+          "other": "Haferdrink",
+          "aliases": [
+            "hafermilch"
+          ]
+        },
+        "en": {
+          "one": "Oat milk",
+          "other": "Oat milk",
+          "aliases": [
+            "oat drink"
+          ]
+        }
+      },
+      "shelfLife": {
+        "fridge": [
+          4,
+          8
+        ],
+        "pantry": [
+          90,
+          240
+        ]
+      },
+      "defaultLocation": "pantry",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "rice",
+      "category": "grain",
+      "illustrationId": "rice",
+      "names": {
+        "de": {
+          "one": "Reis",
+          "other": "Reis",
+          "aliases": [
+            "langkornreis",
+            "basmati",
+            "basmatireis",
+            "reiss"
+          ]
+        },
+        "en": {
+          "one": "Rice",
+          "other": "Rice",
+          "aliases": [
+            "white rice",
+            "basmati rice"
+          ]
+        }
+      },
+      "shelfLife": {
+        "pantry": [
+          365,
+          999
+        ]
+      },
+      "defaultLocation": "pantry",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "pasta",
+      "category": "grain",
+      "illustrationId": "pasta",
+      "allergens": [
+        "gluten"
+      ],
+      "names": {
+        "de": {
+          "one": "Nudeln",
+          "other": "Nudeln",
+          "aliases": [
+            "spaghetti",
+            "penne",
+            "fusilli",
+            "nudel",
+            "pasta"
+          ]
+        },
+        "en": {
+          "one": "Pasta",
+          "other": "Pasta",
+          "aliases": [
+            "spaghetti",
+            "noodles",
+            "penne"
+          ]
+        }
+      },
+      "shelfLife": {
+        "pantry": [
+          365,
+          999
+        ]
+      },
+      "defaultLocation": "pantry",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "bread",
+      "category": "grain",
+      "illustrationId": "bread",
+      "allergens": [
+        "gluten"
+      ],
+      "preservable": [
+        "freeze-bread"
+      ],
+      "names": {
+        "de": {
+          "one": "Brot",
+          "other": "Brot",
+          "aliases": [
+            "brötchen",
+            "semmel",
+            "semmeln",
+            "toast",
+            "toastbrot",
+            "graubrot"
+          ]
+        },
+        "en": {
+          "one": "Bread",
+          "other": "Bread",
+          "aliases": [
+            "toast",
+            "bread roll",
+            "rolls"
+          ]
+        }
+      },
+      "shelfLife": {
+        "pantry": [
+          2,
+          5
+        ],
+        "freezer": [
+          60,
+          120
+        ]
+      },
+      "defaultLocation": "pantry",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "flour",
+      "category": "baking",
+      "allergens": [
+        "gluten"
+      ],
+      "names": {
+        "de": {
+          "one": "Mehl",
+          "other": "Mehl",
+          "aliases": [
+            "weizenmehl",
+            "mehl 405"
+          ]
+        },
+        "en": {
+          "one": "Flour",
+          "other": "Flour",
+          "aliases": [
+            "wheat flour",
+            "all-purpose flour"
+          ]
+        }
+      },
+      "shelfLife": {
+        "pantry": [
+          180,
+          365
+        ]
+      },
+      "defaultLocation": "pantry",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "oats",
+      "category": "grain",
+      "allergens": [
+        "gluten"
+      ],
+      "names": {
+        "de": {
+          "one": "Haferflocken",
+          "other": "Haferflocken",
+          "aliases": [
+            "hafer",
+            "haferflocke"
+          ]
+        },
+        "en": {
+          "one": "Oats",
+          "other": "Oats",
+          "aliases": [
+            "rolled oats",
+            "oatmeal",
+            "porridge oats"
+          ]
+        }
+      },
+      "shelfLife": {
+        "pantry": [
+          180,
+          365
+        ]
+      },
+      "defaultLocation": "pantry",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "canned-tomatoes",
+      "category": "canned",
+      "names": {
+        "de": {
+          "one": "Tomaten (Dose)",
+          "other": "Tomaten (Dose)",
+          "aliases": [
+            "dosentomaten",
+            "gehackte tomaten",
+            "tomaten dose",
+            "passierte tomaten"
+          ]
+        },
+        "en": {
+          "one": "Canned tomatoes",
+          "other": "Canned tomatoes",
+          "aliases": [
+            "tinned tomatoes",
+            "chopped tomatoes",
+            "passata"
+          ]
+        }
+      },
+      "shelfLife": {
+        "pantry": [
+          365,
+          720
+        ]
+      },
+      "defaultLocation": "pantry",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "tomato-paste",
+      "category": "canned",
+      "names": {
+        "de": {
+          "one": "Tomatenmark",
+          "other": "Tomatenmark"
+        },
+        "en": {
+          "one": "Tomato paste",
+          "other": "Tomato paste",
+          "aliases": [
+            "tomato puree"
+          ]
+        }
+      },
+      "shelfLife": {
+        "pantry": [
+          180,
+          540
+        ],
+        "fridge": [
+          14,
+          30
+        ]
+      },
+      "defaultLocation": "pantry",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "stock-cube",
+      "category": "canned",
+      "allergens": [
+        "celery"
+      ],
+      "names": {
+        "de": {
+          "one": "Brühwürfel",
+          "other": "Brühwürfel",
+          "aliases": [
+            "gemüsebrühe",
+            "brühe",
+            "bruehe",
+            "bouillon"
+          ]
+        },
+        "en": {
+          "one": "Stock cube",
+          "other": "Stock cubes",
+          "aliases": [
+            "bouillon",
+            "vegetable stock",
+            "broth",
+            "stock"
+          ]
+        }
+      },
+      "shelfLife": {
+        "pantry": [
+          365,
+          720
+        ]
+      },
+      "defaultLocation": "pantry",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "coconut-milk",
+      "category": "canned",
+      "names": {
+        "de": {
+          "one": "Kokosmilch",
+          "other": "Kokosmilch"
+        },
+        "en": {
+          "one": "Coconut milk",
+          "other": "Coconut milk"
+        }
+      },
+      "shelfLife": {
+        "pantry": [
+          365,
+          720
+        ]
+      },
+      "defaultLocation": "pantry",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "oil",
+      "category": "oil",
+      "names": {
+        "de": {
+          "one": "Öl",
+          "other": "Öl",
+          "aliases": [
+            "sonnenblumenöl",
+            "rapsöl",
+            "pflanzenöl",
+            "bratöl",
+            "oel"
+          ]
+        },
+        "en": {
+          "one": "Oil",
+          "other": "Oil",
+          "aliases": [
+            "sunflower oil",
+            "vegetable oil",
+            "rapeseed oil",
+            "canola oil"
+          ]
+        }
+      },
+      "shelfLife": {
+        "pantry": [
+          180,
+          365
+        ]
+      },
+      "defaultLocation": "pantry",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "olive-oil",
+      "category": "oil",
+      "names": {
+        "de": {
+          "one": "Olivenöl",
+          "other": "Olivenöl",
+          "aliases": [
+            "olivenoel"
+          ]
+        },
+        "en": {
+          "one": "Olive oil",
+          "other": "Olive oil"
+        }
+      },
+      "shelfLife": {
+        "pantry": [
+          180,
+          365
+        ]
+      },
+      "defaultLocation": "pantry",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "vinegar",
+      "category": "sauce",
+      "names": {
+        "de": {
+          "one": "Essig",
+          "other": "Essig",
+          "aliases": [
+            "weißweinessig",
+            "apfelessig",
+            "branntweinessig"
+          ]
+        },
+        "en": {
+          "one": "Vinegar",
+          "other": "Vinegar",
+          "aliases": [
+            "white vinegar",
+            "apple cider vinegar"
+          ]
+        }
+      },
+      "shelfLife": {
+        "pantry": [
+          365,
+          999
+        ]
+      },
+      "defaultLocation": "pantry",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "soy-sauce",
+      "category": "sauce",
+      "allergens": [
+        "soy",
+        "gluten"
+      ],
+      "names": {
+        "de": {
+          "one": "Sojasoße",
+          "other": "Sojasoße",
+          "aliases": [
+            "sojasauce",
+            "sojasosse"
+          ]
+        },
+        "en": {
+          "one": "Soy sauce",
+          "other": "Soy sauce"
+        }
+      },
+      "shelfLife": {
+        "pantry": [
+          365,
+          720
+        ]
+      },
+      "defaultLocation": "pantry",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "mustard",
+      "category": "sauce",
+      "allergens": [
+        "mustard"
+      ],
+      "names": {
+        "de": {
+          "one": "Senf",
+          "other": "Senf"
+        },
+        "en": {
+          "one": "Mustard",
+          "other": "Mustard"
+        }
+      },
+      "shelfLife": {
+        "fridge": [
+          90,
+          240
+        ]
+      },
+      "defaultLocation": "fridge",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "honey",
+      "category": "baking",
+      "names": {
+        "de": {
+          "one": "Honig",
+          "other": "Honig"
+        },
+        "en": {
+          "one": "Honey",
+          "other": "Honey"
+        }
+      },
+      "shelfLife": {
+        "pantry": [
+          365,
+          999
+        ]
+      },
+      "defaultLocation": "pantry",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "salt",
+      "category": "spice",
+      "illustrationId": "salt",
+      "names": {
+        "de": {
+          "one": "Salz",
+          "other": "Salz",
+          "aliases": [
+            "speisesalz",
+            "salz und pfeffer"
+          ]
+        },
+        "en": {
+          "one": "Salt",
+          "other": "Salt"
+        }
+      },
+      "shelfLife": {
+        "pantry": [
+          999,
+          999
+        ]
+      },
+      "defaultLocation": "pantry",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "pepper",
+      "category": "spice",
+      "names": {
+        "de": {
+          "one": "Pfeffer",
+          "other": "Pfeffer",
+          "aliases": [
+            "schwarzer pfeffer",
+            "pfefer"
+          ]
+        },
+        "en": {
+          "one": "Black pepper",
+          "other": "Black pepper",
+          "aliases": [
+            "pepper"
+          ]
+        }
+      },
+      "shelfLife": {
+        "pantry": [
+          365,
+          999
+        ]
+      },
+      "defaultLocation": "pantry",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "paprika-sweet",
+      "category": "spice",
+      "names": {
+        "de": {
+          "one": "Paprikapulver",
+          "other": "Paprikapulver",
+          "aliases": [
+            "paprika edelsüß",
+            "paprikagewürz"
+          ]
+        },
+        "en": {
+          "one": "Sweet paprika",
+          "other": "Sweet paprika",
+          "aliases": [
+            "paprika powder"
+          ]
+        }
+      },
+      "shelfLife": {
+        "pantry": [
+          365,
+          720
+        ]
+      },
+      "defaultLocation": "pantry",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "cumin",
+      "category": "spice",
+      "names": {
+        "de": {
+          "one": "Kreuzkümmel",
+          "other": "Kreuzkümmel",
+          "aliases": [
+            "cumin",
+            "kumin"
+          ]
+        },
+        "en": {
+          "one": "Cumin",
+          "other": "Cumin"
+        }
+      },
+      "shelfLife": {
+        "pantry": [
+          365,
+          720
+        ]
+      },
+      "defaultLocation": "pantry",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "chili-flakes",
+      "category": "spice",
+      "names": {
+        "de": {
+          "one": "Chiliflocken",
+          "other": "Chiliflocken",
+          "aliases": [
+            "pul biber",
+            "chilli",
+            "chili"
+          ]
+        },
+        "en": {
+          "one": "Chili flakes",
+          "other": "Chili flakes",
+          "aliases": [
+            "red pepper flakes",
+            "chilli flakes"
+          ]
+        }
+      },
+      "shelfLife": {
+        "pantry": [
+          365,
+          720
+        ]
+      },
+      "defaultLocation": "pantry",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "bay-leaf",
+      "category": "spice",
+      "names": {
+        "de": {
+          "one": "Lorbeerblatt",
+          "other": "Lorbeerblätter",
+          "aliases": [
+            "lorbeer"
+          ]
+        },
+        "en": {
+          "one": "Bay leaf",
+          "other": "Bay leaves"
+        }
+      },
+      "shelfLife": {
+        "pantry": [
+          365,
+          999
+        ]
+      },
+      "defaultLocation": "pantry",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "nutmeg",
+      "category": "spice",
+      "names": {
+        "de": {
+          "one": "Muskatnuss",
+          "other": "Muskatnuss",
+          "aliases": [
+            "muskat"
+          ]
+        },
+        "en": {
+          "one": "Nutmeg",
+          "other": "Nutmeg"
+        }
+      },
+      "shelfLife": {
+        "pantry": [
+          365,
+          999
+        ]
+      },
+      "defaultLocation": "pantry",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "marjoram",
+      "category": "spice",
+      "names": {
+        "de": {
+          "one": "Majoran",
+          "other": "Majoran"
+        },
+        "en": {
+          "one": "Marjoram",
+          "other": "Marjoram"
+        }
+      },
+      "shelfLife": {
+        "pantry": [
+          365,
+          720
+        ]
+      },
+      "defaultLocation": "pantry",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "curry-powder",
+      "category": "spice",
+      "names": {
+        "de": {
+          "one": "Currypulver",
+          "other": "Currypulver",
+          "aliases": [
+            "curry"
+          ]
+        },
+        "en": {
+          "one": "Curry powder",
+          "other": "Curry powder",
+          "aliases": [
+            "curry"
+          ]
+        }
+      },
+      "shelfLife": {
+        "pantry": [
+          365,
+          720
+        ]
+      },
+      "defaultLocation": "pantry",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "sugar",
+      "category": "baking",
+      "names": {
+        "de": {
+          "one": "Zucker",
+          "other": "Zucker",
+          "aliases": [
+            "weißer zucker"
+          ]
+        },
+        "en": {
+          "one": "Sugar",
+          "other": "Sugar",
+          "aliases": [
+            "white sugar"
+          ]
+        }
+      },
+      "shelfLife": {
+        "pantry": [
+          999,
+          999
+        ]
+      },
+      "defaultLocation": "pantry",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    }
+  ],
+  "recipes": [
+    {
+      "id": "reis-karotten-zwiebeln",
+      "title": {
+        "de": "Reis mit Karotten und Zwiebeln",
+        "en": "Rice with carrots and onions"
+      },
+      "description": {
+        "de": "Ein ehrliches Ein-Pfannen-Gericht. Nichts Besonderes, aber warm, günstig und satt.",
+        "en": "An honest one-pan dish. Nothing fancy, but warm, cheap and filling."
+      },
+      "ingredients": [
+        {
+          "ingredientId": "rice",
+          "amountPerServing": 80,
+          "unit": "g",
+          "required": true
+        },
+        {
+          "ingredientId": "carrot",
+          "amountPerServing": 1,
+          "unit": "stück",
+          "required": true
+        },
+        {
+          "ingredientId": "onion",
+          "amountPerServing": 0.5,
+          "unit": "stück",
+          "required": true
+        },
+        {
+          "ingredientId": "oil",
+          "required": true,
+          "substitutes": [
+            "olive-oil",
+            "butter"
+          ]
+        },
+        {
+          "ingredientId": "salt",
+          "required": true
+        },
+        {
+          "ingredientId": "pepper",
+          "required": false
+        },
+        {
+          "ingredientId": "soy-sauce",
+          "required": false
+        },
+        {
+          "ingredientId": "stock-cube",
+          "required": false
+        }
+      ],
+      "baseServings": 2,
+      "tools": [
+        "pan",
+        "knife",
+        "board"
+      ],
+      "prepMin": 10,
+      "cookMin": 20,
+      "difficulty": "easy",
+      "dietTags": [
+        "vegan",
+        "vegetarian",
+        "glutenFree",
+        "lactoseFree"
+      ],
+      "allergens": [],
+      "steps": [
+        {
+          "id": "s1",
+          "order": 1,
+          "title": {
+            "de": "Gemüse schneiden",
+            "en": "Cut the vegetables"
+          },
+          "text": {
+            "de": "Schäle die Karotten. Schneide sie in dünne Scheiben, ungefähr so dick wie eine Münze. Schäle die Zwiebel und schneide sie in kleine Würfel. Halte die Finger dabei eingerollt, weg von der Klinge.",
+            "en": "Peel the carrots. Cut them into thin slices, about as thick as a coin. Peel the onion and cut it into small cubes. Keep your fingertips curled in, away from the blade."
+          },
+          "warning": {
+            "de": "Ein rutschendes Brett ist gefährlich. Lege ein feuchtes Tuch darunter.",
+            "en": "A sliding board is dangerous. Put a damp towel under it."
+          }
+        },
+        {
+          "id": "s2",
+          "order": 2,
+          "title": {
+            "de": "Pfanne vorheizen",
+            "en": "Heat the pan"
+          },
+          "text": {
+            "de": "Stelle die Pfanne auf die Herdplatte. Gib einen Esslöffel Öl hinein. Warte ungefähr 30 Sekunden. Das Öl muss nicht rauchen.",
+            "en": "Put the pan on the stove. Add one tablespoon of oil. Wait about 30 seconds. The oil does not need to smoke."
+          },
+          "heat": "medium",
+          "durationSec": 30
+        },
+        {
+          "id": "s3",
+          "order": 3,
+          "title": {
+            "de": "Zwiebeln anbraten",
+            "en": "Cook the onions"
+          },
+          "text": {
+            "de": "Gib die Zwiebeln in die Pfanne. Rühre ungefähr alle 20 Sekunden um. Lass sie etwa 3–4 Minuten kochen.",
+            "en": "Add the onions to the pan. Stir about every 20 seconds. Let them cook for about 3–4 minutes."
+          },
+          "heat": "medium",
+          "durationSec": 210,
+          "cue": {
+            "de": "Sie sollen weich und leicht durchsichtig werden. Werden sie dunkelbraun, stelle den Herd eine Stufe niedriger.",
+            "en": "They should turn soft and slightly translucent. If they turn dark brown, lower the heat one step."
+          }
+        },
+        {
+          "id": "s4",
+          "order": 4,
+          "title": {
+            "de": "Karotten dazugeben",
+            "en": "Add the carrots"
+          },
+          "text": {
+            "de": "Gib die Karottenscheiben dazu. Brate alles 3 Minuten weiter. Rühre ab und zu um.",
+            "en": "Add the carrot slices. Cook everything for 3 more minutes. Stir now and then."
+          },
+          "heat": "medium",
+          "durationSec": 180
+        },
+        {
+          "id": "s5",
+          "order": 5,
+          "title": {
+            "de": "Reis und Wasser",
+            "en": "Rice and water"
+          },
+          "text": {
+            "de": "Gib den Reis in die Pfanne. Gieße Wasser dazu: für jede Tasse Reis zwei Tassen Wasser. Gib einen halben Teelöffel Salz dazu. Wenn du einen Brühwürfel hast, zerbrösle ihn hinein.",
+            "en": "Add the rice to the pan. Pour in water: two cups of water for every cup of rice. Add half a teaspoon of salt. If you have a stock cube, crumble it in."
+          },
+          "heat": "high"
+        },
+        {
+          "id": "s6",
+          "order": 6,
+          "title": {
+            "de": "Aufkochen, dann Deckel drauf",
+            "en": "Bring to a boil, then lid on"
+          },
+          "text": {
+            "de": "Warte, bis das Wasser sprudelnd kocht. Dann stelle den Herd auf eine niedrige Stufe. Deckel drauf.",
+            "en": "Wait until the water is bubbling. Then turn the stove down to low. Lid on."
+          },
+          "heat": "low",
+          "cue": {
+            "de": "Sprudelnd heißt: viele Blasen, nicht nur ein paar am Rand.",
+            "en": "Bubbling means many bubbles, not just a few at the edge."
+          }
+        },
+        {
+          "id": "s7",
+          "order": 7,
+          "title": {
+            "de": "Warten",
+            "en": "Wait"
+          },
+          "text": {
+            "de": "Lass alles 12 Minuten leise köcheln. Deckel bleibt zu. Nicht umrühren.",
+            "en": "Let it simmer quietly for 12 minutes. Keep the lid on. Do not stir."
+          },
+          "heat": "low",
+          "durationSec": 720
+        },
+        {
+          "id": "s8",
+          "order": 8,
+          "title": {
+            "de": "Probieren und abschmecken",
+            "en": "Taste and season"
+          },
+          "text": {
+            "de": "Herd aus. Probiere ein Reiskorn. Ist es noch hart, gib einen Schluck Wasser dazu und warte 3 Minuten mit Deckel. Ist es weich: Pfeffer dazu, fertig. Ein Spritzer Sojasoße passt auch.",
+            "en": "Stove off. Taste a grain of rice. If it is still hard, add a splash of water and wait 3 more minutes with the lid on. If it is soft: add pepper, done. A splash of soy sauce also works."
+          },
+          "heat": "off"
+        }
+      ],
+      "storage": {
+        "de": "Abgekühlt im Kühlschrank 1–2 Tage haltbar, abgedeckt.",
+        "en": "Keeps 1–2 days in the fridge once cooled, covered."
+      },
+      "reheating": {
+        "de": "In der Pfanne mit einem Schluck Wasser erhitzen, bis es dampft.",
+        "en": "Reheat in the pan with a splash of water until steaming hot."
+      },
+      "safety": {
+        "de": "Gekochten Reis nicht lange warm stehen lassen. Schnell abkühlen und kalt lagern.",
+        "en": "Do not leave cooked rice sitting warm for long. Cool it quickly and store it cold."
+      },
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "rote-linsen-suppe",
+      "title": {
+        "de": "Rote-Linsen-Suppe",
+        "en": "Red lentil soup"
+      },
+      "description": {
+        "de": "Ein Topf, wenig Aufwand, viel Suppe. Wird beim Kochen von allein cremig.",
+        "en": "One pot, little effort, a lot of soup. Turns creamy on its own while cooking."
+      },
+      "cuisine": {
+        "de": "Türkisch",
+        "en": "Turkish"
+      },
+      "inspiredBy": true,
+      "ingredients": [
+        {
+          "ingredientId": "red-lentils",
+          "amountPerServing": 70,
+          "unit": "g",
+          "required": true
+        },
+        {
+          "ingredientId": "onion",
+          "amountPerServing": 0.5,
+          "unit": "stück",
+          "required": true
+        },
+        {
+          "ingredientId": "carrot",
+          "amountPerServing": 0.5,
+          "unit": "stück",
+          "required": false
+        },
+        {
+          "ingredientId": "potato",
+          "amountPerServing": 0.5,
+          "unit": "stück",
+          "required": false
+        },
+        {
+          "ingredientId": "tomato-paste",
+          "required": false
+        },
+        {
+          "ingredientId": "oil",
+          "required": true,
+          "substitutes": [
+            "olive-oil",
+            "butter"
+          ]
+        },
+        {
+          "ingredientId": "salt",
+          "required": true
+        },
+        {
+          "ingredientId": "cumin",
+          "required": false
+        },
+        {
+          "ingredientId": "paprika-sweet",
+          "required": false
+        },
+        {
+          "ingredientId": "stock-cube",
+          "required": false
+        },
+        {
+          "ingredientId": "lemon",
+          "required": false
+        }
+      ],
+      "baseServings": 3,
+      "tools": [
+        "pot",
+        "knife",
+        "board"
+      ],
+      "prepMin": 10,
+      "cookMin": 25,
+      "difficulty": "easy",
+      "dietTags": [
+        "vegan",
+        "vegetarian",
+        "glutenFree",
+        "lactoseFree"
+      ],
+      "allergens": [],
+      "steps": [
+        {
+          "id": "s9",
+          "order": 1,
+          "title": {
+            "de": "Linsen abspülen",
+            "en": "Rinse the lentils"
+          },
+          "text": {
+            "de": "Gib die Linsen in ein Sieb oder eine Schüssel. Spüle sie kurz mit kaltem Wasser ab, bis das Wasser klar bleibt.",
+            "en": "Put the lentils in a sieve or bowl. Rinse them briefly with cold water until the water stays clear."
+          }
+        },
+        {
+          "id": "s10",
+          "order": 2,
+          "title": {
+            "de": "Gemüse würfeln",
+            "en": "Dice the vegetables"
+          },
+          "text": {
+            "de": "Schneide Zwiebel klein. Wenn du Karotte oder Kartoffel hast: schälen und in kleine Würfel schneiden. Kleine Würfel kochen schneller.",
+            "en": "Cut the onion small. If you have a carrot or potato: peel and cut into small cubes. Small cubes cook faster."
+          }
+        },
+        {
+          "id": "s11",
+          "order": 3,
+          "title": {
+            "de": "Anbraten",
+            "en": "Fry the base"
+          },
+          "text": {
+            "de": "Erhitze einen Esslöffel Öl im Topf. Gib die Zwiebel dazu und rühre 2 Minuten. Wenn du Tomatenmark hast: einen Teelöffel dazugeben und 30 Sekunden mitrühren.",
+            "en": "Heat a tablespoon of oil in the pot. Add the onion and stir for 2 minutes. If you have tomato paste: add a teaspoon and stir for 30 seconds."
+          },
+          "heat": "medium",
+          "durationSec": 150
+        },
+        {
+          "id": "s12",
+          "order": 4,
+          "title": {
+            "de": "Alles rein",
+            "en": "Everything in"
+          },
+          "text": {
+            "de": "Gib Linsen, Gemüsewürfel und Gewürze dazu. Gieße Wasser auf: pro Person ungefähr 350 ml. Brühwürfel oder einen Teelöffel Salz dazu.",
+            "en": "Add the lentils, vegetable cubes and spices. Pour in water: about 350 ml per person. Add a stock cube or a teaspoon of salt."
+          },
+          "heat": "high"
+        },
+        {
+          "id": "s13",
+          "order": 5,
+          "title": {
+            "de": "Köcheln lassen",
+            "en": "Let it simmer"
+          },
+          "text": {
+            "de": "Sobald es kocht, Herd auf eine niedrige bis mittlere Stufe. Deckel schräg auflegen, damit Dampf entweichen kann. 20 Minuten köcheln. Alle paar Minuten umrühren, damit nichts am Boden ansetzt.",
+            "en": "Once it boils, turn the stove down to low–medium. Rest the lid at an angle so steam can escape. Simmer for 20 minutes. Stir every few minutes so nothing sticks to the bottom."
+          },
+          "heat": "low",
+          "durationSec": 1200,
+          "cue": {
+            "de": "Fertig, wenn die Linsen zerfallen und die Suppe dicklich wird.",
+            "en": "Done when the lentils fall apart and the soup turns thick."
+          }
+        },
+        {
+          "id": "s14",
+          "order": 6,
+          "title": {
+            "de": "Abschmecken",
+            "en": "Season"
+          },
+          "text": {
+            "de": "Herd aus. Probiere. Fehlt etwas? Meistens Salz. Ein Spritzer Zitrone macht die Suppe frischer. Zu dick? Etwas Wasser dazu.",
+            "en": "Stove off. Taste it. Missing something? Usually salt. A squeeze of lemon makes it fresher. Too thick? Add a little water."
+          },
+          "heat": "off"
+        }
+      ],
+      "storage": {
+        "de": "Im Kühlschrank 2–3 Tage haltbar. Lässt sich gut einfrieren.",
+        "en": "Keeps 2–3 days in the fridge. Freezes well."
+      },
+      "reheating": {
+        "de": "Im Topf erhitzen, bis sie einmal kurz aufkocht. Sie dickt beim Stehen nach — Wasser dazu.",
+        "en": "Reheat in a pot until it briefly boils. It thickens as it sits — add water."
+      },
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "kartoffelsuppe",
+      "title": {
+        "de": "Kartoffelsuppe",
+        "en": "Potato soup"
+      },
+      "description": {
+        "de": "Der Klassiker aus dem Vorratsschrank. Braucht Zeit, aber keine Erfahrung.",
+        "en": "The pantry classic. Takes time, not experience."
+      },
+      "cuisine": {
+        "de": "Deutsch",
+        "en": "German"
+      },
+      "ingredients": [
+        {
+          "ingredientId": "potato",
+          "amountPerServing": 2,
+          "unit": "stück",
+          "required": true
+        },
+        {
+          "ingredientId": "carrot",
+          "amountPerServing": 0.5,
+          "unit": "stück",
+          "required": true
+        },
+        {
+          "ingredientId": "onion",
+          "amountPerServing": 0.5,
+          "unit": "stück",
+          "required": true
+        },
+        {
+          "ingredientId": "leek",
+          "required": false
+        },
+        {
+          "ingredientId": "celeriac",
+          "required": false
+        },
+        {
+          "ingredientId": "stock-cube",
+          "required": true,
+          "substitutes": [
+            "salt"
+          ]
+        },
+        {
+          "ingredientId": "butter",
+          "required": true,
+          "substitutes": [
+            "oil",
+            "olive-oil"
+          ]
+        },
+        {
+          "ingredientId": "marjoram",
+          "required": false
+        },
+        {
+          "ingredientId": "nutmeg",
+          "required": false
+        },
+        {
+          "ingredientId": "salt",
+          "required": true
+        },
+        {
+          "ingredientId": "pepper",
+          "required": false
+        }
+      ],
+      "baseServings": 3,
+      "tools": [
+        "pot",
+        "knife",
+        "board"
+      ],
+      "prepMin": 15,
+      "cookMin": 25,
+      "difficulty": "easy",
+      "dietTags": [
+        "vegetarian",
+        "glutenFree"
+      ],
+      "allergens": [
+        "milk",
+        "celery"
+      ],
+      "steps": [
+        {
+          "id": "s15",
+          "order": 1,
+          "title": {
+            "de": "Schälen und würfeln",
+            "en": "Peel and dice"
+          },
+          "text": {
+            "de": "Schäle Kartoffeln, Karotte und Zwiebel. Schneide alles in Würfel, ungefähr 2 cm groß. Sie müssen nicht schön sein. Sie werden später zerdrückt.",
+            "en": "Peel the potatoes, carrot and onion. Cut everything into cubes, about 2 cm. They do not have to be pretty. They get mashed later."
+          }
+        },
+        {
+          "id": "s16",
+          "order": 2,
+          "title": {
+            "de": "Andünsten",
+            "en": "Soften the base"
+          },
+          "text": {
+            "de": "Schmilz einen Esslöffel Butter im Topf. Gib die Zwiebel dazu. Rühre 2–3 Minuten, bis sie glasig ist.",
+            "en": "Melt a tablespoon of butter in the pot. Add the onion. Stir for 2–3 minutes until it turns translucent."
+          },
+          "heat": "medium",
+          "durationSec": 150
+        },
+        {
+          "id": "s17",
+          "order": 3,
+          "title": {
+            "de": "Gemüse und Wasser",
+            "en": "Vegetables and water"
+          },
+          "text": {
+            "de": "Gib Kartoffeln und Karotten dazu. Gieße Wasser auf, bis alles knapp bedeckt ist. Brühwürfel hinein.",
+            "en": "Add the potatoes and carrots. Pour in water until everything is just covered. Add the stock cube."
+          },
+          "heat": "high"
+        },
+        {
+          "id": "s18",
+          "order": 4,
+          "title": {
+            "de": "Kochen",
+            "en": "Cook"
+          },
+          "text": {
+            "de": "Aufkochen lassen, dann auf mittlere Stufe stellen. Deckel schräg drauf. 20 Minuten kochen.",
+            "en": "Bring to a boil, then turn down to medium. Lid at an angle. Cook for 20 minutes."
+          },
+          "heat": "medium",
+          "durationSec": 1200,
+          "cue": {
+            "de": "Fertig, wenn eine Gabel ohne Widerstand in eine Kartoffel gleitet.",
+            "en": "Done when a fork slides into a potato without resistance."
+          }
+        },
+        {
+          "id": "s19",
+          "order": 5,
+          "title": {
+            "de": "Zerdrücken",
+            "en": "Mash"
+          },
+          "text": {
+            "de": "Herd aus. Zerdrücke einen Teil der Kartoffeln mit einer Gabel oder einem Kartoffelstampfer direkt im Topf. Je mehr du zerdrückst, desto cremiger wird die Suppe.",
+            "en": "Stove off. Mash some of the potatoes with a fork or masher right in the pot. The more you mash, the creamier the soup."
+          },
+          "heat": "off"
+        },
+        {
+          "id": "s20",
+          "order": 6,
+          "title": {
+            "de": "Abschmecken",
+            "en": "Season"
+          },
+          "text": {
+            "de": "Salz, Pfeffer, eine Prise Majoran und etwas Muskat, wenn vorhanden. Probieren. Nachwürzen. Fertig.",
+            "en": "Salt, pepper, a pinch of marjoram and a little nutmeg if you have it. Taste. Adjust. Done."
+          },
+          "heat": "off"
+        }
+      ],
+      "storage": {
+        "de": "Im Kühlschrank 2–3 Tage haltbar.",
+        "en": "Keeps 2–3 days in the fridge."
+      },
+      "reheating": {
+        "de": "Im Topf langsam erhitzen und umrühren. Kurz aufkochen lassen.",
+        "en": "Reheat slowly in a pot, stirring. Let it briefly boil."
+      },
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "pasta-tomatensosse",
+      "title": {
+        "de": "Pasta mit Tomatensoße",
+        "en": "Pasta with tomato sauce"
+      },
+      "description": {
+        "de": "Aus der Dose, aber selbst gemacht. Besser als das Glas, ehrlich.",
+        "en": "From a can, but homemade. Better than the jar, honestly."
+      },
+      "cuisine": {
+        "de": "Italienisch",
+        "en": "Italian"
+      },
+      "inspiredBy": true,
+      "ingredients": [
+        {
+          "ingredientId": "pasta",
+          "amountPerServing": 100,
+          "unit": "g",
+          "required": true
+        },
+        {
+          "ingredientId": "canned-tomatoes",
+          "amountPerServing": 200,
+          "unit": "g",
+          "required": true,
+          "substitutes": [
+            "tomato"
+          ]
+        },
+        {
+          "ingredientId": "onion",
+          "amountPerServing": 0.5,
+          "unit": "stück",
+          "required": true
+        },
+        {
+          "ingredientId": "garlic",
+          "required": false
+        },
+        {
+          "ingredientId": "olive-oil",
+          "required": true,
+          "substitutes": [
+            "oil",
+            "butter"
+          ]
+        },
+        {
+          "ingredientId": "salt",
+          "required": true
+        },
+        {
+          "ingredientId": "sugar",
+          "required": false
+        },
+        {
+          "ingredientId": "basil",
+          "required": false
+        },
+        {
+          "ingredientId": "cheese",
+          "required": false
+        },
+        {
+          "ingredientId": "chili-flakes",
+          "required": false
+        }
+      ],
+      "baseServings": 2,
+      "tools": [
+        "pot",
+        "pan",
+        "knife",
+        "board"
+      ],
+      "prepMin": 5,
+      "cookMin": 20,
+      "difficulty": "easy",
+      "dietTags": [
+        "vegan",
+        "vegetarian",
+        "lactoseFree"
+      ],
+      "allergens": [
+        "gluten"
+      ],
+      "steps": [
+        {
+          "id": "s21",
+          "order": 1,
+          "title": {
+            "de": "Nudelwasser aufsetzen",
+            "en": "Start the pasta water"
+          },
+          "text": {
+            "de": "Fülle den Topf zu zwei Dritteln mit Wasser. Gib einen gehäuften Teelöffel Salz dazu. Deckel drauf, damit es schneller kocht.",
+            "en": "Fill the pot two-thirds with water. Add a heaped teaspoon of salt. Lid on so it boils faster."
+          },
+          "heat": "high"
+        },
+        {
+          "id": "s22",
+          "order": 2,
+          "title": {
+            "de": "Soßenbasis",
+            "en": "Sauce base"
+          },
+          "text": {
+            "de": "Zwiebel fein würfeln, Knoblauch klein schneiden. Erhitze 2 Esslöffel Olivenöl in der Pfanne. Zwiebel 3 Minuten glasig braten, Knoblauch die letzte Minute dazu.",
+            "en": "Finely dice the onion, chop the garlic. Heat 2 tablespoons of olive oil in the pan. Fry the onion for 3 minutes until translucent, add the garlic in the last minute."
+          },
+          "heat": "medium",
+          "durationSec": 180,
+          "cue": {
+            "de": "Knoblauch verbrennt schnell und wird dann bitter. Er soll nur duften, nicht braun werden.",
+            "en": "Garlic burns fast and turns bitter. It should smell good, not turn brown."
+          }
+        },
+        {
+          "id": "s23",
+          "order": 3,
+          "title": {
+            "de": "Tomaten dazu",
+            "en": "Add the tomatoes"
+          },
+          "text": {
+            "de": "Gieße die Dosentomaten in die Pfanne. Eine Prise Salz, eine Prise Zucker. Auf niedriger Stufe 10–15 Minuten leise blubbern lassen. Ab und zu umrühren.",
+            "en": "Pour the canned tomatoes into the pan. A pinch of salt, a pinch of sugar. Let it bubble quietly on low for 10–15 minutes. Stir now and then."
+          },
+          "heat": "low",
+          "durationSec": 720
+        },
+        {
+          "id": "s24",
+          "order": 4,
+          "title": {
+            "de": "Nudeln kochen",
+            "en": "Cook the pasta"
+          },
+          "text": {
+            "de": "Sobald das Wasser sprudelnd kocht: Nudeln rein, ohne Deckel kochen. Die Zeit steht auf der Packung. Eine Minute vor Ende eine Nudel probieren.",
+            "en": "Once the water is bubbling: pasta in, cook without a lid. The time is on the package. One minute before the end, taste a piece."
+          },
+          "heat": "high",
+          "cue": {
+            "de": "Richtig ist: weich außen, ein kleiner Widerstand in der Mitte.",
+            "en": "Right is: soft outside, a small bite in the middle."
+          }
+        },
+        {
+          "id": "s25",
+          "order": 5,
+          "title": {
+            "de": "Zusammenbringen",
+            "en": "Bring it together"
+          },
+          "text": {
+            "de": "Bevor du das Wasser abgießt: eine halbe Tasse Nudelwasser abschöpfen und aufheben. Nudeln abgießen, in die Soße geben, umrühren. Zu dick? Nudelwasser dazu.",
+            "en": "Before draining: scoop out and keep half a cup of the pasta water. Drain the pasta, add it to the sauce, stir. Too thick? Add pasta water."
+          },
+          "heat": "low",
+          "warning": {
+            "de": "Heißer Dampf beim Abgießen. Gesicht weghalten.",
+            "en": "Hot steam when draining. Keep your face away."
+          }
+        },
+        {
+          "id": "s26",
+          "order": 6,
+          "title": {
+            "de": "Fertig machen",
+            "en": "Finish"
+          },
+          "text": {
+            "de": "Herd aus. Wer hat: Basilikum zerrupfen, Käse reiben, Chiliflocken drüber. Probieren, nachsalzen, essen.",
+            "en": "Stove off. If you have them: tear some basil, grate cheese, add chili flakes. Taste, adjust salt, eat."
+          },
+          "heat": "off"
+        }
+      ],
+      "storage": {
+        "de": "Soße hält 2–3 Tage im Kühlschrank und lässt sich einfrieren. Nudeln am besten frisch kochen.",
+        "en": "The sauce keeps 2–3 days in the fridge and freezes well. Pasta is best cooked fresh."
+      },
+      "reheating": {
+        "de": "Soße im Topf erhitzen. Nudeln kurz in der Soße mitwärmen.",
+        "en": "Reheat the sauce in a pot. Warm the pasta briefly in the sauce."
+      },
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "pasta-e-ceci",
+      "title": {
+        "de": "Pasta e Ceci",
+        "en": "Pasta e Ceci"
+      },
+      "description": {
+        "de": "Nudeln und Kichererbsen in einem Topf. Klingt seltsam, ist ein altes italienisches Alltagsessen.",
+        "en": "Pasta and chickpeas in one pot. Sounds odd, is an old Italian everyday dish."
+      },
+      "cuisine": {
+        "de": "Italienisch",
+        "en": "Italian"
+      },
+      "inspiredBy": true,
+      "ingredients": [
+        {
+          "ingredientId": "pasta",
+          "amountPerServing": 80,
+          "unit": "g",
+          "required": true
+        },
+        {
+          "ingredientId": "chickpeas-canned",
+          "amountPerServing": 120,
+          "unit": "g",
+          "required": true
+        },
+        {
+          "ingredientId": "onion",
+          "amountPerServing": 0.5,
+          "unit": "stück",
+          "required": true
+        },
+        {
+          "ingredientId": "garlic",
+          "required": false
+        },
+        {
+          "ingredientId": "tomato-paste",
+          "required": false
+        },
+        {
+          "ingredientId": "olive-oil",
+          "required": true,
+          "substitutes": [
+            "oil"
+          ]
+        },
+        {
+          "ingredientId": "stock-cube",
+          "required": false
+        },
+        {
+          "ingredientId": "salt",
+          "required": true
+        },
+        {
+          "ingredientId": "chili-flakes",
+          "required": false
+        }
+      ],
+      "baseServings": 2,
+      "tools": [
+        "pot",
+        "knife",
+        "board"
+      ],
+      "prepMin": 5,
+      "cookMin": 20,
+      "difficulty": "easy",
+      "dietTags": [
+        "vegan",
+        "vegetarian",
+        "lactoseFree"
+      ],
+      "allergens": [
+        "gluten"
+      ],
+      "steps": [
+        {
+          "id": "s27",
+          "order": 1,
+          "title": {
+            "de": "Basis anbraten",
+            "en": "Fry the base"
+          },
+          "text": {
+            "de": "Zwiebel fein würfeln. 2 Esslöffel Olivenöl im Topf erhitzen. Zwiebel 3 Minuten anbraten, dann Knoblauch und einen Teelöffel Tomatenmark 1 Minute mitrühren.",
+            "en": "Finely dice the onion. Heat 2 tablespoons of olive oil in the pot. Fry the onion for 3 minutes, then stir in the garlic and a teaspoon of tomato paste for 1 minute."
+          },
+          "heat": "medium",
+          "durationSec": 240
+        },
+        {
+          "id": "s28",
+          "order": 2,
+          "title": {
+            "de": "Kichererbsen dazu",
+            "en": "Add the chickpeas"
+          },
+          "text": {
+            "de": "Kichererbsen aus der Dose abgießen und abspülen. In den Topf geben, 2 Minuten mitbraten. Wer mag, zerdrückt ein Drittel davon mit der Gabel — das macht die Soße cremig.",
+            "en": "Drain and rinse the canned chickpeas. Add to the pot, fry for 2 minutes. If you like, mash a third of them with a fork — it makes the sauce creamy."
+          },
+          "heat": "medium",
+          "durationSec": 120
+        },
+        {
+          "id": "s29",
+          "order": 3,
+          "title": {
+            "de": "Wasser und Nudeln",
+            "en": "Water and pasta"
+          },
+          "text": {
+            "de": "Gieße pro Person ungefähr 300 ml Wasser dazu, Brühwürfel oder Salz hinein. Aufkochen. Dann die Nudeln direkt in den Topf. Kurze Nudeln passen am besten.",
+            "en": "Pour in about 300 ml of water per person, add a stock cube or salt. Bring to a boil. Then add the pasta straight into the pot. Short pasta works best."
+          },
+          "heat": "high"
+        },
+        {
+          "id": "s30",
+          "order": 4,
+          "title": {
+            "de": "Offen köcheln",
+            "en": "Simmer uncovered"
+          },
+          "text": {
+            "de": "Auf mittlere Stufe stellen. Ohne Deckel köcheln, bis die Nudeln weich sind — die Zeit steht auf der Packung, plus 1–2 Minuten. Oft umrühren, sonst kleben die Nudeln.",
+            "en": "Turn down to medium. Simmer without a lid until the pasta is soft — the time on the package plus 1–2 minutes. Stir often or the pasta sticks."
+          },
+          "heat": "medium",
+          "cue": {
+            "de": "Am Ende soll es aussehen wie eine sehr dicke Suppe, nicht wie trockene Nudeln.",
+            "en": "At the end it should look like a very thick soup, not like dry pasta."
+          }
+        },
+        {
+          "id": "s31",
+          "order": 5,
+          "title": {
+            "de": "Abschmecken",
+            "en": "Season"
+          },
+          "text": {
+            "de": "Herd aus. Salz, Pfeffer, Chiliflocken nach Geschmack. Ein Schuss Olivenöl obendrauf lohnt sich.",
+            "en": "Stove off. Salt, pepper, chili flakes to taste. A drizzle of olive oil on top is worth it."
+          },
+          "heat": "off"
+        }
+      ],
+      "storage": {
+        "de": "Hält 2 Tage im Kühlschrank, wird dabei dicker.",
+        "en": "Keeps 2 days in the fridge and thickens as it sits."
+      },
+      "reheating": {
+        "de": "Mit einem Schluck Wasser im Topf erhitzen.",
+        "en": "Reheat in a pot with a splash of water."
+      },
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "gebratener-reis",
+      "title": {
+        "de": "Gebratener Reis mit Ei",
+        "en": "Fried rice with egg"
+      },
+      "description": {
+        "de": "Die beste Verwendung für Reis von gestern. Frisch gekochter Reis geht auch, wird aber weicher.",
+        "en": "The best use for yesterday’s rice. Fresh rice works too, just softer."
+      },
+      "cuisine": {
+        "de": "Ostasiatisch",
+        "en": "East Asian"
+      },
+      "inspiredBy": true,
+      "ingredients": [
+        {
+          "ingredientId": "rice",
+          "amountPerServing": 90,
+          "unit": "g",
+          "required": true
+        },
+        {
+          "ingredientId": "egg",
+          "amountPerServing": 1,
+          "unit": "stück",
+          "required": true
+        },
+        {
+          "ingredientId": "spring-onion",
+          "required": false,
+          "substitutes": [
+            "onion"
+          ]
+        },
+        {
+          "ingredientId": "carrot",
+          "required": false
+        },
+        {
+          "ingredientId": "frozen-peas",
+          "required": false
+        },
+        {
+          "ingredientId": "soy-sauce",
+          "required": true,
+          "substitutes": [
+            "salt"
+          ]
+        },
+        {
+          "ingredientId": "oil",
+          "required": true
+        },
+        {
+          "ingredientId": "garlic",
+          "required": false
+        }
+      ],
+      "baseServings": 2,
+      "tools": [
+        "pan",
+        "knife",
+        "board",
+        "bowl"
+      ],
+      "prepMin": 10,
+      "cookMin": 10,
+      "difficulty": "easy",
+      "dietTags": [
+        "vegetarian",
+        "lactoseFree"
+      ],
+      "allergens": [
+        "egg",
+        "soy",
+        "gluten"
+      ],
+      "steps": [
+        {
+          "id": "s32",
+          "order": 1,
+          "title": {
+            "de": "Vorbereiten",
+            "en": "Prepare"
+          },
+          "text": {
+            "de": "Alles klein schneiden: Frühlingszwiebeln in Ringe, Karotte in winzige Würfel. Eier in eine Tasse aufschlagen und mit einer Gabel verquirlen. Beim Braten geht alles schnell — deshalb erst alles bereitstellen.",
+            "en": "Cut everything small: spring onions into rings, carrot into tiny cubes. Crack the eggs into a cup and beat them with a fork. Frying goes fast — so get everything ready first."
+          }
+        },
+        {
+          "id": "s33",
+          "order": 2,
+          "title": {
+            "de": "Ei braten",
+            "en": "Fry the egg"
+          },
+          "text": {
+            "de": "Einen Esslöffel Öl in der Pfanne erhitzen. Ei hineingießen, 30 Sekunden stocken lassen, dann mit dem Pfannenwender in Stücke schieben. Auf einen Teller nehmen.",
+            "en": "Heat a tablespoon of oil in the pan. Pour in the egg, let it set for 30 seconds, then push it into pieces with a spatula. Move it to a plate."
+          },
+          "heat": "mediumHigh",
+          "durationSec": 90
+        },
+        {
+          "id": "s34",
+          "order": 3,
+          "title": {
+            "de": "Gemüse braten",
+            "en": "Fry the vegetables"
+          },
+          "text": {
+            "de": "Noch etwas Öl in die Pfanne. Karotten 2 Minuten braten, dann Erbsen und das Weiße der Frühlingszwiebeln 1 Minute dazu. Oft rühren.",
+            "en": "A little more oil in the pan. Fry the carrots for 2 minutes, then add the peas and the white parts of the spring onions for 1 minute. Stir often."
+          },
+          "heat": "mediumHigh",
+          "durationSec": 180
+        },
+        {
+          "id": "s35",
+          "order": 4,
+          "title": {
+            "de": "Reis dazu",
+            "en": "Add the rice"
+          },
+          "text": {
+            "de": "Reis in die Pfanne. Klumpen mit dem Pfannenwender zerdrücken. 3–4 Minuten braten und nur alle 30 Sekunden wenden, damit er etwas rösten kann.",
+            "en": "Rice into the pan. Break up clumps with the spatula. Fry for 3–4 minutes and only turn every 30 seconds so it can toast a little."
+          },
+          "heat": "high",
+          "durationSec": 210,
+          "cue": {
+            "de": "Es darf leicht nussig riechen. Einzelne Reiskörner dürfen goldbraun werden.",
+            "en": "A light nutty smell is good. Some grains may turn golden."
+          }
+        },
+        {
+          "id": "s36",
+          "order": 5,
+          "title": {
+            "de": "Fertigstellen",
+            "en": "Finish"
+          },
+          "text": {
+            "de": "Ei zurück in die Pfanne. 1–2 Esslöffel Sojasoße am Rand der Pfanne entlanggießen und alles mischen. Herd aus. Grüne Zwiebelringe drüber.",
+            "en": "Egg back into the pan. Pour 1–2 tablespoons of soy sauce around the edge of the pan and mix everything. Stove off. Green onion rings on top."
+          },
+          "heat": "off"
+        }
+      ],
+      "storage": {
+        "de": "Frisch am besten. Reste maximal 1 Tag kalt lagern und einmal gut durcherhitzen.",
+        "en": "Best fresh. Store leftovers cold for at most 1 day and reheat thoroughly once."
+      },
+      "reheating": {
+        "de": "In der Pfanne heiß braten, bis alles dampft.",
+        "en": "Fry in the pan until everything is steaming hot."
+      },
+      "safety": {
+        "de": "Gekochten Reis nach dem Essen schnell in den Kühlschrank stellen, nicht stundenlang stehen lassen.",
+        "en": "Put cooked rice in the fridge soon after eating; do not leave it out for hours."
+      },
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "ruehrei-brot",
+      "title": {
+        "de": "Rührei aufs Brot",
+        "en": "Scrambled eggs on bread"
+      },
+      "description": {
+        "de": "Das erste Gericht, das man lernen sollte. Zehn Minuten, eine Pfanne, kaum etwas kann schiefgehen.",
+        "en": "The first dish anyone should learn. Ten minutes, one pan, hard to ruin."
+      },
+      "ingredients": [
+        {
+          "ingredientId": "egg",
+          "amountPerServing": 2,
+          "unit": "stück",
+          "required": true
+        },
+        {
+          "ingredientId": "butter",
+          "required": true,
+          "substitutes": [
+            "oil",
+            "olive-oil"
+          ]
+        },
+        {
+          "ingredientId": "salt",
+          "required": true
+        },
+        {
+          "ingredientId": "bread",
+          "amountPerServing": 2,
+          "unit": "stück",
+          "required": false
+        },
+        {
+          "ingredientId": "milk",
+          "required": false
+        },
+        {
+          "ingredientId": "chives",
+          "required": false
+        },
+        {
+          "ingredientId": "pepper",
+          "required": false
+        }
+      ],
+      "baseServings": 1,
+      "tools": [
+        "pan",
+        "bowl"
+      ],
+      "prepMin": 3,
+      "cookMin": 6,
+      "difficulty": "easy",
+      "dietTags": [
+        "vegetarian"
+      ],
+      "allergens": [
+        "egg",
+        "milk",
+        "gluten"
+      ],
+      "steps": [
+        {
+          "id": "s37",
+          "order": 1,
+          "title": {
+            "de": "Eier aufschlagen",
+            "en": "Crack the eggs"
+          },
+          "text": {
+            "de": "Schlage jedes Ei einmal fest an der Tischkante oder einer flachen Fläche an — nicht am Schüsselrand, das drückt Schale hinein. Öffne es mit beiden Daumen über der Schüssel. Fällt Schale hinein: mit einer halben Eierschale herausfischen, das geht am leichtesten.",
+            "en": "Tap each egg firmly once on the table edge or a flat surface — not on the rim of the bowl, that pushes shell in. Open it with both thumbs over the bowl. If shell falls in: fish it out with half an eggshell, that works best."
+          }
+        },
+        {
+          "id": "s38",
+          "order": 2,
+          "title": {
+            "de": "Verquirlen",
+            "en": "Beat"
+          },
+          "text": {
+            "de": "Eine Prise Salz dazu. Wer mag, einen kleinen Schluck Milch. Mit einer Gabel verquirlen, bis alles gleichmäßig gelb ist. Ungefähr 20 Sekunden.",
+            "en": "Add a pinch of salt. If you like, a small splash of milk. Beat with a fork until evenly yellow. About 20 seconds."
+          }
+        },
+        {
+          "id": "s39",
+          "order": 3,
+          "title": {
+            "de": "Pfanne vorbereiten",
+            "en": "Prepare the pan"
+          },
+          "text": {
+            "de": "Ein Stück Butter in die Pfanne, ungefähr so groß wie ein Daumennagel und noch etwas mehr. Herd auf eine niedrige bis mittlere Stufe. Warte, bis die Butter geschmolzen ist und leicht schäumt.",
+            "en": "A piece of butter in the pan, about a thumbnail and a bit more. Stove on low–medium. Wait until the butter is melted and foams a little."
+          },
+          "heat": "low",
+          "durationSec": 60,
+          "cue": {
+            "de": "Die Butter darf nicht braun werden. Wird sie braun: Pfanne kurz vom Herd nehmen.",
+            "en": "The butter must not turn brown. If it does: take the pan off the heat briefly."
+          }
+        },
+        {
+          "id": "s40",
+          "order": 4,
+          "title": {
+            "de": "Ei hinein, langsam schieben",
+            "en": "Egg in, push slowly"
+          },
+          "text": {
+            "de": "Eier in die Pfanne gießen. 15 Sekunden nichts tun. Dann mit dem Pfannenwender langsam vom Rand zur Mitte schieben. Immer wieder. Niedrige Hitze ist der ganze Trick.",
+            "en": "Pour the eggs into the pan. Do nothing for 15 seconds. Then slowly push from the edge to the middle with a spatula. Again and again. Low heat is the whole trick."
+          },
+          "heat": "low",
+          "durationSec": 180,
+          "cue": {
+            "de": "Fertig, wenn nichts mehr flüssig ist, aber alles noch glänzt und weich aussieht. Es gart auf dem Teller noch nach.",
+            "en": "Done when nothing is liquid anymore but everything still looks glossy and soft. It keeps cooking on the plate."
+          }
+        },
+        {
+          "id": "s41",
+          "order": 5,
+          "title": {
+            "de": "Servieren",
+            "en": "Serve"
+          },
+          "text": {
+            "de": "Herd aus, sofort auf das Brot. Pfeffer, Schnittlauch, fertig.",
+            "en": "Stove off, straight onto the bread. Pepper, chives, done."
+          },
+          "heat": "off"
+        }
+      ],
+      "storage": {
+        "de": "Rührei schmeckt nur frisch. Reste besser nicht aufheben.",
+        "en": "Scrambled eggs only taste good fresh. Better not to keep leftovers."
+      },
+      "reheating": {
+        "de": "Nicht empfohlen.",
+        "en": "Not recommended."
+      },
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "haferbrei",
+      "title": {
+        "de": "Haferbrei mit Apfel",
+        "en": "Oat porridge with apple"
+      },
+      "description": {
+        "de": "Warm, günstig, in zehn Minuten fertig. Funktioniert morgens, mittags und um drei Uhr nachts.",
+        "en": "Warm, cheap, ready in ten minutes. Works in the morning, at noon and at 3 a.m."
+      },
+      "ingredients": [
+        {
+          "ingredientId": "oats",
+          "amountPerServing": 50,
+          "unit": "g",
+          "required": true
+        },
+        {
+          "ingredientId": "milk",
+          "amountPerServing": 250,
+          "unit": "ml",
+          "required": true,
+          "substitutes": [
+            "oat-milk"
+          ]
+        },
+        {
+          "ingredientId": "salt",
+          "required": true
+        },
+        {
+          "ingredientId": "apple",
+          "required": false,
+          "substitutes": [
+            "banana"
+          ]
+        },
+        {
+          "ingredientId": "honey",
+          "required": false,
+          "substitutes": [
+            "sugar"
+          ]
+        }
+      ],
+      "baseServings": 1,
+      "tools": [
+        "pot"
+      ],
+      "prepMin": 2,
+      "cookMin": 8,
+      "difficulty": "easy",
+      "dietTags": [
+        "vegetarian"
+      ],
+      "allergens": [
+        "gluten",
+        "milk"
+      ],
+      "steps": [
+        {
+          "id": "s42",
+          "order": 1,
+          "title": {
+            "de": "Alles in den Topf",
+            "en": "Everything in the pot"
+          },
+          "text": {
+            "de": "Haferflocken, Milch und eine winzige Prise Salz in den Topf geben. Das Salz schmeckt man nicht, aber es fehlt, wenn es fehlt.",
+            "en": "Put the oats, milk and a tiny pinch of salt in the pot. You will not taste the salt, but you will miss it if it is missing."
+          }
+        },
+        {
+          "id": "s43",
+          "order": 2,
+          "title": {
+            "de": "Erhitzen",
+            "en": "Heat"
+          },
+          "text": {
+            "de": "Auf mittlerer Stufe erhitzen und dabei rühren. Milch brennt schnell an — deshalb nicht weggehen.",
+            "en": "Heat on medium while stirring. Milk burns quickly — do not walk away."
+          },
+          "heat": "medium",
+          "durationSec": 180
+        },
+        {
+          "id": "s44",
+          "order": 3,
+          "title": {
+            "de": "Köcheln",
+            "en": "Simmer"
+          },
+          "text": {
+            "de": "Sobald es blubbert: eine Stufe runter. 4–5 Minuten weiterrühren, bis der Brei dick wird.",
+            "en": "Once it bubbles: one step down. Keep stirring for 4–5 minutes until the porridge thickens."
+          },
+          "heat": "low",
+          "durationSec": 270,
+          "cue": {
+            "de": "Richtig ist: Der Löffel hinterlässt eine kurze Spur, die langsam zusammenläuft.",
+            "en": "Right is: the spoon leaves a short trail that slowly closes again."
+          }
+        },
+        {
+          "id": "s45",
+          "order": 4,
+          "title": {
+            "de": "Anrichten",
+            "en": "Serve"
+          },
+          "text": {
+            "de": "Herd aus. Apfel in kleine Stücke schneiden und darauf verteilen. Honig darüber. Kurz abkühlen lassen — Haferbrei ist heißer, als er aussieht.",
+            "en": "Stove off. Cut the apple into small pieces and scatter on top. Drizzle with honey. Let it cool a moment — porridge is hotter than it looks."
+          },
+          "heat": "off"
+        }
+      ],
+      "storage": {
+        "de": "Hält 1–2 Tage im Kühlschrank, wird fest.",
+        "en": "Keeps 1–2 days in the fridge and firms up."
+      },
+      "reheating": {
+        "de": "Mit einem Schluck Milch oder Wasser im Topf erwärmen und rühren.",
+        "en": "Warm in a pot with a splash of milk or water, stirring."
+      },
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "ofenkartoffeln-quark",
+      "title": {
+        "de": "Ofenkartoffeln mit Kräuterquark",
+        "en": "Oven potatoes with herb quark"
+      },
+      "description": {
+        "de": "Der Ofen macht die Arbeit. Du schneidest, wartest und rührst einmal Quark an.",
+        "en": "The oven does the work. You cut, wait, and stir up a quark dip once."
+      },
+      "cuisine": {
+        "de": "Deutsch",
+        "en": "German"
+      },
+      "ingredients": [
+        {
+          "ingredientId": "potato",
+          "amountPerServing": 3,
+          "unit": "stück",
+          "required": true
+        },
+        {
+          "ingredientId": "oil",
+          "required": true,
+          "substitutes": [
+            "olive-oil"
+          ]
+        },
+        {
+          "ingredientId": "salt",
+          "required": true
+        },
+        {
+          "ingredientId": "paprika-sweet",
+          "required": false
+        },
+        {
+          "ingredientId": "quark",
+          "amountPerServing": 125,
+          "unit": "g",
+          "required": true,
+          "substitutes": [
+            "yogurt"
+          ]
+        },
+        {
+          "ingredientId": "chives",
+          "required": false,
+          "substitutes": [
+            "parsley",
+            "spring-onion"
+          ]
+        },
+        {
+          "ingredientId": "pepper",
+          "required": false
+        }
+      ],
+      "baseServings": 2,
+      "tools": [
+        "oven",
+        "bakingTray",
+        "knife",
+        "board",
+        "bowl"
+      ],
+      "prepMin": 15,
+      "cookMin": 35,
+      "difficulty": "easy",
+      "dietTags": [
+        "vegetarian",
+        "glutenFree"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "steps": [
+        {
+          "id": "s46",
+          "order": 1,
+          "title": {
+            "de": "Ofen vorheizen",
+            "en": "Preheat the oven"
+          },
+          "text": {
+            "de": "Ofen auf 200 °C Ober-/Unterhitze stellen (180 °C Umluft). Das dauert ungefähr 10 Minuten — genau die Zeit zum Schneiden.",
+            "en": "Set the oven to 200 °C top/bottom heat (180 °C fan). That takes about 10 minutes — exactly the time you need for cutting."
+          }
+        },
+        {
+          "id": "s47",
+          "order": 2,
+          "title": {
+            "de": "Kartoffeln schneiden",
+            "en": "Cut the potatoes"
+          },
+          "text": {
+            "de": "Kartoffeln gründlich waschen. Schälen ist nicht nötig. In Spalten schneiden: erst halbieren, dann jede Hälfte in 3–4 Teile.",
+            "en": "Wash the potatoes well. Peeling is not necessary. Cut into wedges: halve them first, then each half into 3–4 pieces."
+          }
+        },
+        {
+          "id": "s48",
+          "order": 3,
+          "title": {
+            "de": "Würzen und aufs Blech",
+            "en": "Season and onto the tray"
+          },
+          "text": {
+            "de": "Spalten in eine Schüssel, 2 Esslöffel Öl, einen Teelöffel Salz und Paprikapulver dazu. Mit den Händen mischen, bis alles glänzt. Mit Abstand auf ein Blech mit Backpapier legen — liegen sie übereinander, werden sie nicht knusprig.",
+            "en": "Wedges into a bowl, add 2 tablespoons of oil, a teaspoon of salt and paprika. Mix with your hands until everything is shiny. Spread out on a tray with baking paper — if they overlap, they will not get crispy."
+          }
+        },
+        {
+          "id": "s49",
+          "order": 4,
+          "title": {
+            "de": "Backen",
+            "en": "Bake"
+          },
+          "text": {
+            "de": "Blech in die Ofenmitte. 30–35 Minuten backen. Nach 20 Minuten einmal wenden.",
+            "en": "Tray into the middle of the oven. Bake for 30–35 minutes. Turn once after 20 minutes."
+          },
+          "durationSec": 2100,
+          "cue": {
+            "de": "Fertig, wenn die Kanten goldbraun sind und eine Gabel leicht hineingleitet.",
+            "en": "Done when the edges are golden and a fork slides in easily."
+          },
+          "warning": {
+            "de": "Blech nur mit Topflappen anfassen.",
+            "en": "Only touch the tray with oven mitts."
+          }
+        },
+        {
+          "id": "s50",
+          "order": 5,
+          "title": {
+            "de": "Quark anrühren",
+            "en": "Mix the quark"
+          },
+          "text": {
+            "de": "Während die Kartoffeln backen: Quark mit einem Schluck Wasser oder Milch glatt rühren. Schnittlauch klein schneiden und unterrühren. Salz und Pfeffer dazu.",
+            "en": "While the potatoes bake: stir the quark smooth with a splash of water or milk. Chop the chives and stir them in. Add salt and pepper."
+          }
+        },
+        {
+          "id": "s51",
+          "order": 6,
+          "title": {
+            "de": "Servieren",
+            "en": "Serve"
+          },
+          "text": {
+            "de": "Kartoffeln aus dem Ofen, kurz abkühlen lassen, mit dem Quark essen.",
+            "en": "Potatoes out of the oven, let them cool briefly, eat with the quark."
+          }
+        }
+      ],
+      "storage": {
+        "de": "Kartoffeln halten 2 Tage im Kühlschrank, verlieren aber die Knusprigkeit. Quark 1–2 Tage abgedeckt.",
+        "en": "Potatoes keep 2 days in the fridge but lose their crispness. Quark 1–2 days, covered."
+      },
+      "reheating": {
+        "de": "Kartoffeln im Ofen bei 180 °C ungefähr 10 Minuten aufbacken.",
+        "en": "Re-crisp the potatoes in the oven at 180 °C for about 10 minutes."
+      },
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    }
+  ],
+  "tips": [
+    {
+      "id": "store-correctly",
+      "kind": "tip",
+      "category": "store",
+      "title": {
+        "de": "Vorräte richtig lagern",
+        "en": "Store pantry food properly"
+      },
+      "summary": {
+        "de": "Luftdicht, kühl und dunkel aufbewahrt bleibt vieles länger frisch.",
+        "en": "Airtight, cool and dark storage keeps many foods fresh longer."
+      },
+      "scene": "jars",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1,
+      "label": {
+        "de": "Lagern",
+        "en": "Storage"
+      },
+      "body": {
+        "de": [
+          "Trockene Vorräte vor Feuchtigkeit schützen.",
+          "Neue Packungen hinter ältere stellen und zuerst die älteren verbrauchen."
+        ],
+        "en": [
+          "Protect dry pantry foods from moisture.",
+          "Place new packs behind older ones and use older food first."
+        ]
+      }
+    },
+    {
+      "id": "use-leftovers",
+      "kind": "tip",
+      "category": "cook",
+      "title": {
+        "de": "Reste kreativ verwerten",
+        "en": "Use leftovers creatively"
+      },
+      "summary": {
+        "de": "Aus Resten entstehen mit einer einfachen Basis neue Gerichte.",
+        "en": "A simple base can turn leftovers into a new meal."
+      },
+      "scene": "leftovers",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1,
+      "label": {
+        "de": "Kochen",
+        "en": "Cooking"
+      },
+      "body": {
+        "de": [
+          "Reste nach Zutatenart sortieren: Gemüse, Kohlenhydrate und Protein.",
+          "Mit Suppe, Pfanne oder Ofengericht eine sichere Vorlage wählen."
+        ],
+        "en": [
+          "Sort leftovers by type: vegetables, carbohydrates and protein.",
+          "Choose a safe template such as soup, pan meal or baked dish."
+        ]
+      }
+    },
+    {
+      "id": "fridge-check",
+      "kind": "tip",
+      "category": "shelf",
+      "title": {
+        "de": "Kühlschrank-Check",
+        "en": "Fridge check"
+      },
+      "summary": {
+        "de": "Die richtige Ordnung im Kühlschrank verlängert die Frische deiner Lebensmittel.",
+        "en": "Good fridge organisation helps food stay fresh longer."
+      },
+      "scene": "fridge",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1,
+      "label": {
+        "de": "Haltbarkeit",
+        "en": "Shelf life"
+      },
+      "body": {
+        "de": [
+          "Rohe und verzehrfertige Lebensmittel getrennt halten.",
+          "Reste beschriften und rasch abkühlen lassen, bevor sie gekühlt werden."
+        ],
+        "en": [
+          "Keep raw and ready-to-eat foods separate.",
+          "Label leftovers and cool them promptly before refrigeration."
+        ]
+      }
+    },
+    {
+      "id": "waste-less",
+      "kind": "tip",
+      "category": "earth",
+      "title": {
+        "de": "Weniger verschwenden",
+        "en": "Waste less"
+      },
+      "summary": {
+        "de": "Schon kleine Änderungen im Alltag helfen, Lebensmittel zu sparen.",
+        "en": "Small everyday changes can save food."
+      },
+      "scene": "waste",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1,
+      "label": {
+        "de": "Nachhaltig leben",
+        "en": "Sustainable living"
+      },
+      "body": {
+        "de": [
+          "Vor dem Einkauf Vorrat und Kühlschrank prüfen.",
+          "Mengen realistisch planen und Reste für den nächsten Tag einplanen."
+        ],
+        "en": [
+          "Check pantry and fridge before shopping.",
+          "Plan realistic amounts and schedule leftovers for the next day."
+        ]
+      }
+    },
+    {
+      "id": "herbs-in-oil",
+      "kind": "tip",
+      "category": "waste",
+      "title": {
+        "de": "Kräuter haltbar machen",
+        "en": "Preserve leftover herbs"
+      },
+      "summary": {
+        "de": "Kräuter übrig? Als Pesto oder portionsweise eingefroren bleiben Aromen länger nutzbar.",
+        "en": "Leftover herbs can last longer as pesto or frozen in portions."
+      },
+      "scene": "leftovers",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1,
+      "label": {
+        "de": "FütterMich-Tipp",
+        "en": "FütterMich tip"
+      },
+      "featured": true,
+      "body": {
+        "de": [
+          "Kräuter waschen und vollständig trocknen.",
+          "Mit Öl nur einfrieren; nicht lange bei Raumtemperatur aufbewahren."
+        ],
+        "en": [
+          "Wash herbs and dry completely.",
+          "Freeze when mixed with oil; do not store for long at room temperature."
+        ]
+      }
+    },
+    {
+      "id": "season-calendar",
+      "kind": "article",
+      "category": "earth",
+      "title": {
+        "de": "Saisonkalender",
+        "en": "Season calendar"
+      },
+      "summary": {
+        "de": "Welche Obst- und Gemüsesorten haben gerade Saison?",
+        "en": "Which fruit and vegetables are currently in season?"
+      },
+      "scene": "season",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1,
+      "readingMinutes": 5,
+      "body": {
+        "de": [
+          "Regionale Saisonzeiten unterscheiden sich je nach Wetter und Anbau.",
+          "Nutze Saisonangaben als Orientierung und prüfe die Herkunft beim Einkauf."
+        ],
+        "en": [
+          "Regional seasons vary with weather and farming methods.",
+          "Use season information as guidance and check origin when shopping."
+        ]
+      }
+    },
+    {
+      "id": "shopping-plan",
+      "kind": "article",
+      "category": "waste",
+      "title": {
+        "de": "Einkauf planen",
+        "en": "Plan your shopping"
+      },
+      "summary": {
+        "de": "Mit einer guten Planung kaufst du nur, was du wirklich brauchst.",
+        "en": "Good planning helps you buy only what you need."
+      },
+      "scene": "shopping",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1,
+      "readingMinutes": 4,
+      "body": {
+        "de": [
+          "Plane Gerichte aus vorhandenen Zutaten.",
+          "Schreibe nur fehlende Zutaten auf und berücksichtige Packungsgrößen."
+        ],
+        "en": [
+          "Plan meals around ingredients you already have.",
+          "List only missing items and consider package sizes."
+        ]
+      }
+    },
+    {
+      "id": "ferment-basics",
+      "kind": "article",
+      "category": "shelf",
+      "title": {
+        "de": "Fermentieren leicht gemacht",
+        "en": "Fermentation basics"
+      },
+      "summary": {
+        "de": "Mehr Geschmack und längere Haltbarkeit mit kontrollierten Schritten.",
+        "en": "More flavour and longer storage through controlled steps."
+      },
+      "scene": "ferment",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1,
+      "readingMinutes": 6,
+      "body": {
+        "de": [
+          "Saubere Gefäße und passende Salzkonzentration sind wichtig.",
+          "Bei ungewöhnlichem Geruch, Farbe oder Schimmel das Produkt entsorgen."
+        ],
+        "en": [
+          "Clean containers and an appropriate salt concentration are important.",
+          "Discard if there is unusual smell, colour or mould."
+        ]
+      }
+    },
+    {
+      "id": "compost-101",
+      "kind": "article",
+      "category": "earth",
+      "title": {
+        "de": "Kompostieren 101",
+        "en": "Composting 101"
+      },
+      "summary": {
+        "de": "Aus geeigneten Bioabfällen wird wertvolle Erde.",
+        "en": "Suitable food scraps can become valuable soil."
+      },
+      "scene": "compost",
+      "packId": "pack.alltag-grundlagen",
+      "version": 1,
+      "readingMinutes": 7,
+      "body": {
+        "de": [
+          "Pflanzliche Küchenabfälle mit trockenem Material mischen.",
+          "Fleisch, Fisch und gekochte Speisen nur nach den Regeln deiner lokalen Kompostierung entsorgen."
+        ],
+        "en": [
+          "Mix plant kitchen scraps with dry material.",
+          "Handle meat, fish and cooked food according to local composting rules."
+        ]
+      }
+    }
+  ],
+  "substitutionRules": [],
+  "templates": [
+    {
+      "id": "template-flexible-pan",
+      "title": {
+        "de": "Flexible Pfanne",
+        "en": "Flexible pan meal"
+      },
+      "description": {
+        "de": "Eine schnelle Pfanne aus Gemüse, Protein oder Resten.",
+        "en": "A quick pan meal using vegetables, protein or leftovers."
+      },
+      "keywords": {
+        "de": [
+          "pfanne",
+          "anbraten",
+          "schnell",
+          "gemüsepfanne",
+          "reste"
+        ],
+        "en": [
+          "pan",
+          "stir fry",
+          "quick",
+          "skillet",
+          "leftovers"
+        ]
+      },
+      "acceptedCategories": [
+        "vegetable",
+        "protein",
+        "canned",
+        "herb",
+        "dairy"
+      ],
+      "minimumIngredients": 1,
+      "maximumIngredients": 5,
+      "tools": [
+        "pan",
+        "knife",
+        "board"
+      ],
+      "prepMin": 8,
+      "cookMin": 15,
+      "difficulty": "easy",
+      "steps": [
+        {
+          "id": "s1",
+          "order": 1,
+          "title": {
+            "de": "Vorbereiten",
+            "en": "Prepare"
+          },
+          "text": {
+            "de": "{ingredients} in ähnlich große Stücke schneiden. Harte Zutaten kleiner schneiden als weiche.",
+            "en": "Cut {ingredients} into similar-sized pieces. Cut firm ingredients smaller than soft ones."
+          }
+        },
+        {
+          "id": "s2",
+          "order": 2,
+          "title": {
+            "de": "Pfanne erhitzen",
+            "en": "Heat the pan"
+          },
+          "text": {
+            "de": "Etwas Öl in einer großen Pfanne auf mittlerer bis hoher Stufe erhitzen.",
+            "en": "Heat a little oil in a large pan over medium-high heat."
+          },
+          "heat": "mediumHigh",
+          "durationSec": 120
+        },
+        {
+          "id": "s3",
+          "order": 3,
+          "title": {
+            "de": "Nacheinander braten",
+            "en": "Cook in stages"
+          },
+          "text": {
+            "de": "Zuerst feste Zutaten, dann weichere Zutaten zugeben. {ingredients} insgesamt etwa 8–12 Minuten braten und regelmäßig wenden.",
+            "en": "Add firm ingredients first, then softer ones. Cook {ingredients} for about 8–12 minutes, turning regularly."
+          },
+          "heat": "mediumHigh",
+          "durationSec": 600,
+          "cue": {
+            "de": "Fertig, wenn alles gar ist und leichte Bräunung hat.",
+            "en": "Done when everything is cooked through with light browning."
+          }
+        },
+        {
+          "id": "s4",
+          "order": 4,
+          "title": {
+            "de": "Abschmecken",
+            "en": "Season"
+          },
+          "text": {
+            "de": "Mit {seasoning} abschmecken und sofort servieren.",
+            "en": "Season with {seasoning} and serve immediately."
+          }
+        }
+      ],
+      "safety": {
+        "de": "Tierische Produkte vollständig durchgaren.",
+        "en": "Cook animal products completely."
+      },
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "template-one-pot-soup",
+      "title": {
+        "de": "Einfache Alles-rein-Suppe",
+        "en": "Simple everything-in soup"
+      },
+      "description": {
+        "de": "Eine anpassbare Suppe für Gemüse, Hülsenfrüchte und Getreide.",
+        "en": "An adaptable soup for vegetables, legumes and grains."
+      },
+      "keywords": {
+        "de": [
+          "suppe",
+          "eintopf",
+          "topf",
+          "warm",
+          "günstig"
+        ],
+        "en": [
+          "soup",
+          "stew",
+          "pot",
+          "warm",
+          "cheap"
+        ]
+      },
+      "acceptedCategories": [
+        "vegetable",
+        "protein",
+        "canned",
+        "grain",
+        "herb"
+      ],
+      "minimumIngredients": 1,
+      "maximumIngredients": 6,
+      "tools": [
+        "pot",
+        "knife",
+        "board"
+      ],
+      "prepMin": 10,
+      "cookMin": 25,
+      "difficulty": "easy",
+      "steps": [
+        {
+          "id": "s1",
+          "order": 1,
+          "title": {
+            "de": "Schneiden",
+            "en": "Chop"
+          },
+          "text": {
+            "de": "{ingredients} vorbereiten und in mundgerechte Stücke schneiden.",
+            "en": "Prepare {ingredients} and cut into bite-sized pieces."
+          }
+        },
+        {
+          "id": "s2",
+          "order": 2,
+          "title": {
+            "de": "Basis anbraten",
+            "en": "Cook the base"
+          },
+          "text": {
+            "de": "Etwas Öl im Topf erhitzen. Aromatische Zutaten zuerst 3–4 Minuten anschwitzen.",
+            "en": "Heat a little oil in a pot. Cook aromatic ingredients first for 3–4 minutes."
+          },
+          "heat": "medium",
+          "durationSec": 240
+        },
+        {
+          "id": "s3",
+          "order": 3,
+          "title": {
+            "de": "Köcheln",
+            "en": "Simmer"
+          },
+          "text": {
+            "de": "Restliche Zutaten zugeben, knapp mit Wasser oder Brühe bedecken und 15–25 Minuten sanft köcheln.",
+            "en": "Add the remaining ingredients, barely cover with water or stock and simmer gently for 15–25 minutes."
+          },
+          "heat": "low",
+          "durationSec": 1200,
+          "cue": {
+            "de": "Fertig, wenn die festeste Zutat weich ist.",
+            "en": "Done when the firmest ingredient is tender."
+          }
+        },
+        {
+          "id": "s4",
+          "order": 4,
+          "title": {
+            "de": "Abschmecken",
+            "en": "Season"
+          },
+          "text": {
+            "de": "Mit {seasoning} abschmecken. Bei Bedarf etwas zerdrücken oder pürieren.",
+            "en": "Season with {seasoning}. Mash or blend a little if desired."
+          }
+        }
+      ],
+      "safety": {
+        "de": "Suppe beim Aufwärmen vollständig erhitzen.",
+        "en": "Reheat soup until piping hot."
+      },
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "template-roasted-tray",
+      "title": {
+        "de": "Knuspriges Ofenblech",
+        "en": "Crispy sheet-pan meal"
+      },
+      "description": {
+        "de": "Gemüse oder Protein mit wenig Aufwand im Ofen rösten.",
+        "en": "Roast vegetables or protein in the oven with little effort."
+      },
+      "keywords": {
+        "de": [
+          "ofen",
+          "backen",
+          "rösten",
+          "blech",
+          "knusprig"
+        ],
+        "en": [
+          "oven",
+          "bake",
+          "roast",
+          "tray",
+          "crispy"
+        ]
+      },
+      "acceptedCategories": [
+        "vegetable",
+        "protein"
+      ],
+      "minimumIngredients": 1,
+      "maximumIngredients": 5,
+      "tools": [
+        "oven",
+        "bakingTray",
+        "knife",
+        "board",
+        "bowl"
+      ],
+      "prepMin": 10,
+      "cookMin": 30,
+      "difficulty": "easy",
+      "steps": [
+        {
+          "id": "s1",
+          "order": 1,
+          "title": {
+            "de": "Ofen vorheizen",
+            "en": "Preheat"
+          },
+          "text": {
+            "de": "Ofen auf 200 °C Ober-/Unterhitze vorheizen.",
+            "en": "Preheat the oven to 200 °C conventional heat."
+          }
+        },
+        {
+          "id": "s2",
+          "order": 2,
+          "title": {
+            "de": "Vorbereiten",
+            "en": "Prepare"
+          },
+          "text": {
+            "de": "{ingredients} in ähnlich große Stücke schneiden und mit etwas Öl sowie {seasoning} mischen.",
+            "en": "Cut {ingredients} into similar-sized pieces and toss with a little oil and {seasoning}."
+          }
+        },
+        {
+          "id": "s3",
+          "order": 3,
+          "title": {
+            "de": "Rösten",
+            "en": "Roast"
+          },
+          "text": {
+            "de": "Mit Abstand auf dem Blech verteilen und 25–35 Minuten rösten. Nach der Hälfte wenden.",
+            "en": "Spread out on the tray and roast for 25–35 minutes. Turn halfway through."
+          },
+          "heat": "mediumHigh",
+          "durationSec": 1800,
+          "cue": {
+            "de": "Goldene Ränder und eine weiche Mitte zeigen, dass es fertig ist.",
+            "en": "Golden edges and a tender centre show it is done."
+          },
+          "warning": {
+            "de": "Heißes Blech nur mit Ofenhandschuhen anfassen.",
+            "en": "Handle the hot tray only with oven gloves."
+          }
+        }
+      ],
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "template-rice-bowl",
+      "title": {
+        "de": "Reis- oder Getreide-Bowl",
+        "en": "Rice or grain bowl"
+      },
+      "description": {
+        "de": "Eine einfache Schüssel aus Getreide, Gemüse und Topping.",
+        "en": "A simple bowl built from grains, vegetables and a topping."
+      },
+      "keywords": {
+        "de": [
+          "bowl",
+          "reis",
+          "getreide",
+          "schüssel",
+          "leicht"
+        ],
+        "en": [
+          "bowl",
+          "rice",
+          "grain",
+          "easy"
+        ]
+      },
+      "acceptedCategories": [
+        "grain",
+        "vegetable",
+        "protein",
+        "canned",
+        "herb",
+        "dairy"
+      ],
+      "requiredIngredientIds": [
+        "rice"
+      ],
+      "minimumIngredients": 2,
+      "maximumIngredients": 6,
+      "tools": [
+        "pot",
+        "pan",
+        "knife",
+        "board",
+        "bowl"
+      ],
+      "prepMin": 10,
+      "cookMin": 20,
+      "difficulty": "easy",
+      "steps": [
+        {
+          "id": "s1",
+          "order": 1,
+          "title": {
+            "de": "Reis kochen",
+            "en": "Cook the rice"
+          },
+          "text": {
+            "de": "Reis nach Packungsangabe garen. Danach 5 Minuten ruhen lassen.",
+            "en": "Cook the rice according to the packet. Rest for 5 minutes afterwards."
+          },
+          "heat": "low",
+          "durationSec": 900
+        },
+        {
+          "id": "s2",
+          "order": 2,
+          "title": {
+            "de": "Toppings vorbereiten",
+            "en": "Prepare toppings"
+          },
+          "text": {
+            "de": "{ingredients} passend schneiden. Rohe und gekochte Zutaten getrennt vorbereiten.",
+            "en": "Cut {ingredients} as needed. Prepare raw and cooked ingredients separately."
+          }
+        },
+        {
+          "id": "s3",
+          "order": 3,
+          "title": {
+            "de": "Zusammenstellen",
+            "en": "Assemble"
+          },
+          "text": {
+            "de": "Reis in eine Schüssel geben, die übrigen Zutaten darauf verteilen und mit {seasoning} abschmecken.",
+            "en": "Put rice in a bowl, arrange the other ingredients on top and season with {seasoning}."
+          }
+        }
+      ],
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "template-omelette",
+      "title": {
+        "de": "Resteküche-Omelett",
+        "en": "Leftover omelette"
+      },
+      "description": {
+        "de": "Eier mit kleinen Resten zu einer schnellen Mahlzeit machen.",
+        "en": "Turn eggs and small leftovers into a quick meal."
+      },
+      "keywords": {
+        "de": [
+          "omelett",
+          "ei",
+          "eier",
+          "frühstück",
+          "pfanne"
+        ],
+        "en": [
+          "omelette",
+          "egg",
+          "eggs",
+          "breakfast",
+          "pan"
+        ]
+      },
+      "acceptedCategories": [
+        "vegetable",
+        "herb",
+        "dairy",
+        "protein"
+      ],
+      "requiredIngredientIds": [
+        "egg"
+      ],
+      "minimumIngredients": 1,
+      "maximumIngredients": 5,
+      "tools": [
+        "pan",
+        "bowl",
+        "whisk",
+        "knife",
+        "board"
+      ],
+      "prepMin": 6,
+      "cookMin": 8,
+      "difficulty": "easy",
+      "steps": [
+        {
+          "id": "s1",
+          "order": 1,
+          "title": {
+            "de": "Füllung vorbereiten",
+            "en": "Prepare filling"
+          },
+          "text": {
+            "de": "{ingredients} klein schneiden. Rohe feste Zutaten kurz vorgaren.",
+            "en": "Chop {ingredients}. Briefly pre-cook firm raw ingredients."
+          }
+        },
+        {
+          "id": "s2",
+          "order": 2,
+          "title": {
+            "de": "Eier verquirlen",
+            "en": "Whisk eggs"
+          },
+          "text": {
+            "de": "Eier mit einer Prise Salz verquirlen.",
+            "en": "Whisk the eggs with a pinch of salt."
+          }
+        },
+        {
+          "id": "s3",
+          "order": 3,
+          "title": {
+            "de": "Stocken lassen",
+            "en": "Set the omelette"
+          },
+          "text": {
+            "de": "Pfanne auf mittlere Stufe stellen, Füllung zugeben, Eier darübergießen und langsam stocken lassen.",
+            "en": "Set the pan over medium heat, add the filling, pour over the eggs and let them set slowly."
+          },
+          "heat": "medium",
+          "durationSec": 420,
+          "cue": {
+            "de": "Die Oberfläche soll fast vollständig gestockt sein.",
+            "en": "The surface should be almost completely set."
+          },
+          "warning": {
+            "de": "Ei vollständig stocken lassen.",
+            "en": "Let the egg set completely."
+          }
+        }
+      ],
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "template-pasta-sauce",
+      "title": {
+        "de": "Schnelle Pasta mit Restesauce",
+        "en": "Quick pasta with leftover sauce"
+      },
+      "description": {
+        "de": "Pasta mit einer improvisierten Sauce aus Gemüse oder Vorräten.",
+        "en": "Pasta with an improvised sauce from vegetables or pantry items."
+      },
+      "keywords": {
+        "de": [
+          "pasta",
+          "nudeln",
+          "sauce",
+          "italienisch",
+          "schnell"
+        ],
+        "en": [
+          "pasta",
+          "noodles",
+          "sauce",
+          "italian",
+          "quick"
+        ]
+      },
+      "acceptedCategories": [
+        "vegetable",
+        "protein",
+        "canned",
+        "sauce",
+        "herb",
+        "dairy"
+      ],
+      "requiredIngredientIds": [
+        "pasta"
+      ],
+      "minimumIngredients": 2,
+      "maximumIngredients": 6,
+      "tools": [
+        "pot",
+        "pan",
+        "knife",
+        "board"
+      ],
+      "prepMin": 8,
+      "cookMin": 18,
+      "difficulty": "easy",
+      "steps": [
+        {
+          "id": "s1",
+          "order": 1,
+          "title": {
+            "de": "Pasta kochen",
+            "en": "Cook pasta"
+          },
+          "text": {
+            "de": "Pasta in Salzwasser bissfest kochen. Eine Tasse Kochwasser aufheben.",
+            "en": "Cook pasta in salted water until al dente. Reserve one cup of cooking water."
+          },
+          "heat": "mediumHigh",
+          "durationSec": 600
+        },
+        {
+          "id": "s2",
+          "order": 2,
+          "title": {
+            "de": "Sauce kochen",
+            "en": "Cook sauce"
+          },
+          "text": {
+            "de": "{ingredients} in einer Pfanne garen. Etwas Kochwasser zugeben, bis eine leichte Sauce entsteht.",
+            "en": "Cook {ingredients} in a pan. Add a little pasta water until a light sauce forms."
+          },
+          "heat": "medium",
+          "durationSec": 600
+        },
+        {
+          "id": "s3",
+          "order": 3,
+          "title": {
+            "de": "Vermengen",
+            "en": "Combine"
+          },
+          "text": {
+            "de": "Pasta unter die Sauce heben, mit {seasoning} abschmecken und eine Minute zusammenziehen lassen.",
+            "en": "Toss the pasta through the sauce, season with {seasoning} and let it come together for one minute."
+          },
+          "heat": "low",
+          "durationSec": 60
+        }
+      ],
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "template-crunchy-salad",
+      "title": {
+        "de": "Schneller Vorrats-Salat",
+        "en": "Quick pantry salad"
+      },
+      "description": {
+        "de": "Ein frischer oder sättigender Salat aus dem, was da ist.",
+        "en": "A fresh or filling salad from whatever is available."
+      },
+      "keywords": {
+        "de": [
+          "salat",
+          "kalt",
+          "frisch",
+          "leicht",
+          "ohne kochen"
+        ],
+        "en": [
+          "salad",
+          "cold",
+          "fresh",
+          "light",
+          "no cook"
+        ]
+      },
+      "acceptedCategories": [
+        "vegetable",
+        "fruit",
+        "herb",
+        "protein",
+        "canned",
+        "grain",
+        "dairy"
+      ],
+      "minimumIngredients": 2,
+      "maximumIngredients": 7,
+      "tools": [
+        "knife",
+        "board",
+        "bowl"
+      ],
+      "prepMin": 12,
+      "cookMin": 0,
+      "difficulty": "easy",
+      "steps": [
+        {
+          "id": "s1",
+          "order": 1,
+          "title": {
+            "de": "Vorbereiten",
+            "en": "Prepare"
+          },
+          "text": {
+            "de": "{ingredients} waschen oder abtropfen lassen und mundgerecht schneiden.",
+            "en": "Wash or drain {ingredients} and cut into bite-sized pieces."
+          }
+        },
+        {
+          "id": "s2",
+          "order": 2,
+          "title": {
+            "de": "Dressing",
+            "en": "Dressing"
+          },
+          "text": {
+            "de": "Aus Öl, etwas Säure und {seasoning} ein einfaches Dressing rühren.",
+            "en": "Mix a simple dressing from oil, a little acid and {seasoning}."
+          }
+        },
+        {
+          "id": "s3",
+          "order": 3,
+          "title": {
+            "de": "Mischen",
+            "en": "Combine"
+          },
+          "text": {
+            "de": "Alles erst kurz vor dem Essen mischen und abschmecken.",
+            "en": "Mix everything shortly before eating and adjust the seasoning."
+          }
+        }
+      ],
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "id": "template-simple-sandwich",
+      "title": {
+        "de": "Schneller Brotbelag",
+        "en": "Quick sandwich filling"
+      },
+      "description": {
+        "de": "Aus kleinen Mengen eine einfache Brotmahlzeit machen.",
+        "en": "Turn small amounts into a simple bread meal."
+      },
+      "keywords": {
+        "de": [
+          "brot",
+          "sandwich",
+          "stulle",
+          "belegt",
+          "kalt"
+        ],
+        "en": [
+          "bread",
+          "sandwich",
+          "toast",
+          "cold"
+        ]
+      },
+      "acceptedCategories": [
+        "vegetable",
+        "protein",
+        "dairy",
+        "canned",
+        "herb",
+        "sauce"
+      ],
+      "requiredIngredientIds": [
+        "bread"
+      ],
+      "minimumIngredients": 2,
+      "maximumIngredients": 5,
+      "tools": [
+        "knife",
+        "board",
+        "bowl"
+      ],
+      "prepMin": 8,
+      "cookMin": 0,
+      "difficulty": "easy",
+      "steps": [
+        {
+          "id": "s1",
+          "order": 1,
+          "title": {
+            "de": "Belag vorbereiten",
+            "en": "Prepare filling"
+          },
+          "text": {
+            "de": "{ingredients} klein schneiden, zerdrücken oder verrühren.",
+            "en": "Chop, mash or mix {ingredients}."
+          }
+        },
+        {
+          "id": "s2",
+          "order": 2,
+          "title": {
+            "de": "Abschmecken",
+            "en": "Season"
+          },
+          "text": {
+            "de": "Mit {seasoning} abschmecken. Feuchte Zutaten nur sparsam verwenden.",
+            "en": "Season with {seasoning}. Use wet ingredients sparingly."
+          }
+        },
+        {
+          "id": "s3",
+          "order": 3,
+          "title": {
+            "de": "Belegen",
+            "en": "Assemble"
+          },
+          "text": {
+            "de": "Brot belegen und direkt essen oder kurz toasten.",
+            "en": "Top the bread and eat immediately or toast briefly."
+          }
+        }
+      ],
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    }
+  ],
+  "ingredientKnowledge": [
+    {
+      "ingredientId": "onion",
+      "latinName": "Allium cepa",
+      "tags": {
+        "de": [
+          "Gemüse",
+          "Aromatisch"
+        ],
+        "en": [
+          "Vegetable",
+          "Aromatic"
+        ]
+      },
+      "nutritionPer100g": {
+        "energyKcal": 40,
+        "proteinG": 1.1,
+        "fatG": 0.1,
+        "carbohydratesG": 9.3,
+        "fiberG": 1.7,
+        "waterPercent": 89
+      },
+      "storageTips": [
+        {
+          "id": "cool-dark",
+          "title": {
+            "de": "Kühl, trocken & dunkel",
+            "en": "Cool, dry & dark"
+          },
+          "text": {
+            "de": "Am besten kühl, trocken und dunkel lagern.",
+            "en": "Store in a cool, dry and dark place."
+          },
+          "icon": "cool-dark"
+        },
+        {
+          "id": "no-fridge",
+          "title": {
+            "de": "Nicht im Kühlschrank",
+            "en": "Not in the fridge"
+          },
+          "text": {
+            "de": "Kälte und Feuchtigkeit können ganze Zwiebeln schneller weich machen.",
+            "en": "Cold and moisture can make whole onions soften faster."
+          },
+          "icon": "fridge"
+        },
+        {
+          "id": "airflow",
+          "title": {
+            "de": "Luftig lagern",
+            "en": "Allow airflow"
+          },
+          "text": {
+            "de": "Am besten in einem Netz oder Korb mit guter Luftzirkulation.",
+            "en": "A net or open basket with good airflow works well."
+          },
+          "icon": "airflow"
+        }
+      ],
+      "pairingIngredientIds": [
+        "garlic",
+        "potato",
+        "carrot",
+        "tomato"
+      ],
+      "season": {
+        "region": "DE",
+        "label": {
+          "de": "Juli – März",
+          "en": "July – March"
+        },
+        "activeMonths": [
+          0,
+          1,
+          2,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      "rescue": {
+        "title": {
+          "de": "Schon weiche Stellen?",
+          "en": "Soft spots already?"
+        },
+        "text": {
+          "de": "Weiche oder beschädigte Stellen großzügig entfernen. Bei Schimmel oder starkem Geruch entsorgen.",
+          "en": "Cut away soft or damaged areas generously. Discard if mouldy or strongly off-smelling."
+        },
+        "actionLabel": {
+          "de": "Schnell verkochen",
+          "en": "Cook soon"
+        },
+        "methodId": "cook-soon"
+      },
+      "sourceNote": {
+        "de": "Nährwerte sind ungefähre Referenzwerte und können je nach Sorte und Produkt abweichen.",
+        "en": "Nutrition values are approximate references and can vary by variety and product."
+      },
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "ingredientId": "carrot",
+      "latinName": "Daucus carota",
+      "tags": {
+        "de": [
+          "Gemüse",
+          "Mild"
+        ],
+        "en": [
+          "Vegetable",
+          "Mild"
+        ]
+      },
+      "nutritionPer100g": {
+        "energyKcal": 41,
+        "proteinG": 0.9,
+        "fatG": 0.2,
+        "carbohydratesG": 10,
+        "fiberG": 2.8,
+        "waterPercent": 88
+      },
+      "storageTips": [
+        {
+          "id": "fridge",
+          "title": {
+            "de": "Im Kühlschrank",
+            "en": "In the fridge"
+          },
+          "text": {
+            "de": "Im Gemüsefach bleibt sie länger frisch.",
+            "en": "It stays fresh longer in the vegetable drawer."
+          },
+          "icon": "fridge"
+        },
+        {
+          "id": "dry",
+          "title": {
+            "de": "Trocken halten",
+            "en": "Keep dry"
+          },
+          "text": {
+            "de": "Feuchte Verpackung öffnen oder wechseln, damit sich kein Kondenswasser sammelt.",
+            "en": "Open or change damp packaging so condensation does not collect."
+          },
+          "icon": "container"
+        },
+        {
+          "id": "separate-greens",
+          "title": {
+            "de": "Grün entfernen",
+            "en": "Remove the greens"
+          },
+          "text": {
+            "de": "Karottengrün abtrennen, weil es der Wurzel Feuchtigkeit entzieht.",
+            "en": "Remove carrot tops because they draw moisture from the root."
+          },
+          "icon": "airflow"
+        }
+      ],
+      "pairingIngredientIds": [
+        "onion",
+        "potato",
+        "garlic",
+        "tomato"
+      ],
+      "season": {
+        "region": "DE",
+        "label": {
+          "de": "Juni – November",
+          "en": "June – November"
+        },
+        "activeMonths": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      "rescue": {
+        "title": {
+          "de": "Schon etwas schlapp?",
+          "en": "A little limp?"
+        },
+        "text": {
+          "de": "Kurz in sehr kaltes Wasser legen – oft wird sie wieder knackiger.",
+          "en": "Place it briefly in very cold water; it often becomes crisper again."
+        },
+        "actionLabel": {
+          "de": "Auffrischen",
+          "en": "Refresh"
+        },
+        "methodId": "cold-water"
+      },
+      "sourceNote": {
+        "de": "Nährwerte sind ungefähre Referenzwerte und können je nach Sorte und Produkt abweichen.",
+        "en": "Nutrition values are approximate references and can vary by variety and product."
+      },
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "ingredientId": "tomato",
+      "latinName": "Solanum lycopersicum",
+      "tags": {
+        "de": [
+          "Gemüse",
+          "Saftig"
+        ],
+        "en": [
+          "Vegetable",
+          "Juicy"
+        ]
+      },
+      "nutritionPer100g": {
+        "energyKcal": 18,
+        "proteinG": 0.9,
+        "fatG": 0.2,
+        "carbohydratesG": 3.9,
+        "fiberG": 1.2,
+        "waterPercent": 95
+      },
+      "storageTips": [
+        {
+          "id": "counter",
+          "title": {
+            "de": "Bei Raumtemperatur",
+            "en": "At room temperature"
+          },
+          "text": {
+            "de": "Unreife Tomaten außerhalb des Kühlschranks nachreifen lassen.",
+            "en": "Let unripe tomatoes ripen outside the fridge."
+          },
+          "icon": "counter"
+        },
+        {
+          "id": "stem-side",
+          "title": {
+            "de": "Druck vermeiden",
+            "en": "Avoid pressure"
+          },
+          "text": {
+            "de": "Einlagig lagern und weiche Stellen nicht belasten.",
+            "en": "Store in a single layer and avoid pressure on soft spots."
+          },
+          "icon": "container"
+        },
+        {
+          "id": "fridge-ripe",
+          "title": {
+            "de": "Sehr reif kurz kühlen",
+            "en": "Chill briefly when very ripe"
+          },
+          "text": {
+            "de": "Sehr reife Tomaten können kurz gekühlt werden; vor dem Essen wieder temperieren.",
+            "en": "Very ripe tomatoes can be chilled briefly; let them warm before eating."
+          },
+          "icon": "fridge"
+        }
+      ],
+      "pairingIngredientIds": [
+        "onion",
+        "garlic",
+        "rice",
+        "egg"
+      ],
+      "season": {
+        "region": "DE",
+        "label": {
+          "de": "Juli – Oktober",
+          "en": "July – October"
+        },
+        "activeMonths": [
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "rescue": {
+        "title": {
+          "de": "Sehr weich geworden?",
+          "en": "Very soft?"
+        },
+        "text": {
+          "de": "Perfekt für Sauce, Suppe oder schnelles Einkochen. Bei Schimmel entsorgen.",
+          "en": "Great for sauce, soup or quick cooking. Discard if mouldy."
+        },
+        "actionLabel": {
+          "de": "Sauce kochen",
+          "en": "Cook a sauce"
+        },
+        "methodId": "cook-sauce"
+      },
+      "sourceNote": {
+        "de": "Nährwerte sind ungefähre Referenzwerte und können je nach Sorte und Produkt abweichen.",
+        "en": "Nutrition values are approximate references and can vary by variety and product."
+      },
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "ingredientId": "potato",
+      "latinName": "Solanum tuberosum",
+      "tags": {
+        "de": [
+          "Gemüse",
+          "Sättigend"
+        ],
+        "en": [
+          "Vegetable",
+          "Filling"
+        ]
+      },
+      "nutritionPer100g": {
+        "energyKcal": 77,
+        "proteinG": 2,
+        "fatG": 0.1,
+        "carbohydratesG": 17,
+        "fiberG": 2.2,
+        "waterPercent": 79
+      },
+      "storageTips": [
+        {
+          "id": "cool-dark",
+          "title": {
+            "de": "Kühl & dunkel",
+            "en": "Cool & dark"
+          },
+          "text": {
+            "de": "Vor Licht schützen, damit die Kartoffeln nicht grün werden.",
+            "en": "Protect from light so potatoes do not turn green."
+          },
+          "icon": "cool-dark"
+        },
+        {
+          "id": "airflow",
+          "title": {
+            "de": "Luftig lagern",
+            "en": "Allow airflow"
+          },
+          "text": {
+            "de": "Nicht luftdicht verschließen; Papier, Korb oder Netz sind besser.",
+            "en": "Do not seal airtight; paper, a basket or a net is better."
+          },
+          "icon": "airflow"
+        },
+        {
+          "id": "separate-onions",
+          "title": {
+            "de": "Getrennt von Zwiebeln",
+            "en": "Separate from onions"
+          },
+          "text": {
+            "de": "Für längere Lagerung Kartoffeln und Zwiebeln getrennt halten.",
+            "en": "For longer storage, keep potatoes and onions separate."
+          },
+          "icon": "container"
+        }
+      ],
+      "pairingIngredientIds": [
+        "onion",
+        "garlic",
+        "carrot",
+        "egg"
+      ],
+      "season": {
+        "region": "DE",
+        "label": {
+          "de": "Juni – Februar",
+          "en": "June – February"
+        },
+        "activeMonths": [
+          0,
+          1,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      "rescue": {
+        "title": {
+          "de": "Keime oder grüne Stellen?",
+          "en": "Sprouts or green areas?"
+        },
+        "text": {
+          "de": "Kleine Keime und grüne Stellen großzügig entfernen. Stark grüne, bittere oder schrumpelige Kartoffeln nicht verwenden.",
+          "en": "Remove small sprouts and green areas generously. Do not use heavily green, bitter or shrivelled potatoes."
+        },
+        "actionLabel": {
+          "de": "Prüfen & vorbereiten",
+          "en": "Inspect and prepare"
+        },
+        "methodId": "trim-check"
+      },
+      "sourceNote": {
+        "de": "Nährwerte sind ungefähre Referenzwerte und können je nach Sorte und Produkt abweichen.",
+        "en": "Nutrition values are approximate references and can vary by variety and product."
+      },
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "ingredientId": "egg",
+      "latinName": "Gallus gallus domesticus",
+      "tags": {
+        "de": [
+          "Protein",
+          "Alltag"
+        ],
+        "en": [
+          "Protein",
+          "Everyday"
+        ]
+      },
+      "nutritionPer100g": {
+        "energyKcal": 155,
+        "proteinG": 13,
+        "fatG": 11,
+        "carbohydratesG": 1.1,
+        "fiberG": 0,
+        "waterPercent": 76
+      },
+      "storageTips": [
+        {
+          "id": "fridge",
+          "title": {
+            "de": "Im Kühlschrank",
+            "en": "In the fridge"
+          },
+          "text": {
+            "de": "In der Originalverpackung kühl lagern.",
+            "en": "Keep chilled in the original carton."
+          },
+          "icon": "fridge"
+        },
+        {
+          "id": "stable-temp",
+          "title": {
+            "de": "Temperatur stabil halten",
+            "en": "Keep temperature stable"
+          },
+          "text": {
+            "de": "Häufige Wechsel zwischen warm und kalt vermeiden.",
+            "en": "Avoid repeated changes between warm and cold."
+          },
+          "icon": "container"
+        },
+        {
+          "id": "use-date",
+          "title": {
+            "de": "Datum beachten",
+            "en": "Check the date"
+          },
+          "text": {
+            "de": "Bei Unsicherheit einzeln in eine Schüssel aufschlagen und Geruch prüfen.",
+            "en": "When unsure, crack separately into a bowl and check the smell."
+          },
+          "icon": "container"
+        }
+      ],
+      "pairingIngredientIds": [
+        "onion",
+        "tomato",
+        "potato",
+        "bread"
+      ],
+      "rescue": {
+        "title": {
+          "de": "MHD erreicht?",
+          "en": "Best-before date reached?"
+        },
+        "text": {
+          "de": "Nur vollständig durchgegart verwenden, wenn Schale, Geruch und Aussehen unauffällig sind. Im Zweifel entsorgen.",
+          "en": "Only use fully cooked if shell, smell and appearance are normal. Discard when in doubt."
+        },
+        "actionLabel": {
+          "de": "Sicher durchgaren",
+          "en": "Cook thoroughly"
+        },
+        "methodId": "cook-through"
+      },
+      "sourceNote": {
+        "de": "Nährwerte sind ungefähre Referenzwerte und können je nach Sorte und Produkt abweichen.",
+        "en": "Nutrition values are approximate references and can vary by variety and product."
+      },
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "ingredientId": "milk",
+      "latinName": "Lac vaccinum",
+      "tags": {
+        "de": [
+          "Milchprodukt",
+          "Kühlware"
+        ],
+        "en": [
+          "Dairy",
+          "Chilled"
+        ]
+      },
+      "nutritionPer100g": {
+        "energyKcal": 64,
+        "proteinG": 3.4,
+        "fatG": 3.6,
+        "carbohydratesG": 4.8,
+        "fiberG": 0,
+        "waterPercent": 88
+      },
+      "storageTips": [
+        {
+          "id": "fridge",
+          "title": {
+            "de": "Kalt lagern",
+            "en": "Keep chilled"
+          },
+          "text": {
+            "de": "Nach dem Öffnen sofort wieder in den Kühlschrank stellen.",
+            "en": "Return to the fridge immediately after opening."
+          },
+          "icon": "fridge"
+        },
+        {
+          "id": "not-door",
+          "title": {
+            "de": "Nicht in die Tür",
+            "en": "Avoid the door"
+          },
+          "text": {
+            "de": "Im kälteren mittleren Bereich ist die Temperatur stabiler.",
+            "en": "The colder middle area has a more stable temperature."
+          },
+          "icon": "container"
+        },
+        {
+          "id": "closed",
+          "title": {
+            "de": "Gut verschließen",
+            "en": "Close well"
+          },
+          "text": {
+            "de": "Gerüche und Verunreinigungen durch einen sauberen Verschluss vermeiden.",
+            "en": "Use a clean closure to avoid odours and contamination."
+          },
+          "icon": "container"
+        }
+      ],
+      "pairingIngredientIds": [
+        "oats",
+        "banana",
+        "egg",
+        "bread"
+      ],
+      "rescue": {
+        "title": {
+          "de": "Riecht oder schmeckt sie anders?",
+          "en": "Smells or tastes different?"
+        },
+        "text": {
+          "de": "Bei saurem Geruch, Klumpen oder aufgeblähter Packung nicht mehr verwenden.",
+          "en": "Do not use if sour-smelling, lumpy or in a swollen package."
+        },
+        "actionLabel": {
+          "de": "Sicherheit prüfen",
+          "en": "Check safety"
+        },
+        "methodId": "sensory-check"
+      },
+      "sourceNote": {
+        "de": "Nährwerte sind ungefähre Referenzwerte und können je nach Sorte und Produkt abweichen.",
+        "en": "Nutrition values are approximate references and can vary by variety and product."
+      },
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    },
+    {
+      "ingredientId": "garlic",
+      "latinName": "Allium sativum",
+      "tags": {
+        "de": [
+          "Gemüse",
+          "Aromatisch"
+        ],
+        "en": [
+          "Vegetable",
+          "Aromatic"
+        ]
+      },
+      "storageTips": [
+        {
+          "id": "cool-dark",
+          "title": {
+            "de": "Kühl, trocken & dunkel",
+            "en": "Cool, dry & dark"
+          },
+          "text": {
+            "de": "Ganze Knollen trocken und vor Licht geschützt lagern.",
+            "en": "Store whole bulbs dry and protected from light."
+          },
+          "icon": "cool-dark"
+        },
+        {
+          "id": "airflow",
+          "title": {
+            "de": "Luftig lagern",
+            "en": "Allow airflow"
+          },
+          "text": {
+            "de": "Netz oder offener Korb statt geschlossener Plastikdose.",
+            "en": "Use a net or open basket rather than a sealed plastic box."
+          },
+          "icon": "airflow"
+        },
+        {
+          "id": "peeled-fridge",
+          "title": {
+            "de": "Geschält kühlen",
+            "en": "Chill when peeled"
+          },
+          "text": {
+            "de": "Geschälte Zehen abgedeckt im Kühlschrank lagern und bald verbrauchen.",
+            "en": "Keep peeled cloves covered in the fridge and use soon."
+          },
+          "icon": "fridge"
+        }
+      ],
+      "pairingIngredientIds": [
+        "onion",
+        "tomato",
+        "potato",
+        "rice"
+      ],
+      "season": {
+        "region": "DE",
+        "label": {
+          "de": "Juli – Oktober",
+          "en": "July – October"
+        },
+        "activeMonths": [
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      "rescue": {
+        "title": {
+          "de": "Beginnt er auszutreiben?",
+          "en": "Starting to sprout?"
+        },
+        "text": {
+          "de": "Kleine grüne Keime entfernen; bei Schimmel, Fäulnis oder starkem Geruch entsorgen.",
+          "en": "Remove small green sprouts; discard if mouldy, rotten or strongly off-smelling."
+        },
+        "actionLabel": {
+          "de": "Schnell verwenden",
+          "en": "Use soon"
+        },
+        "methodId": "cook-soon"
+      },
+      "sourceNote": {
+        "de": "Nährwerte sind ungefähre Referenzwerte und können je nach Sorte und Produkt abweichen.",
+        "en": "Nutrition values are approximate references and can vary by variety and product."
+      },
+      "packId": "pack.alltag-grundlagen",
+      "version": 1
+    }
+  ],
+  "searchConcepts": [],
+  "barcodeProducts": []
+}

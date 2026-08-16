@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "packId": "pack.barcode-starter",
+  "version": "1.0.0",
+  "ingredients": [],
+  "recipes": [],
+  "templates": [],
+  "ingredientKnowledge": [],
+  "tips": [],
+  "searchConcepts": [],
+  "searchModels": [],
+  "barcodeProducts": [
+    {
+      "id": "demo-milk",
+      "barcodes": [
+        "2000000000015"
+      ],
+      "name": {
+        "de": "Demo Vollmilch",
+        "en": "Demo whole milk"
+      },
+      "brand": "FütterMich Demo",
+      "ingredientId": "milk",
+      "quantity": 1,
+      "unit": "Liter",
+      "location": "fridge",
+      "notes": {
+        "de": "Interner Demo-Barcode zum Testen des Offline-Scanners.",
+        "en": "Internal demo barcode for testing the offline scanner."
+      },
+      "packId": "pack.barcode-starter",
+      "version": 1
+    },
+    {
+      "id": "demo-oat-milk",
+      "barcodes": [
+        "2000000000022"
+      ],
+      "name": {
+        "de": "Demo Haferdrink",
+        "en": "Demo oat drink"
+      },
+      "brand": "FütterMich Demo",
+      "ingredientId": "oat-milk",
+      "quantity": 1,
+      "unit": "Liter",
+      "location": "pantry",
+      "notes": {
+        "de": "Interner Demo-Barcode zum Testen des Offline-Scanners.",
+        "en": "Internal demo barcode for testing the offline scanner."
+      },
+      "packId": "pack.barcode-starter",
+      "version": 1
+    },
+    {
+      "id": "demo-canned-tomatoes",
+      "barcodes": [
+        "2000000000039"
+      ],
+      "name": {
+        "de": "Demo gehackte Tomaten",
+        "en": "Demo chopped tomatoes"
+      },
+      "brand": "FütterMich Demo",
+      "ingredientId": "canned-tomatoes",
+      "quantity": 400,
+      "unit": "g",
+      "location": "pantry",
+      "notes": {
+        "de": "Interner Demo-Barcode zum Testen des Offline-Scanners.",
+        "en": "Internal demo barcode for testing the offline scanner."
+      },
+      "packId": "pack.barcode-starter",
+      "version": 1
+    },
+    {
+      "id": "demo-chickpeas",
+      "barcodes": [
+        "2000000000046"
+      ],
+      "name": {
+        "de": "Demo Kichererbsen",
+        "en": "Demo chickpeas"
+      },
+      "brand": "FütterMich Demo",
+      "ingredientId": "chickpeas-canned",
+      "quantity": 400,
+      "unit": "g",
+      "location": "pantry",
+      "notes": {
+        "de": "Interner Demo-Barcode zum Testen des Offline-Scanners.",
+        "en": "Internal demo barcode for testing the offline scanner."
+      },
+      "packId": "pack.barcode-starter",
+      "version": 1
+    },
+    {
+      "id": "demo-pasta",
+      "barcodes": [
+        "2000000000053"
+      ],
+      "name": {
+        "de": "Demo Pasta",
+        "en": "Demo pasta"
+      },
+      "brand": "FütterMich Demo",
+      "ingredientId": "pasta",
+      "quantity": 500,
+      "unit": "g",
+      "location": "pantry",
+      "notes": {
+        "de": "Interner Demo-Barcode zum Testen des Offline-Scanners.",
+        "en": "Internal demo barcode for testing the offline scanner."
+      },
+      "packId": "pack.barcode-starter",
+      "version": 1
+    },
+    {
+      "id": "demo-rice",
+      "barcodes": [
+        "2000000000060"
+      ],
+      "name": {
+        "de": "Demo Reis",
+        "en": "Demo rice"
+      },
+      "brand": "FütterMich Demo",
+      "ingredientId": "rice",
+      "quantity": 1000,
+      "unit": "g",
+      "location": "pantry",
+      "notes": {
+        "de": "Interner Demo-Barcode zum Testen des Offline-Scanners.",
+        "en": "Internal demo barcode for testing the offline scanner."
+      },
+      "packId": "pack.barcode-starter",
+      "version": 1
+    },
+    {
+      "id": "demo-oats",
+      "barcodes": [
+        "2000000000077"
+      ],
+      "name": {
+        "de": "Demo Haferflocken",
+        "en": "Demo oats"
+      },
+      "brand": "FütterMich Demo",
+      "ingredientId": "oats",
+      "quantity": 500,
+      "unit": "g",
+      "location": "pantry",
+      "notes": {
+        "de": "Interner Demo-Barcode zum Testen des Offline-Scanners.",
+        "en": "Internal demo barcode for testing the offline scanner."
+      },
+      "packId": "pack.barcode-starter",
+      "version": 1
+    },
+    {
+      "id": "demo-yogurt",
+      "barcodes": [
+        "2000000000084"
+      ],
+      "name": {
+        "de": "Demo Naturjoghurt",
+        "en": "Demo plain yogurt"
+      },
+      "brand": "FütterMich Demo",
+      "ingredientId": "yogurt",
+      "quantity": 500,
+      "unit": "g",
+      "location": "fridge",
+      "notes": {
+        "de": "Interner Demo-Barcode zum Testen des Offline-Scanners.",
+        "en": "Internal demo barcode for testing the offline scanner."
+      },
+      "packId": "pack.barcode-starter",
+      "version": 1
+    },
+    {
+      "id": "demo-tofu",
+      "barcodes": [
+        "2000000000091"
+      ],
+      "name": {
+        "de": "Demo Naturtofu",
+        "en": "Demo plain tofu"
+      },
+      "brand": "FütterMich Demo",
+      "ingredientId": "tofu",
+      "quantity": 200,
+      "unit": "g",
+      "location": "fridge",
+      "notes": {
+        "de": "Interner Demo-Barcode zum Testen des Offline-Scanners.",
+        "en": "Internal demo barcode for testing the offline scanner."
+      },
+      "packId": "pack.barcode-starter",
+      "version": 1
+    },
+    {
+      "id": "demo-bread",
+      "barcodes": [
+        "2000000000107"
+      ],
+      "name": {
+        "de": "Demo Mischbrot",
+        "en": "Demo mixed bread"
+      },
+      "brand": "FütterMich Demo",
+      "ingredientId": "bread",
+      "quantity": 500,
+      "unit": "g",
+      "location": "counter",
+      "notes": {
+        "de": "Interner Demo-Barcode zum Testen des Offline-Scanners.",
+        "en": "Internal demo barcode for testing the offline scanner."
+      },
+      "packId": "pack.barcode-starter",
+      "version": 1
+    },
+    {
+      "id": "demo-cheese",
+      "barcodes": [
+        "2000000000114"
+      ],
+      "name": {
+        "de": "Demo Schnittkäse",
+        "en": "Demo sliced cheese"
+      },
+      "brand": "FütterMich Demo",
+      "ingredientId": "cheese",
+      "quantity": 250,
+      "unit": "g",
+      "location": "fridge",
+      "notes": {
+        "de": "Interner Demo-Barcode zum Testen des Offline-Scanners.",
+        "en": "Internal demo barcode for testing the offline scanner."
+      },
+      "packId": "pack.barcode-starter",
+      "version": 1
+    },
+    {
+      "id": "demo-coconut-milk",
+      "barcodes": [
+        "2000000000121"
+      ],
+      "name": {
+        "de": "Demo Kokosmilch",
+        "en": "Demo coconut milk"
+      },
+      "brand": "FütterMich Demo",
+      "ingredientId": "coconut-milk",
+      "quantity": 400,
+      "unit": "ml",
+      "location": "pantry",
+      "notes": {
+        "de": "Interner Demo-Barcode zum Testen des Offline-Scanners.",
+        "en": "Internal demo barcode for testing the offline scanner."
+      },
+      "packId": "pack.barcode-starter",
+      "version": 1
+    }
+  ],
+  "substitutionRules": []
+}

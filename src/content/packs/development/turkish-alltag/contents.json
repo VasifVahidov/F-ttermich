@@ -1,0 +1,917 @@
+{
+  "schemaVersion": 1,
+  "packId": "pack.turkish-alltag",
+  "version": "1.0.1",
+  "ingredients": [
+    {
+      "id": "bulgur",
+      "category": "grain",
+      "illustrationId": "rice",
+      "names": {
+        "de": {
+          "one": "Bulgur",
+          "other": "Bulgur",
+          "aliases": [
+            "weizengrütze",
+            "bulgurweizen"
+          ]
+        },
+        "en": {
+          "one": "Bulgur",
+          "other": "Bulgur",
+          "aliases": [
+            "cracked wheat"
+          ]
+        }
+      },
+      "allergens": [
+        "gluten"
+      ],
+      "shelfLife": {
+        "pantry": [
+          180,
+          365
+        ]
+      },
+      "defaultLocation": "pantry",
+      "packId": "pack.turkish-alltag",
+      "version": 1
+    },
+    {
+      "id": "eggplant",
+      "category": "vegetable",
+      "names": {
+        "de": {
+          "one": "Aubergine",
+          "other": "Auberginen",
+          "aliases": [
+            "eierfrucht"
+          ]
+        },
+        "en": {
+          "one": "Eggplant",
+          "other": "Eggplants",
+          "aliases": [
+            "aubergine"
+          ]
+        }
+      },
+      "shelfLife": {
+        "fridge": [
+          4,
+          7
+        ],
+        "counter": [
+          2,
+          4
+        ]
+      },
+      "defaultLocation": "fridge",
+      "packId": "pack.turkish-alltag",
+      "version": 1
+    },
+    {
+      "id": "pul-biber",
+      "category": "spice",
+      "illustrationId": "chili",
+      "names": {
+        "de": {
+          "one": "Pul Biber",
+          "other": "Pul Biber",
+          "aliases": [
+            "türkische chiliflocken",
+            "paprikaflocken"
+          ]
+        },
+        "en": {
+          "one": "Pul biber",
+          "other": "Pul biber",
+          "aliases": [
+            "turkish pepper flakes",
+            "aleppo pepper"
+          ]
+        }
+      },
+      "shelfLife": {
+        "pantry": [
+          180,
+          365
+        ]
+      },
+      "defaultLocation": "pantry",
+      "packId": "pack.turkish-alltag",
+      "version": 1
+    },
+    {
+      "id": "sumac",
+      "category": "spice",
+      "names": {
+        "de": {
+          "one": "Sumach",
+          "other": "Sumach",
+          "aliases": [
+            "sumak"
+          ]
+        },
+        "en": {
+          "one": "Sumac",
+          "other": "Sumac",
+          "aliases": [
+            "sumak"
+          ]
+        }
+      },
+      "shelfLife": {
+        "pantry": [
+          180,
+          365
+        ]
+      },
+      "defaultLocation": "pantry",
+      "packId": "pack.turkish-alltag",
+      "version": 1
+    }
+  ],
+  "recipes": [
+    {
+      "id": "turkish-red-lentil-soup",
+      "title": {
+        "de": "Türkische rote Linsensuppe",
+        "en": "Turkish red lentil soup"
+      },
+      "description": {
+        "de": "Cremige Mercimek Çorbası mit roten Linsen, Karotte und Kreuzkümmel.",
+        "en": "Creamy mercimek çorbası with red lentils, carrot and cumin."
+      },
+      "cuisine": {
+        "de": "Türkisch",
+        "en": "Turkish"
+      },
+      "ingredients": [
+        {
+          "ingredientId": "red-lentils",
+          "amountPerServing": 90,
+          "unit": "g",
+          "required": true
+        },
+        {
+          "ingredientId": "onion",
+          "amountPerServing": 0.5,
+          "unit": "stück",
+          "required": true
+        },
+        {
+          "ingredientId": "carrot",
+          "amountPerServing": 0.5,
+          "unit": "stück",
+          "required": true
+        },
+        {
+          "ingredientId": "tomato-paste",
+          "amountPerServing": 1,
+          "unit": "EL",
+          "required": true
+        },
+        {
+          "ingredientId": "stock-cube",
+          "amountPerServing": 0.5,
+          "unit": "stück",
+          "required": false
+        },
+        {
+          "ingredientId": "cumin",
+          "required": true
+        },
+        {
+          "ingredientId": "paprika-sweet",
+          "required": false
+        },
+        {
+          "ingredientId": "oil",
+          "required": true
+        },
+        {
+          "ingredientId": "lemon",
+          "required": false
+        },
+        {
+          "ingredientId": "salt",
+          "required": true
+        }
+      ],
+      "baseServings": 2,
+      "tools": [
+        "pot",
+        "knife",
+        "board",
+        "blender"
+      ],
+      "prepMin": 10,
+      "cookMin": 25,
+      "difficulty": "easy",
+      "dietTags": [
+        "vegan",
+        "vegetarian",
+        "glutenFree",
+        "lactoseFree"
+      ],
+      "allergens": [],
+      "steps": [
+        {
+          "id": "s1",
+          "order": 1,
+          "title": {
+            "de": "Gemüse vorbereiten",
+            "en": "Prepare the vegetables"
+          },
+          "text": {
+            "de": "Zwiebel und Karotte klein schneiden. Die roten Linsen in einem Sieb kurz abspülen.",
+            "en": "Finely chop the onion and carrot. Rinse the red lentils briefly in a sieve."
+          },
+          "warning": {
+            "de": "Lege ein feuchtes Tuch unter das Schneidebrett, damit es nicht rutscht.",
+            "en": "Put a damp towel under the board so it does not slide."
+          }
+        },
+        {
+          "id": "s2",
+          "order": 2,
+          "title": {
+            "de": "Zwiebel anschwitzen",
+            "en": "Soften the onion"
+          },
+          "text": {
+            "de": "Öl im Topf auf mittlerer Stufe erhitzen. Zwiebel 3 Minuten weich werden lassen.",
+            "en": "Heat oil in the pot over medium heat. Soften the onion for 3 minutes."
+          },
+          "heat": "medium",
+          "durationSec": 180,
+          "cue": {
+            "de": "Die Zwiebel soll glasig sein, nicht dunkelbraun.",
+            "en": "The onion should look translucent, not dark brown."
+          }
+        },
+        {
+          "id": "s3",
+          "order": 3,
+          "title": {
+            "de": "Tomatenmark und Gewürze",
+            "en": "Add tomato paste and spices"
+          },
+          "text": {
+            "de": "Tomatenmark, Kreuzkümmel und Paprikapulver 30 Sekunden mitrühren.",
+            "en": "Stir in tomato paste, cumin and paprika for 30 seconds."
+          },
+          "heat": "medium",
+          "durationSec": 30
+        },
+        {
+          "id": "s4",
+          "order": 4,
+          "title": {
+            "de": "Kochen",
+            "en": "Simmer"
+          },
+          "text": {
+            "de": "Linsen, Karotte und 700 ml Wasser dazugeben. Optional Brühe einrühren. Aufkochen und dann 20 Minuten leise köcheln lassen.",
+            "en": "Add lentils, carrot and 700 ml water. Stir in stock if using. Bring to a boil, then simmer gently for 20 minutes."
+          },
+          "heat": "low",
+          "durationSec": 1200,
+          "cue": {
+            "de": "Linsen und Karotte müssen sehr weich sein.",
+            "en": "The lentils and carrot should be very soft."
+          }
+        },
+        {
+          "id": "s5",
+          "order": 5,
+          "title": {
+            "de": "Pürieren und abschmecken",
+            "en": "Blend and season"
+          },
+          "text": {
+            "de": "Herd ausschalten. Vorsichtig pürieren, salzen und mit Zitronensaft abschmecken.",
+            "en": "Turn off the heat. Blend carefully, season with salt and finish with lemon juice."
+          },
+          "heat": "off",
+          "warning": {
+            "de": "Heiße Suppe kann beim Pürieren spritzen. Den Mixer zuerst tief eintauchen und langsam starten.",
+            "en": "Hot soup can splash while blending. Submerge the blender fully and start slowly."
+          }
+        }
+      ],
+      "storage": {
+        "de": "Abgekühlt und abgedeckt 2–3 Tage im Kühlschrank.",
+        "en": "Keep cooled and covered in the fridge for 2–3 days."
+      },
+      "reheating": {
+        "de": "Unter Rühren erhitzen; bei Bedarf etwas Wasser ergänzen.",
+        "en": "Reheat while stirring; add a little water if needed."
+      },
+      "packId": "pack.turkish-alltag",
+      "version": 1
+    },
+    {
+      "id": "menemen-simple",
+      "title": {
+        "de": "Einfaches Menemen",
+        "en": "Simple menemen"
+      },
+      "description": {
+        "de": "Saftige Eierpfanne mit Tomaten, Paprika und Zwiebeln.",
+        "en": "Juicy egg skillet with tomatoes, pepper and onions."
+      },
+      "cuisine": {
+        "de": "Türkisch",
+        "en": "Turkish"
+      },
+      "ingredients": [
+        {
+          "ingredientId": "egg",
+          "amountPerServing": 2,
+          "unit": "stück",
+          "required": true
+        },
+        {
+          "ingredientId": "tomato",
+          "amountPerServing": 1.5,
+          "unit": "stück",
+          "required": true
+        },
+        {
+          "ingredientId": "bell-pepper-red",
+          "amountPerServing": 0.5,
+          "unit": "stück",
+          "required": true
+        },
+        {
+          "ingredientId": "onion",
+          "amountPerServing": 0.25,
+          "unit": "stück",
+          "required": false
+        },
+        {
+          "ingredientId": "oil",
+          "required": true
+        },
+        {
+          "ingredientId": "pul-biber",
+          "required": false,
+          "substitutes": [
+            "chili-flakes"
+          ]
+        },
+        {
+          "ingredientId": "salt",
+          "required": true
+        },
+        {
+          "ingredientId": "pepper",
+          "required": false
+        }
+      ],
+      "baseServings": 2,
+      "tools": [
+        "pan",
+        "knife",
+        "board",
+        "bowl"
+      ],
+      "prepMin": 8,
+      "cookMin": 12,
+      "difficulty": "easy",
+      "dietTags": [
+        "vegetarian",
+        "glutenFree"
+      ],
+      "allergens": [
+        "egg"
+      ],
+      "steps": [
+        {
+          "id": "s1",
+          "order": 1,
+          "title": {
+            "de": "Schneiden und Eier verrühren",
+            "en": "Chop and whisk"
+          },
+          "text": {
+            "de": "Tomaten und Paprika klein schneiden. Eier in einer Schüssel nur kurz verrühren.",
+            "en": "Chop the tomatoes and pepper. Lightly whisk the eggs in a bowl."
+          },
+          "warning": {
+            "de": "Finger beim Schneiden eingerollt halten.",
+            "en": "Keep fingertips curled while cutting."
+          }
+        },
+        {
+          "id": "s2",
+          "order": 2,
+          "title": {
+            "de": "Gemüse braten",
+            "en": "Cook the vegetables"
+          },
+          "text": {
+            "de": "Öl erhitzen. Optional Zwiebel 2 Minuten braten, dann Paprika 3 Minuten dazugeben.",
+            "en": "Heat the oil. Cook the optional onion for 2 minutes, then add the pepper for 3 minutes."
+          },
+          "heat": "medium",
+          "durationSec": 300
+        },
+        {
+          "id": "s3",
+          "order": 3,
+          "title": {
+            "de": "Tomaten einkochen",
+            "en": "Cook down the tomatoes"
+          },
+          "text": {
+            "de": "Tomaten dazugeben und 4–5 Minuten kochen, bis viel Flüssigkeit verdampft ist.",
+            "en": "Add the tomatoes and cook for 4–5 minutes until much of the liquid has evaporated."
+          },
+          "heat": "medium",
+          "durationSec": 270,
+          "cue": {
+            "de": "Die Mischung soll saftig, aber nicht wässrig sein.",
+            "en": "The mixture should be juicy but not watery."
+          }
+        },
+        {
+          "id": "s4",
+          "order": 4,
+          "title": {
+            "de": "Eier sanft stocken lassen",
+            "en": "Gently set the eggs"
+          },
+          "text": {
+            "de": "Eier, Salz und Pul Biber einrühren. Bei niedriger Hitze 2–3 Minuten langsam rühren.",
+            "en": "Stir in the eggs, salt and pul biber. Stir slowly over low heat for 2–3 minutes."
+          },
+          "heat": "low",
+          "durationSec": 150,
+          "cue": {
+            "de": "Vom Herd nehmen, solange die Eier noch leicht glänzen.",
+            "en": "Remove from heat while the eggs still look slightly glossy."
+          },
+          "warning": {
+            "de": "Eier vollständig erhitzen, wenn du schwanger bist oder ein geschwächtes Immunsystem hast.",
+            "en": "Cook eggs thoroughly if pregnant or immunocompromised."
+          }
+        }
+      ],
+      "storage": {
+        "de": "Am besten frisch essen; Reste höchstens 1 Tag kalt lagern.",
+        "en": "Best eaten fresh; refrigerate leftovers for no more than 1 day."
+      },
+      "reheating": {
+        "de": "Sanft in der Pfanne erhitzen, nicht trocken braten.",
+        "en": "Reheat gently in a pan without drying it out."
+      },
+      "packId": "pack.turkish-alltag",
+      "version": 1
+    },
+    {
+      "id": "chickpea-rice-pilaf",
+      "title": {
+        "de": "Reis mit Kichererbsen",
+        "en": "Chickpea rice pilaf"
+      },
+      "description": {
+        "de": "Ein unkomplizierter Nohutlu Pilav für eine sättigende Mahlzeit.",
+        "en": "A straightforward nohutlu pilav for a filling meal."
+      },
+      "cuisine": {
+        "de": "Türkisch",
+        "en": "Turkish"
+      },
+      "ingredients": [
+        {
+          "ingredientId": "rice",
+          "amountPerServing": 85,
+          "unit": "g",
+          "required": true
+        },
+        {
+          "ingredientId": "chickpeas-canned",
+          "amountPerServing": 120,
+          "unit": "g",
+          "required": true
+        },
+        {
+          "ingredientId": "butter",
+          "amountPerServing": 10,
+          "unit": "g",
+          "required": false,
+          "substitutes": [
+            "oil"
+          ]
+        },
+        {
+          "ingredientId": "stock-cube",
+          "required": false
+        },
+        {
+          "ingredientId": "salt",
+          "required": true
+        },
+        {
+          "ingredientId": "pepper",
+          "required": false
+        }
+      ],
+      "baseServings": 2,
+      "tools": [
+        "pot"
+      ],
+      "prepMin": 5,
+      "cookMin": 22,
+      "difficulty": "easy",
+      "dietTags": [
+        "vegetarian",
+        "glutenFree"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "steps": [
+        {
+          "id": "s1",
+          "order": 1,
+          "title": {
+            "de": "Reis waschen",
+            "en": "Rinse the rice"
+          },
+          "text": {
+            "de": "Reis in einem Sieb waschen, bis das Wasser deutlich klarer wird. Kichererbsen abspülen.",
+            "en": "Rinse the rice in a sieve until the water runs much clearer. Rinse the chickpeas."
+          }
+        },
+        {
+          "id": "s2",
+          "order": 2,
+          "title": {
+            "de": "Reis kurz anrösten",
+            "en": "Toast the rice"
+          },
+          "text": {
+            "de": "Butter oder Öl im Topf erhitzen. Reis 2 Minuten rühren, ohne ihn braun werden zu lassen.",
+            "en": "Heat butter or oil in the pot. Stir the rice for 2 minutes without browning it."
+          },
+          "heat": "medium",
+          "durationSec": 120
+        },
+        {
+          "id": "s3",
+          "order": 3,
+          "title": {
+            "de": "Garen",
+            "en": "Cook"
+          },
+          "text": {
+            "de": "Kichererbsen und 340 ml Wasser dazugeben. Optional Brühe einrühren. Aufkochen, dann abdecken und 14 Minuten auf niedriger Stufe garen.",
+            "en": "Add chickpeas and 340 ml water. Stir in stock if using. Bring to a boil, cover and cook on low for 14 minutes."
+          },
+          "heat": "low",
+          "durationSec": 840
+        },
+        {
+          "id": "s4",
+          "order": 4,
+          "title": {
+            "de": "Ruhen lassen",
+            "en": "Let it rest"
+          },
+          "text": {
+            "de": "Herd ausschalten und den Reis 5 Minuten mit geschlossenem Deckel ruhen lassen. Danach mit einer Gabel lockern.",
+            "en": "Turn off the heat and let the rice rest covered for 5 minutes. Fluff with a fork."
+          },
+          "heat": "off",
+          "durationSec": 300
+        }
+      ],
+      "storage": {
+        "de": "Schnell abkühlen und 1–2 Tage im Kühlschrank lagern.",
+        "en": "Cool quickly and refrigerate for 1–2 days."
+      },
+      "reheating": {
+        "de": "Mit einem Esslöffel Wasser vollständig dampfend erhitzen.",
+        "en": "Reheat with a tablespoon of water until steaming throughout."
+      },
+      "safety": {
+        "de": "Gekochten Reis nicht länger als nötig bei Raumtemperatur stehen lassen.",
+        "en": "Do not leave cooked rice at room temperature longer than necessary."
+      },
+      "packId": "pack.turkish-alltag",
+      "version": 1
+    },
+    {
+      "id": "cacik-yogurt-cucumber",
+      "title": {
+        "de": "Cacık mit Gurke",
+        "en": "Cacık with cucumber"
+      },
+      "description": {
+        "de": "Kalter Joghurt-Gurken-Dip mit Knoblauch und Kräutern.",
+        "en": "Cold yogurt and cucumber dip with garlic and herbs."
+      },
+      "cuisine": {
+        "de": "Türkisch",
+        "en": "Turkish"
+      },
+      "ingredients": [
+        {
+          "ingredientId": "yogurt",
+          "amountPerServing": 150,
+          "unit": "g",
+          "required": true
+        },
+        {
+          "ingredientId": "cucumber",
+          "amountPerServing": 0.5,
+          "unit": "stück",
+          "required": true
+        },
+        {
+          "ingredientId": "garlic",
+          "amountPerServing": 0.5,
+          "unit": "zehe",
+          "required": false
+        },
+        {
+          "ingredientId": "olive-oil",
+          "required": false
+        },
+        {
+          "ingredientId": "parsley",
+          "required": false,
+          "substitutes": [
+            "chives"
+          ]
+        },
+        {
+          "ingredientId": "salt",
+          "required": true
+        }
+      ],
+      "baseServings": 2,
+      "tools": [
+        "bowl",
+        "grater",
+        "knife",
+        "board"
+      ],
+      "prepMin": 10,
+      "cookMin": 0,
+      "difficulty": "easy",
+      "dietTags": [
+        "vegetarian",
+        "glutenFree"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "steps": [
+        {
+          "id": "s1",
+          "order": 1,
+          "title": {
+            "de": "Gurke vorbereiten",
+            "en": "Prepare the cucumber"
+          },
+          "text": {
+            "de": "Gurke grob raspeln oder sehr klein schneiden. Leicht salzen und 5 Minuten stehen lassen.",
+            "en": "Coarsely grate or finely chop the cucumber. Salt lightly and leave for 5 minutes."
+          },
+          "durationSec": 300,
+          "warning": {
+            "de": "Beim Reiben die Finger von der Reibefläche fernhalten.",
+            "en": "Keep fingers away from the grating surface."
+          }
+        },
+        {
+          "id": "s2",
+          "order": 2,
+          "title": {
+            "de": "Ausdrücken",
+            "en": "Squeeze"
+          },
+          "text": {
+            "de": "Die Gurke mit sauberen Händen oder in einem Tuch sanft ausdrücken.",
+            "en": "Gently squeeze the cucumber with clean hands or in a cloth."
+          }
+        },
+        {
+          "id": "s3",
+          "order": 3,
+          "title": {
+            "de": "Mischen",
+            "en": "Mix"
+          },
+          "text": {
+            "de": "Joghurt, Gurke, optional Knoblauch und Kräuter vermischen. Mit wenig Wasser cremig rühren und abschmecken.",
+            "en": "Mix yogurt, cucumber, optional garlic and herbs. Stir in a little water until creamy and season to taste."
+          }
+        },
+        {
+          "id": "s4",
+          "order": 4,
+          "title": {
+            "de": "Kalt stellen",
+            "en": "Chill"
+          },
+          "text": {
+            "de": "Bis zum Essen kalt stellen. Vor dem Servieren optional Olivenöl darübergeben.",
+            "en": "Keep chilled until serving. Drizzle with olive oil if desired."
+          },
+          "durationSec": 600
+        }
+      ],
+      "storage": {
+        "de": "Abgedeckt 1–2 Tage im Kühlschrank.",
+        "en": "Keep covered in the fridge for 1–2 days."
+      },
+      "reheating": {
+        "de": "Nicht erhitzen; kalt servieren.",
+        "en": "Do not reheat; serve cold."
+      },
+      "packId": "pack.turkish-alltag",
+      "version": 1
+    },
+    {
+      "id": "bulgur-tomato-pilaf",
+      "title": {
+        "de": "Bulgur-Pilav mit Tomate",
+        "en": "Tomato bulgur pilaf"
+      },
+      "description": {
+        "de": "Herzhafter Bulgur mit Tomatenmark, Paprika und Zwiebeln.",
+        "en": "Savory bulgur with tomato paste, pepper and onions."
+      },
+      "cuisine": {
+        "de": "Türkisch",
+        "en": "Turkish"
+      },
+      "ingredients": [
+        {
+          "ingredientId": "bulgur",
+          "amountPerServing": 90,
+          "unit": "g",
+          "required": true
+        },
+        {
+          "ingredientId": "onion",
+          "amountPerServing": 0.5,
+          "unit": "stück",
+          "required": true
+        },
+        {
+          "ingredientId": "bell-pepper-red",
+          "amountPerServing": 0.5,
+          "unit": "stück",
+          "required": false
+        },
+        {
+          "ingredientId": "tomato-paste",
+          "amountPerServing": 1,
+          "unit": "EL",
+          "required": true
+        },
+        {
+          "ingredientId": "canned-tomatoes",
+          "amountPerServing": 100,
+          "unit": "g",
+          "required": false,
+          "substitutes": [
+            "tomato"
+          ]
+        },
+        {
+          "ingredientId": "oil",
+          "required": true
+        },
+        {
+          "ingredientId": "pul-biber",
+          "required": false,
+          "substitutes": [
+            "chili-flakes"
+          ]
+        },
+        {
+          "ingredientId": "salt",
+          "required": true
+        }
+      ],
+      "baseServings": 2,
+      "tools": [
+        "pot",
+        "knife",
+        "board"
+      ],
+      "prepMin": 8,
+      "cookMin": 22,
+      "difficulty": "easy",
+      "dietTags": [
+        "vegan",
+        "vegetarian",
+        "lactoseFree"
+      ],
+      "allergens": [
+        "gluten"
+      ],
+      "steps": [
+        {
+          "id": "s1",
+          "order": 1,
+          "title": {
+            "de": "Gemüse schneiden",
+            "en": "Chop the vegetables"
+          },
+          "text": {
+            "de": "Zwiebel und optional Paprika klein schneiden.",
+            "en": "Finely chop the onion and optional pepper."
+          },
+          "warning": {
+            "de": "Das Schneidebrett gegen Verrutschen sichern.",
+            "en": "Secure the cutting board so it cannot slide."
+          }
+        },
+        {
+          "id": "s2",
+          "order": 2,
+          "title": {
+            "de": "Basis anbraten",
+            "en": "Cook the base"
+          },
+          "text": {
+            "de": "Öl erhitzen. Zwiebel und Paprika 4 Minuten weich braten.",
+            "en": "Heat the oil. Cook onion and pepper for 4 minutes until soft."
+          },
+          "heat": "medium",
+          "durationSec": 240
+        },
+        {
+          "id": "s3",
+          "order": 3,
+          "title": {
+            "de": "Tomate und Bulgur",
+            "en": "Add tomato and bulgur"
+          },
+          "text": {
+            "de": "Tomatenmark 30 Sekunden mitrühren. Bulgur, Dosentomaten und 360 ml Wasser dazugeben.",
+            "en": "Stir in tomato paste for 30 seconds. Add bulgur, canned tomatoes and 360 ml water."
+          },
+          "heat": "medium",
+          "durationSec": 30
+        },
+        {
+          "id": "s4",
+          "order": 4,
+          "title": {
+            "de": "Leise garen",
+            "en": "Simmer gently"
+          },
+          "text": {
+            "de": "Aufkochen, salzen, abdecken und 12–15 Minuten auf niedriger Stufe garen.",
+            "en": "Bring to a boil, season, cover and cook on low for 12–15 minutes."
+          },
+          "heat": "low",
+          "durationSec": 810,
+          "cue": {
+            "de": "Der Bulgur soll weich sein und die Flüssigkeit aufgenommen haben.",
+            "en": "The bulgur should be tender and the liquid absorbed."
+          }
+        },
+        {
+          "id": "s5",
+          "order": 5,
+          "title": {
+            "de": "Ruhen lassen",
+            "en": "Rest"
+          },
+          "text": {
+            "de": "Herd ausschalten, 5 Minuten ruhen lassen und mit einer Gabel lockern.",
+            "en": "Turn off the heat, rest for 5 minutes and fluff with a fork."
+          },
+          "heat": "off",
+          "durationSec": 300
+        }
+      ],
+      "storage": {
+        "de": "Abgekühlt 2 Tage im Kühlschrank.",
+        "en": "Keep cooled in the fridge for 2 days."
+      },
+      "reheating": {
+        "de": "Mit einem Schluck Wasser in Topf oder Pfanne vollständig erhitzen.",
+        "en": "Reheat thoroughly in a pot or pan with a splash of water."
+      },
+      "packId": "pack.turkish-alltag",
+      "version": 1
+    }
+  ],
+  "tips": [],
+  "substitutionRules": [],
+  "templates": [],
+  "searchConcepts": [],
+  "barcodeProducts": []
+}

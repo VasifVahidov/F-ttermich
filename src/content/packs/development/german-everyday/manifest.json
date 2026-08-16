@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "pack.german-everyday",
+  "type": "cuisine",
+  "title": {
+    "de": "Deutsch & Mitteleuropäisch",
+    "en": "German & Central European"
+  },
+  "version": "1.0.0",
+  "languages": [
+    "de",
+    "en"
+  ],
+  "recipeCount": 8,
+  "ingredientCount": 5,
+  "templateCount": 0,
+  "ingredientKnowledgeCount": 3,
+  "tipCount": 2,
+  "searchConceptCount": 6,
+  "searchModelCount": 0,
+  "barcodeProductCount": 0,
+  "license": "MIT",
+  "attribution": "Original FütterMich recipes, safety notes and metadata",
+  "checksum": "sha256:18437128339c816717c36729da34dab2b295f726873e7179f44c4ef17e4d963c",
+  "bundled": false,
+  "minimumAppVersion": "0.1.0",
+  "dependencies": [
+    {
+      "packId": "pack.alltag-grundlagen",
+      "minimumVersion": "1.0.0"
+    }
+  ]
+}

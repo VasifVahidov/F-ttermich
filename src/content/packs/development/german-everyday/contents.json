@@ -1,0 +1,1939 @@
+{
+  "schemaVersion": 1,
+  "packId": "pack.german-everyday",
+  "version": "1.0.0",
+  "ingredients": [
+    {
+      "id": "spaetzle",
+      "category": "grain",
+      "illustrationId": "pasta",
+      "names": {
+        "de": {
+          "one": "Spätzle",
+          "other": "Spätzle",
+          "aliases": [
+            "spaetzle",
+            "eierspätzle",
+            "eierspaetzle"
+          ]
+        },
+        "en": {
+          "one": "Spätzle",
+          "other": "Spätzle",
+          "aliases": [
+            "spaetzle",
+            "german egg noodles"
+          ]
+        }
+      },
+      "allergens": [
+        "gluten",
+        "egg"
+      ],
+      "shelfLife": {
+        "pantry": [
+          180,
+          365
+        ]
+      },
+      "defaultLocation": "pantry",
+      "packId": "pack.german-everyday",
+      "version": 1
+    },
+    {
+      "id": "sauerkraut",
+      "category": "canned",
+      "names": {
+        "de": {
+          "one": "Sauerkraut",
+          "other": "Sauerkraut",
+          "aliases": [
+            "kraut",
+            "weisskraut sauer",
+            "weißkraut sauer"
+          ]
+        },
+        "en": {
+          "one": "Sauerkraut",
+          "other": "Sauerkraut",
+          "aliases": [
+            "fermented cabbage",
+            "sour cabbage"
+          ]
+        }
+      },
+      "shelfLife": {
+        "pantry": [
+          120,
+          365
+        ],
+        "fridge": [
+          3,
+          7
+        ]
+      },
+      "defaultLocation": "pantry",
+      "packId": "pack.german-everyday",
+      "version": 1
+    },
+    {
+      "id": "brown-lentils",
+      "category": "protein",
+      "illustrationId": "green-lentils",
+      "names": {
+        "de": {
+          "one": "Braune Linse",
+          "other": "Braune Linsen",
+          "aliases": [
+            "tellerlinsen",
+            "linsen braun",
+            "berglinsen"
+          ]
+        },
+        "en": {
+          "one": "Brown lentil",
+          "other": "Brown lentils",
+          "aliases": [
+            "whole lentils",
+            "green brown lentils"
+          ]
+        }
+      },
+      "shelfLife": {
+        "pantry": [
+          270,
+          540
+        ]
+      },
+      "defaultLocation": "pantry",
+      "packId": "pack.german-everyday",
+      "version": 1
+    },
+    {
+      "id": "breadcrumbs",
+      "category": "grain",
+      "illustrationId": "bread",
+      "names": {
+        "de": {
+          "one": "Paniermehl",
+          "other": "Paniermehl",
+          "aliases": [
+            "semmelbrösel",
+            "semmelbroesel",
+            "brotbrösel",
+            "brotbroesel"
+          ]
+        },
+        "en": {
+          "one": "Breadcrumbs",
+          "other": "Breadcrumbs",
+          "aliases": [
+            "bread crumbs",
+            "dry breadcrumbs"
+          ]
+        }
+      },
+      "allergens": [
+        "gluten"
+      ],
+      "shelfLife": {
+        "pantry": [
+          90,
+          180
+        ]
+      },
+      "defaultLocation": "pantry",
+      "packId": "pack.german-everyday",
+      "version": 1
+    },
+    {
+      "id": "dill",
+      "category": "herb",
+      "names": {
+        "de": {
+          "one": "Dill",
+          "other": "Dill",
+          "aliases": [
+            "dillspitzen",
+            "dillkraut"
+          ]
+        },
+        "en": {
+          "one": "Dill",
+          "other": "Dill",
+          "aliases": [
+            "fresh dill",
+            "dill weed"
+          ]
+        }
+      },
+      "shelfLife": {
+        "fridge": [
+          3,
+          7
+        ],
+        "freezer": [
+          60,
+          120
+        ]
+      },
+      "defaultLocation": "fridge",
+      "packId": "pack.german-everyday",
+      "version": 1
+    }
+  ],
+  "recipes": [
+    {
+      "id": "german-potato-soup",
+      "title": {
+        "de": "Einfache Kartoffelsuppe",
+        "en": "Simple potato soup"
+      },
+      "description": {
+        "de": "Cremige Kartoffelsuppe mit Karotte, Lauch und Majoran.",
+        "en": "Creamy potato soup with carrot, leek and marjoram."
+      },
+      "cuisine": {
+        "de": "Deutsch / Mitteleuropäisch",
+        "en": "German / Central European"
+      },
+      "ingredients": [
+        {
+          "ingredientId": "potato",
+          "required": true,
+          "amountPerServing": 250,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "carrot",
+          "required": true,
+          "amountPerServing": 0.5,
+          "unit": "stück"
+        },
+        {
+          "ingredientId": "leek",
+          "required": true,
+          "amountPerServing": 0.25,
+          "unit": "stück"
+        },
+        {
+          "ingredientId": "onion",
+          "required": true,
+          "amountPerServing": 0.5,
+          "unit": "stück"
+        },
+        {
+          "ingredientId": "stock-cube",
+          "required": true,
+          "amountPerServing": 0.5,
+          "unit": "stück"
+        },
+        {
+          "ingredientId": "oil",
+          "required": true,
+          "amountPerServing": 1,
+          "unit": "EL"
+        },
+        {
+          "ingredientId": "marjoram",
+          "required": false
+        },
+        {
+          "ingredientId": "cream",
+          "required": false,
+          "amountPerServing": 30,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "salt",
+          "required": true
+        },
+        {
+          "ingredientId": "pepper",
+          "required": true
+        }
+      ],
+      "baseServings": 2,
+      "tools": [
+        "pot",
+        "knife",
+        "board",
+        "blender"
+      ],
+      "prepMin": 10,
+      "cookMin": 30,
+      "difficulty": "easy",
+      "dietTags": [
+        "vegetarian",
+        "glutenFree"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "steps": [
+        {
+          "id": "s1",
+          "order": 1,
+          "title": {
+            "de": "Gemüse schneiden",
+            "en": "Cut the vegetables"
+          },
+          "text": {
+            "de": "Kartoffeln und Karotte schälen. Kartoffeln, Karotte, Lauch und Zwiebel in etwa 2 cm große Stücke schneiden.",
+            "en": "Peel the potatoes and carrot. Cut potatoes, carrot, leek and onion into roughly 2 cm pieces."
+          },
+          "warning": {
+            "de": "Lege ein feuchtes Tuch unter das Brett und schneide langsam.",
+            "en": "Put a damp towel under the board and cut slowly."
+          }
+        },
+        {
+          "id": "s2",
+          "order": 2,
+          "title": {
+            "de": "Zwiebel anschwitzen",
+            "en": "Soften the onion"
+          },
+          "text": {
+            "de": "Öl im Topf bei mittlerer Stufe erhitzen. Zwiebel 3 Minuten weich werden lassen.",
+            "en": "Heat oil in the pot over medium heat. Soften the onion for 3 minutes."
+          },
+          "heat": "medium",
+          "durationSec": 180,
+          "cue": {
+            "de": "Die Zwiebel ist glasig, nicht dunkelbraun.",
+            "en": "The onion is translucent, not dark brown."
+          }
+        },
+        {
+          "id": "s3",
+          "order": 3,
+          "title": {
+            "de": "Suppe kochen",
+            "en": "Simmer the soup"
+          },
+          "text": {
+            "de": "Kartoffeln, Karotte, Lauch, 600 ml Wasser, Brühewürfel und Majoran zugeben. Aufkochen und 20 Minuten auf niedriger Stufe köcheln.",
+            "en": "Add potatoes, carrot, leek, 600 ml water, stock cube and marjoram. Bring to a boil and simmer on low for 20 minutes."
+          },
+          "heat": "low",
+          "durationSec": 1200,
+          "cue": {
+            "de": "Die Kartoffeln lassen sich leicht mit einer Gabel zerdrücken.",
+            "en": "The potatoes crush easily with a fork."
+          },
+          "warning": {
+            "de": "Deckel vom Gesicht weg öffnen, damit heißer Dampf entweicht.",
+            "en": "Open the lid away from your face so hot steam can escape."
+          }
+        },
+        {
+          "id": "s4",
+          "order": 4,
+          "title": {
+            "de": "Pürieren",
+            "en": "Blend"
+          },
+          "text": {
+            "de": "Topf vom Herd nehmen. Vorsichtig pürieren. Optional Sahne einrühren und mit Salz und Pfeffer abschmecken.",
+            "en": "Take the pot off the heat. Blend carefully. Stir in cream if using and season with salt and pepper."
+          },
+          "cue": {
+            "de": "Die Suppe ist glatt oder nur leicht stückig.",
+            "en": "The soup is smooth or only slightly chunky."
+          },
+          "warning": {
+            "de": "Pürierstab erst einschalten, wenn er vollständig eingetaucht ist.",
+            "en": "Switch on the blender only when fully submerged."
+          }
+        }
+      ],
+      "storage": {
+        "de": "Bis zu 2 Tage abgedeckt im Kühlschrank.",
+        "en": "Covered in the fridge for up to 2 days."
+      },
+      "reheating": {
+        "de": "Langsam im Topf erhitzen; bei Bedarf Wasser einrühren.",
+        "en": "Reheat slowly in a pot; add water if needed."
+      },
+      "packId": "pack.german-everyday",
+      "version": 1
+    },
+    {
+      "id": "german-cheese-spaetzle",
+      "title": {
+        "de": "Käsespätzle aus der Pfanne",
+        "en": "Pan-fried cheese spätzle"
+      },
+      "description": {
+        "de": "Schnelle Käsespätzle mit goldenen Zwiebeln und wenig Abwasch.",
+        "en": "Quick cheese spätzle with golden onions and minimal washing up."
+      },
+      "cuisine": {
+        "de": "Deutsch / Mitteleuropäisch",
+        "en": "German / Central European"
+      },
+      "ingredients": [
+        {
+          "ingredientId": "spaetzle",
+          "required": true,
+          "amountPerServing": 150,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "cheese",
+          "required": true,
+          "amountPerServing": 75,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "onion",
+          "required": true,
+          "amountPerServing": 0.5,
+          "unit": "stück"
+        },
+        {
+          "ingredientId": "butter",
+          "required": true,
+          "amountPerServing": 10,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "chives",
+          "required": false
+        },
+        {
+          "ingredientId": "pepper",
+          "required": true
+        },
+        {
+          "ingredientId": "salt",
+          "required": true
+        }
+      ],
+      "baseServings": 2,
+      "tools": [
+        "pan",
+        "knife",
+        "board",
+        "grater"
+      ],
+      "prepMin": 8,
+      "cookMin": 15,
+      "difficulty": "easy",
+      "dietTags": [
+        "vegetarian"
+      ],
+      "allergens": [
+        "gluten",
+        "egg",
+        "milk"
+      ],
+      "steps": [
+        {
+          "id": "s1",
+          "order": 1,
+          "title": {
+            "de": "Vorbereiten",
+            "en": "Prepare"
+          },
+          "text": {
+            "de": "Zwiebel in dünne Streifen schneiden. Käse grob reiben.",
+            "en": "Slice the onion thinly. Grate the cheese."
+          },
+          "warning": {
+            "de": "Fingerkuppen beim Schneiden und Reiben nach innen halten.",
+            "en": "Curl your fingertips inward while slicing and grating."
+          }
+        },
+        {
+          "id": "s2",
+          "order": 2,
+          "title": {
+            "de": "Zwiebel bräunen",
+            "en": "Brown the onion"
+          },
+          "text": {
+            "de": "Butter bei mittlerer Stufe schmelzen. Zwiebel 6 bis 8 Minuten braten und regelmäßig umrühren.",
+            "en": "Melt butter over medium heat. Cook onion for 6 to 8 minutes, stirring regularly."
+          },
+          "heat": "medium",
+          "durationSec": 420,
+          "cue": {
+            "de": "Die Zwiebel ist weich und stellenweise goldbraun.",
+            "en": "The onion is soft and golden in places."
+          }
+        },
+        {
+          "id": "s3",
+          "order": 3,
+          "title": {
+            "de": "Spätzle erwärmen",
+            "en": "Heat the spätzle"
+          },
+          "text": {
+            "de": "Spätzle zugeben und 4 Minuten mitbraten. Bei Bedarf 2 Esslöffel Wasser zugeben.",
+            "en": "Add spätzle and fry for 4 minutes. Add 2 tablespoons of water if needed."
+          },
+          "heat": "medium",
+          "durationSec": 240,
+          "cue": {
+            "de": "Die Spätzle sind vollständig heiß.",
+            "en": "The spätzle are hot throughout."
+          }
+        },
+        {
+          "id": "s4",
+          "order": 4,
+          "title": {
+            "de": "Käse schmelzen",
+            "en": "Melt the cheese"
+          },
+          "text": {
+            "de": "Käse darüberstreuen, Hitze niedrig stellen und 2 bis 3 Minuten abdecken.",
+            "en": "Scatter over the cheese, reduce heat to low and cover for 2 to 3 minutes."
+          },
+          "heat": "low",
+          "durationSec": 150,
+          "cue": {
+            "de": "Der Käse ist vollständig geschmolzen.",
+            "en": "The cheese is fully melted."
+          },
+          "warning": {
+            "de": "Pfannengriff und Deckel können heiß sein.",
+            "en": "The pan handle and lid may be hot."
+          }
+        }
+      ],
+      "storage": {
+        "de": "Höchstens 2 Tage im Kühlschrank.",
+        "en": "No more than 2 days in the fridge."
+      },
+      "reheating": {
+        "de": "Mit einem Esslöffel Wasser in der Pfanne erwärmen.",
+        "en": "Reheat in a pan with a tablespoon of water."
+      },
+      "packId": "pack.german-everyday",
+      "version": 1
+    },
+    {
+      "id": "german-lentil-stew",
+      "title": {
+        "de": "Linseneintopf mit Gemüse",
+        "en": "Lentil and vegetable stew"
+      },
+      "description": {
+        "de": "Herzhafter Eintopf mit braunen Linsen, Kartoffeln und Karotten.",
+        "en": "A hearty stew with brown lentils, potatoes and carrots."
+      },
+      "cuisine": {
+        "de": "Deutsch / Mitteleuropäisch",
+        "en": "German / Central European"
+      },
+      "ingredients": [
+        {
+          "ingredientId": "brown-lentils",
+          "required": true,
+          "amountPerServing": 90,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "potato",
+          "required": true,
+          "amountPerServing": 150,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "carrot",
+          "required": true,
+          "amountPerServing": 0.5,
+          "unit": "stück"
+        },
+        {
+          "ingredientId": "leek",
+          "required": true,
+          "amountPerServing": 0.25,
+          "unit": "stück"
+        },
+        {
+          "ingredientId": "onion",
+          "required": true,
+          "amountPerServing": 0.5,
+          "unit": "stück"
+        },
+        {
+          "ingredientId": "stock-cube",
+          "required": true,
+          "amountPerServing": 0.5,
+          "unit": "stück"
+        },
+        {
+          "ingredientId": "bay-leaf",
+          "required": false,
+          "amountPerServing": 1,
+          "unit": "stück"
+        },
+        {
+          "ingredientId": "vinegar",
+          "required": false,
+          "amountPerServing": 1,
+          "unit": "TL"
+        },
+        {
+          "ingredientId": "oil",
+          "required": true,
+          "amountPerServing": 1,
+          "unit": "EL"
+        },
+        {
+          "ingredientId": "salt",
+          "required": true
+        },
+        {
+          "ingredientId": "pepper",
+          "required": true
+        }
+      ],
+      "baseServings": 2,
+      "tools": [
+        "pot",
+        "knife",
+        "board"
+      ],
+      "prepMin": 12,
+      "cookMin": 38,
+      "difficulty": "easy",
+      "dietTags": [
+        "vegan",
+        "vegetarian",
+        "glutenFree",
+        "lactoseFree"
+      ],
+      "allergens": [],
+      "steps": [
+        {
+          "id": "s1",
+          "order": 1,
+          "title": {
+            "de": "Linsen spülen",
+            "en": "Rinse the lentils"
+          },
+          "text": {
+            "de": "Linsen kalt abspülen. Kartoffeln, Karotte, Lauch und Zwiebel klein schneiden.",
+            "en": "Rinse lentils under cold water. Cut potatoes, carrot, leek and onion into small pieces."
+          },
+          "warning": {
+            "de": "Schneidebrett rutschfest aufstellen.",
+            "en": "Keep the cutting board stable."
+          }
+        },
+        {
+          "id": "s2",
+          "order": 2,
+          "title": {
+            "de": "Gemüse anbraten",
+            "en": "Cook the vegetables"
+          },
+          "text": {
+            "de": "Öl bei mittlerer Stufe erhitzen. Zwiebel, Karotte und Lauch 5 Minuten braten.",
+            "en": "Heat oil over medium heat. Cook onion, carrot and leek for 5 minutes."
+          },
+          "heat": "medium",
+          "durationSec": 300,
+          "cue": {
+            "de": "Das Gemüse riecht aromatisch und ist etwas weicher.",
+            "en": "The vegetables smell aromatic and are slightly softer."
+          }
+        },
+        {
+          "id": "s3",
+          "order": 3,
+          "title": {
+            "de": "Eintopf köcheln",
+            "en": "Simmer the stew"
+          },
+          "text": {
+            "de": "Linsen, Kartoffeln, 750 ml Wasser, Brühewürfel und Lorbeerblatt zugeben. Aufkochen und 28 bis 32 Minuten auf niedriger Stufe köcheln.",
+            "en": "Add lentils, potatoes, 750 ml water, stock cube and bay leaf. Bring to a boil and simmer on low for 28 to 32 minutes."
+          },
+          "heat": "low",
+          "durationSec": 1800,
+          "cue": {
+            "de": "Die Linsen sind vollständig weich.",
+            "en": "The lentils are fully tender."
+          },
+          "warning": {
+            "de": "Linsen bei Bedarf länger kochen; nicht halbgar servieren.",
+            "en": "Cook lentils longer if needed; do not serve them half-cooked."
+          }
+        },
+        {
+          "id": "s4",
+          "order": 4,
+          "title": {
+            "de": "Abschmecken",
+            "en": "Season"
+          },
+          "text": {
+            "de": "Lorbeerblatt entfernen. Mit Salz, Pfeffer und optional Essig abschmecken.",
+            "en": "Remove the bay leaf. Season with salt, pepper and optional vinegar."
+          }
+        }
+      ],
+      "storage": {
+        "de": "Bis zu 3 Tage im Kühlschrank oder portionsweise einfrieren.",
+        "en": "Up to 3 days in the fridge or freeze in portions."
+      },
+      "reheating": {
+        "de": "Im Topf vollständig erhitzen; bei Bedarf Wasser zugeben.",
+        "en": "Reheat thoroughly in a pot; add water if needed."
+      },
+      "packId": "pack.german-everyday",
+      "version": 1
+    },
+    {
+      "id": "german-potato-pancakes",
+      "title": {
+        "de": "Kartoffelpuffer mit Kräuterquark",
+        "en": "Potato pancakes with herb quark"
+      },
+      "description": {
+        "de": "Knusprige Kartoffelpuffer aus wenigen Zutaten.",
+        "en": "Crisp potato pancakes made from a few ingredients."
+      },
+      "cuisine": {
+        "de": "Deutsch / Mitteleuropäisch",
+        "en": "German / Central European"
+      },
+      "ingredients": [
+        {
+          "ingredientId": "potato",
+          "required": true,
+          "amountPerServing": 300,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "onion",
+          "required": true,
+          "amountPerServing": 0.25,
+          "unit": "stück"
+        },
+        {
+          "ingredientId": "egg",
+          "required": true,
+          "amountPerServing": 0.5,
+          "unit": "stück"
+        },
+        {
+          "ingredientId": "flour",
+          "required": true,
+          "amountPerServing": 1,
+          "unit": "EL"
+        },
+        {
+          "ingredientId": "oil",
+          "required": true,
+          "amountPerServing": 2,
+          "unit": "EL"
+        },
+        {
+          "ingredientId": "quark",
+          "required": true,
+          "amountPerServing": 100,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "chives",
+          "required": false
+        },
+        {
+          "ingredientId": "salt",
+          "required": true
+        },
+        {
+          "ingredientId": "pepper",
+          "required": true
+        }
+      ],
+      "baseServings": 2,
+      "tools": [
+        "pan",
+        "bowl",
+        "grater",
+        "knife",
+        "board"
+      ],
+      "prepMin": 15,
+      "cookMin": 20,
+      "difficulty": "easy",
+      "dietTags": [
+        "vegetarian"
+      ],
+      "allergens": [
+        "egg",
+        "gluten",
+        "milk"
+      ],
+      "steps": [
+        {
+          "id": "s1",
+          "order": 1,
+          "title": {
+            "de": "Kartoffeln reiben",
+            "en": "Grate the potatoes"
+          },
+          "text": {
+            "de": "Kartoffeln schälen und grob reiben. Zwiebel fein reiben oder sehr klein schneiden.",
+            "en": "Peel and coarsely grate potatoes. Grate onion finely or chop very small."
+          },
+          "warning": {
+            "de": "Den letzten kleinen Rest nicht bis an die Finger reiben.",
+            "en": "Do not grate the final small piece all the way to your fingers."
+          }
+        },
+        {
+          "id": "s2",
+          "order": 2,
+          "title": {
+            "de": "Masse mischen",
+            "en": "Mix the batter"
+          },
+          "text": {
+            "de": "Kartoffeln leicht ausdrücken. Mit Zwiebel, Ei, Mehl, Salz und Pfeffer mischen.",
+            "en": "Squeeze potatoes lightly. Mix with onion, egg, flour, salt and pepper."
+          }
+        },
+        {
+          "id": "s3",
+          "order": 3,
+          "title": {
+            "de": "Puffer braten",
+            "en": "Fry the pancakes"
+          },
+          "text": {
+            "de": "Öl bei mittlerer bis hoher Stufe erhitzen. Kleine flache Puffer je Seite 3 bis 4 Minuten braten.",
+            "en": "Heat oil over medium-high heat. Fry small flat pancakes for 3 to 4 minutes per side."
+          },
+          "heat": "mediumHigh",
+          "durationSec": 420,
+          "cue": {
+            "de": "Beide Seiten sind goldbraun und die Mitte ist fest.",
+            "en": "Both sides are golden and the centre is firm."
+          },
+          "warning": {
+            "de": "Heißes Öl kann spritzen. Puffer vom Körper weg einlegen.",
+            "en": "Hot oil can spit. Lower pancakes into the pan away from your body."
+          }
+        },
+        {
+          "id": "s4",
+          "order": 4,
+          "title": {
+            "de": "Quark anrühren",
+            "en": "Mix the quark"
+          },
+          "text": {
+            "de": "Quark mit Schnittlauch, Salz und 1 bis 2 Esslöffeln Wasser glatt rühren.",
+            "en": "Mix quark with chives, salt and 1 to 2 tablespoons of water."
+          }
+        }
+      ],
+      "storage": {
+        "de": "Puffer und Quark getrennt höchstens 2 Tage im Kühlschrank.",
+        "en": "Keep pancakes and quark separately in the fridge for no more than 2 days."
+      },
+      "reheating": {
+        "de": "Puffer trocken in Pfanne oder Ofen erhitzen; Quark kalt lassen.",
+        "en": "Reheat pancakes in a dry pan or oven; keep quark cold."
+      },
+      "packId": "pack.german-everyday",
+      "version": 1,
+      "safety": {
+        "de": "Kartoffel-Ei-Masse direkt verarbeiten.",
+        "en": "Use the potato and egg mixture promptly."
+      }
+    },
+    {
+      "id": "german-apple-pancakes",
+      "title": {
+        "de": "Apfelpfannkuchen",
+        "en": "Apple pancakes"
+      },
+      "description": {
+        "de": "Weiche Pfannkuchen mit dünnen Apfelscheiben.",
+        "en": "Soft pancakes with thin apple slices."
+      },
+      "cuisine": {
+        "de": "Deutsch / Mitteleuropäisch",
+        "en": "German / Central European"
+      },
+      "ingredients": [
+        {
+          "ingredientId": "flour",
+          "required": true,
+          "amountPerServing": 75,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "milk",
+          "required": true,
+          "amountPerServing": 100,
+          "unit": "ml"
+        },
+        {
+          "ingredientId": "egg",
+          "required": true,
+          "amountPerServing": 0.5,
+          "unit": "stück"
+        },
+        {
+          "ingredientId": "apple",
+          "required": true,
+          "amountPerServing": 0.5,
+          "unit": "stück"
+        },
+        {
+          "ingredientId": "sugar",
+          "required": false,
+          "amountPerServing": 1,
+          "unit": "TL"
+        },
+        {
+          "ingredientId": "butter",
+          "required": true,
+          "amountPerServing": 10,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "salt",
+          "required": true
+        }
+      ],
+      "baseServings": 2,
+      "tools": [
+        "pan",
+        "bowl",
+        "whisk",
+        "knife",
+        "board"
+      ],
+      "prepMin": 10,
+      "cookMin": 15,
+      "difficulty": "easy",
+      "dietTags": [
+        "vegetarian"
+      ],
+      "allergens": [
+        "egg",
+        "gluten",
+        "milk"
+      ],
+      "steps": [
+        {
+          "id": "s1",
+          "order": 1,
+          "title": {
+            "de": "Teig rühren",
+            "en": "Mix the batter"
+          },
+          "text": {
+            "de": "Mehl, Milch, Ei und eine Prise Salz glatt verrühren. 5 Minuten stehen lassen.",
+            "en": "Whisk flour, milk, egg and a pinch of salt until smooth. Rest for 5 minutes."
+          }
+        },
+        {
+          "id": "s2",
+          "order": 2,
+          "title": {
+            "de": "Apfel schneiden",
+            "en": "Slice the apple"
+          },
+          "text": {
+            "de": "Apfel vierteln, entkernen und sehr dünn schneiden.",
+            "en": "Quarter, core and slice the apple very thinly."
+          },
+          "warning": {
+            "de": "Apfel mit der flachen Seite auf das Brett legen.",
+            "en": "Place the apple flat-side down on the board."
+          }
+        },
+        {
+          "id": "s3",
+          "order": 3,
+          "title": {
+            "de": "Pfannkuchen backen",
+            "en": "Cook the pancakes"
+          },
+          "text": {
+            "de": "Butter bei mittlerer Stufe schmelzen. Teig eingießen, Apfel auflegen und 3 bis 4 Minuten backen. Wenden und 2 bis 3 Minuten fertigbacken.",
+            "en": "Melt butter over medium heat. Pour in batter, add apple and cook for 3 to 4 minutes. Flip and cook for 2 to 3 more minutes."
+          },
+          "heat": "medium",
+          "durationSec": 390,
+          "cue": {
+            "de": "Rand und Unterseite sind fest und goldbraun.",
+            "en": "The edge and underside are set and golden."
+          },
+          "warning": {
+            "de": "Mit einem breiten Pfannenwender wenden und Abstand zum Fett halten.",
+            "en": "Flip with a wide spatula and keep clear of hot fat."
+          }
+        },
+        {
+          "id": "s4",
+          "order": 4,
+          "title": {
+            "de": "Servieren",
+            "en": "Serve"
+          },
+          "text": {
+            "de": "Optional mit wenig Zucker bestreuen und warm servieren.",
+            "en": "Sprinkle with a little sugar if desired and serve warm."
+          }
+        }
+      ],
+      "storage": {
+        "de": "Höchstens 1 Tag abgedeckt im Kühlschrank.",
+        "en": "Covered in the fridge for no more than 1 day."
+      },
+      "reheating": {
+        "de": "Kurz in einer trockenen Pfanne erwärmen.",
+        "en": "Warm briefly in a dry pan."
+      },
+      "packId": "pack.german-everyday",
+      "version": 1
+    },
+    {
+      "id": "german-sauerkraut-potato-pan",
+      "title": {
+        "de": "Sauerkraut-Kartoffel-Pfanne",
+        "en": "Sauerkraut potato skillet"
+      },
+      "description": {
+        "de": "Herzhafte Ein-Pfannen-Mahlzeit mit Kartoffeln, Sauerkraut und Apfel.",
+        "en": "A hearty one-pan meal with potatoes, sauerkraut and apple."
+      },
+      "cuisine": {
+        "de": "Deutsch / Mitteleuropäisch",
+        "en": "German / Central European"
+      },
+      "ingredients": [
+        {
+          "ingredientId": "potato",
+          "required": true,
+          "amountPerServing": 250,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "sauerkraut",
+          "required": true,
+          "amountPerServing": 150,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "onion",
+          "required": true,
+          "amountPerServing": 0.5,
+          "unit": "stück"
+        },
+        {
+          "ingredientId": "apple",
+          "required": false,
+          "amountPerServing": 0.25,
+          "unit": "stück"
+        },
+        {
+          "ingredientId": "oil",
+          "required": true,
+          "amountPerServing": 1,
+          "unit": "EL"
+        },
+        {
+          "ingredientId": "mustard",
+          "required": false,
+          "amountPerServing": 1,
+          "unit": "TL"
+        },
+        {
+          "ingredientId": "paprika-sweet",
+          "required": false
+        },
+        {
+          "ingredientId": "pepper",
+          "required": true
+        }
+      ],
+      "baseServings": 2,
+      "tools": [
+        "pan",
+        "knife",
+        "board"
+      ],
+      "prepMin": 12,
+      "cookMin": 28,
+      "difficulty": "easy",
+      "dietTags": [
+        "vegan",
+        "vegetarian",
+        "glutenFree",
+        "lactoseFree"
+      ],
+      "allergens": [
+        "mustard"
+      ],
+      "steps": [
+        {
+          "id": "s1",
+          "order": 1,
+          "title": {
+            "de": "Kartoffeln vorgaren",
+            "en": "Parboil the potatoes"
+          },
+          "text": {
+            "de": "Kartoffeln würfeln. Mit 150 ml Wasser und Deckel 10 Minuten bei mittlerer Stufe garen.",
+            "en": "Dice potatoes. Cook with 150 ml water and a lid over medium heat for 10 minutes."
+          },
+          "heat": "medium",
+          "durationSec": 600,
+          "cue": {
+            "de": "Die Würfel sind außen weich, innen noch etwas fest.",
+            "en": "The cubes are soft outside but slightly firm inside."
+          },
+          "warning": {
+            "de": "Deckel vorsichtig vom Gesicht weg öffnen.",
+            "en": "Open the lid carefully away from your face."
+          }
+        },
+        {
+          "id": "s2",
+          "order": 2,
+          "title": {
+            "de": "Anbraten",
+            "en": "Brown"
+          },
+          "text": {
+            "de": "Restliches Wasser verdampfen lassen. Öl und Zwiebel zugeben und 6 Minuten braten.",
+            "en": "Let remaining water evaporate. Add oil and onion and fry for 6 minutes."
+          },
+          "heat": "mediumHigh",
+          "durationSec": 360,
+          "cue": {
+            "de": "Die Kartoffeln bekommen goldene Kanten.",
+            "en": "The potatoes develop golden edges."
+          }
+        },
+        {
+          "id": "s3",
+          "order": 3,
+          "title": {
+            "de": "Sauerkraut zugeben",
+            "en": "Add sauerkraut"
+          },
+          "text": {
+            "de": "Sauerkraut und dünne Apfelscheiben zugeben. 8 bis 10 Minuten bei mittlerer Stufe braten.",
+            "en": "Add sauerkraut and thin apple slices. Fry over medium heat for 8 to 10 minutes."
+          },
+          "heat": "medium",
+          "durationSec": 540,
+          "cue": {
+            "de": "Alles ist heiß und stellenweise leicht gebräunt.",
+            "en": "Everything is hot and lightly browned in places."
+          }
+        },
+        {
+          "id": "s4",
+          "order": 4,
+          "title": {
+            "de": "Abschmecken",
+            "en": "Season"
+          },
+          "text": {
+            "de": "Optional Senf und Paprika einrühren, mit Pfeffer abschmecken.",
+            "en": "Stir in mustard and paprika if using and season with pepper."
+          }
+        }
+      ],
+      "storage": {
+        "de": "Bis zu 2 Tage im Kühlschrank.",
+        "en": "Up to 2 days in the fridge."
+      },
+      "reheating": {
+        "de": "In der Pfanne vollständig erhitzen.",
+        "en": "Reheat thoroughly in a pan."
+      },
+      "packId": "pack.german-everyday",
+      "version": 1
+    },
+    {
+      "id": "german-cucumber-dill-salad",
+      "title": {
+        "de": "Gurkensalat mit Dill",
+        "en": "Cucumber and dill salad"
+      },
+      "description": {
+        "de": "Frischer Gurkensalat mit Joghurt, Dill und mildem Essig-Dressing.",
+        "en": "Fresh cucumber salad with yoghurt, dill and a mild vinegar dressing."
+      },
+      "cuisine": {
+        "de": "Deutsch / Mitteleuropäisch",
+        "en": "German / Central European"
+      },
+      "ingredients": [
+        {
+          "ingredientId": "cucumber",
+          "required": true,
+          "amountPerServing": 0.5,
+          "unit": "stück"
+        },
+        {
+          "ingredientId": "yogurt",
+          "required": true,
+          "amountPerServing": 75,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "dill",
+          "required": true,
+          "amountPerServing": 1,
+          "unit": "EL"
+        },
+        {
+          "ingredientId": "vinegar",
+          "required": true,
+          "amountPerServing": 1,
+          "unit": "TL"
+        },
+        {
+          "ingredientId": "sugar",
+          "required": false,
+          "amountPerServing": 0.5,
+          "unit": "TL"
+        },
+        {
+          "ingredientId": "salt",
+          "required": true
+        },
+        {
+          "ingredientId": "pepper",
+          "required": true
+        }
+      ],
+      "baseServings": 2,
+      "tools": [
+        "bowl",
+        "knife",
+        "board"
+      ],
+      "prepMin": 10,
+      "cookMin": 0,
+      "difficulty": "easy",
+      "dietTags": [
+        "vegetarian",
+        "glutenFree"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "steps": [
+        {
+          "id": "s1",
+          "order": 1,
+          "title": {
+            "de": "Gurke schneiden",
+            "en": "Slice the cucumber"
+          },
+          "text": {
+            "de": "Gurke sehr dünn schneiden. Mit wenig Salz mischen und 5 Minuten stehen lassen.",
+            "en": "Slice cucumber very thinly. Mix with a little salt and rest for 5 minutes."
+          },
+          "warning": {
+            "de": "Gurke stabil auflegen und Fingerkuppen einziehen.",
+            "en": "Keep the cucumber stable and curl fingertips inward."
+          }
+        },
+        {
+          "id": "s2",
+          "order": 2,
+          "title": {
+            "de": "Dressing rühren",
+            "en": "Mix the dressing"
+          },
+          "text": {
+            "de": "Joghurt, Dill, Essig, Pfeffer und optional Zucker verrühren.",
+            "en": "Mix yoghurt, dill, vinegar, pepper and optional sugar."
+          }
+        },
+        {
+          "id": "s3",
+          "order": 3,
+          "title": {
+            "de": "Mischen",
+            "en": "Combine"
+          },
+          "text": {
+            "de": "Gurkenwasser abgießen. Gurke mit Dressing mischen und direkt servieren.",
+            "en": "Drain cucumber water. Mix cucumber with dressing and serve immediately."
+          },
+          "heat": "off",
+          "cue": {
+            "de": "Der Salat ist cremig, nicht wässrig.",
+            "en": "The salad is creamy, not watery."
+          }
+        }
+      ],
+      "storage": {
+        "de": "Abgedeckt höchstens 1 Tag im Kühlschrank.",
+        "en": "Covered in the fridge for no more than 1 day."
+      },
+      "reheating": {
+        "de": "Nicht erhitzen; kalt servieren.",
+        "en": "Do not reheat; serve cold."
+      },
+      "packId": "pack.german-everyday",
+      "version": 1
+    },
+    {
+      "id": "german-potato-cheese-patties",
+      "title": {
+        "de": "Kartoffel-Käse-Taler",
+        "en": "Potato and cheese patties"
+      },
+      "description": {
+        "de": "Goldene Taler aus gekochten Kartoffeln, Käse und Paniermehl.",
+        "en": "Golden patties made from cooked potatoes, cheese and breadcrumbs."
+      },
+      "cuisine": {
+        "de": "Deutsch / Mitteleuropäisch",
+        "en": "German / Central European"
+      },
+      "ingredients": [
+        {
+          "ingredientId": "potato",
+          "required": true,
+          "amountPerServing": 250,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "cheese",
+          "required": true,
+          "amountPerServing": 50,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "egg",
+          "required": true,
+          "amountPerServing": 0.5,
+          "unit": "stück"
+        },
+        {
+          "ingredientId": "breadcrumbs",
+          "required": true,
+          "amountPerServing": 30,
+          "unit": "g"
+        },
+        {
+          "ingredientId": "oil",
+          "required": true,
+          "amountPerServing": 1.5,
+          "unit": "EL"
+        },
+        {
+          "ingredientId": "chives",
+          "required": false
+        },
+        {
+          "ingredientId": "salt",
+          "required": true
+        },
+        {
+          "ingredientId": "pepper",
+          "required": true
+        }
+      ],
+      "baseServings": 2,
+      "tools": [
+        "pot",
+        "pan",
+        "bowl",
+        "grater"
+      ],
+      "prepMin": 15,
+      "cookMin": 28,
+      "difficulty": "easy",
+      "dietTags": [
+        "vegetarian"
+      ],
+      "allergens": [
+        "egg",
+        "gluten",
+        "milk"
+      ],
+      "steps": [
+        {
+          "id": "s1",
+          "order": 1,
+          "title": {
+            "de": "Kartoffeln kochen",
+            "en": "Cook the potatoes"
+          },
+          "text": {
+            "de": "Kartoffeln würfeln und in Salzwasser 15 Minuten weich kochen. Abgießen und 5 Minuten ausdampfen lassen.",
+            "en": "Dice potatoes and boil in salted water for 15 minutes until tender. Drain and steam dry for 5 minutes."
+          },
+          "heat": "mediumHigh",
+          "durationSec": 900,
+          "cue": {
+            "de": "Die Kartoffeln lassen sich leicht zerdrücken.",
+            "en": "The potatoes crush easily."
+          },
+          "warning": {
+            "de": "Beim Abgießen heißen Dampf vom Körper weg halten.",
+            "en": "Keep hot steam away from your body when draining."
+          }
+        },
+        {
+          "id": "s2",
+          "order": 2,
+          "title": {
+            "de": "Masse herstellen",
+            "en": "Make the mixture"
+          },
+          "text": {
+            "de": "Kartoffeln zerdrücken. Käse, Ei, Paniermehl, Schnittlauch, Salz und Pfeffer einrühren.",
+            "en": "Mash potatoes. Stir in cheese, egg, breadcrumbs, chives, salt and pepper."
+          }
+        },
+        {
+          "id": "s3",
+          "order": 3,
+          "title": {
+            "de": "Taler formen",
+            "en": "Shape patties"
+          },
+          "text": {
+            "de": "Mit feuchten Händen 6 flache Taler formen. Ist die Masse weich, etwas Paniermehl ergänzen.",
+            "en": "With damp hands, shape 6 flat patties. Add breadcrumbs if the mixture is soft."
+          }
+        },
+        {
+          "id": "s4",
+          "order": 4,
+          "title": {
+            "de": "Braten",
+            "en": "Fry"
+          },
+          "text": {
+            "de": "Öl bei mittlerer Stufe erhitzen. Taler je Seite 3 bis 4 Minuten goldbraun braten.",
+            "en": "Heat oil over medium heat. Fry patties for 3 to 4 minutes per side until golden."
+          },
+          "heat": "medium",
+          "durationSec": 420,
+          "cue": {
+            "de": "Oberfläche goldbraun, Mitte vollständig heiß.",
+            "en": "Surface golden, centre hot throughout."
+          },
+          "warning": {
+            "de": "Heißes Öl kann spritzen; Taler vorsichtig einlegen.",
+            "en": "Hot oil can spit; lower patties carefully."
+          }
+        }
+      ],
+      "storage": {
+        "de": "Bis zu 2 Tage im Kühlschrank.",
+        "en": "Up to 2 days in the fridge."
+      },
+      "reheating": {
+        "de": "In einer trockenen Pfanne vollständig erhitzen.",
+        "en": "Reheat thoroughly in a dry pan."
+      },
+      "packId": "pack.german-everyday",
+      "version": 1
+    }
+  ],
+  "templates": [],
+  "ingredientKnowledge": [
+    {
+      "ingredientId": "sauerkraut",
+      "latinName": "Brassica oleracea var. capitata (fermented)",
+      "tags": {
+        "de": [
+          "Fermentiert",
+          "Vorrat"
+        ],
+        "en": [
+          "Fermented",
+          "Pantry"
+        ]
+      },
+      "nutritionPer100g": {
+        "energyKcal": 19,
+        "proteinG": 0.9,
+        "fatG": 0.1,
+        "carbohydratesG": 4.3,
+        "fiberG": 2.9,
+        "waterPercent": 92
+      },
+      "storageTips": [
+        {
+          "id": "sealed",
+          "title": {
+            "de": "Ungeöffnet nach Packung",
+            "en": "Unopened: follow the pack"
+          },
+          "text": {
+            "de": "Ungeöffnete Gläser oder Dosen nach Packungsangabe lagern.",
+            "en": "Store unopened jars or cans according to the package."
+          },
+          "icon": "cool-dark"
+        },
+        {
+          "id": "opened",
+          "title": {
+            "de": "Geöffnet kühl lagern",
+            "en": "Refrigerate after opening"
+          },
+          "text": {
+            "de": "Nach dem Öffnen sauber abdecken und mit sauberem Besteck entnehmen.",
+            "en": "After opening, cover cleanly and use clean utensils."
+          },
+          "icon": "fridge"
+        },
+        {
+          "id": "discard",
+          "title": {
+            "de": "Bei Auffälligkeiten entsorgen",
+            "en": "Discard if unusual"
+          },
+          "text": {
+            "de": "Bei Schimmel, aufgeblähter Packung oder ungewöhnlichem Geruch nicht probieren.",
+            "en": "Do not taste if mouldy, swollen or unusually smelling."
+          },
+          "icon": "container"
+        }
+      ],
+      "pairingIngredientIds": [
+        "potato",
+        "onion",
+        "apple",
+        "mustard"
+      ],
+      "season": {
+        "region": "DE",
+        "label": {
+          "de": "Ganzjährig als Vorratsprodukt",
+          "en": "Year-round as a preserved product"
+        },
+        "activeMonths": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      "rescue": {
+        "title": {
+          "de": "Rest im Glas?",
+          "en": "Left in the jar?"
+        },
+        "text": {
+          "de": "Zeitnah in Pfanne oder Suppe verwenden, wenn Geruch und Aussehen normal sind.",
+          "en": "Use promptly in a pan or soup if smell and appearance are normal."
+        },
+        "actionLabel": {
+          "de": "In Pfanne verwenden",
+          "en": "Use in a pan"
+        },
+        "methodId": "sauerkraut-pan"
+      },
+      "sourceNote": {
+        "de": "Ungefähre Referenzwerte; Marke und Zubereitung verändern die Werte.",
+        "en": "Approximate values; brand and preparation change them."
+      },
+      "packId": "pack.german-everyday",
+      "version": 1
+    },
+    {
+      "ingredientId": "brown-lentils",
+      "latinName": "Lens culinaris",
+      "tags": {
+        "de": [
+          "Hülsenfrucht",
+          "Protein"
+        ],
+        "en": [
+          "Pulse",
+          "Protein"
+        ]
+      },
+      "storageTips": [
+        {
+          "id": "dry",
+          "title": {
+            "de": "Trocken und dicht",
+            "en": "Dry and sealed"
+          },
+          "text": {
+            "de": "Gut verschlossen, trocken und dunkel lagern.",
+            "en": "Store tightly closed, dry and dark."
+          },
+          "icon": "cool-dark"
+        },
+        {
+          "id": "cooked",
+          "title": {
+            "de": "Gekocht schnell kühlen",
+            "en": "Cool cooked lentils promptly"
+          },
+          "text": {
+            "de": "Gekochte Linsen rasch abkühlen und abgedeckt kühlen.",
+            "en": "Cool cooked lentils promptly and refrigerate covered."
+          },
+          "icon": "fridge"
+        }
+      ],
+      "pairingIngredientIds": [
+        "carrot",
+        "potato",
+        "onion",
+        "vinegar"
+      ],
+      "season": {
+        "region": "DE",
+        "label": {
+          "de": "Ganzjährig als Trockenware",
+          "en": "Year-round as a dried staple"
+        },
+        "activeMonths": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      "rescue": {
+        "title": {
+          "de": "Zu weich gekocht?",
+          "en": "Overcooked?"
+        },
+        "text": {
+          "de": "Für Suppe, Aufstrich oder Bratlinge verwenden. Bei ungewöhnlichem Geruch entsorgen.",
+          "en": "Use for soup, spread or patties. Discard if the smell is unusual."
+        },
+        "actionLabel": {
+          "de": "Weiterverarbeiten",
+          "en": "Repurpose"
+        },
+        "methodId": "lentil-spread"
+      },
+      "sourceNote": {
+        "de": "Nährwerte hängen davon ab, ob trocken oder gekocht gewogen wird.",
+        "en": "Nutrition depends on whether lentils are weighed dry or cooked."
+      },
+      "packId": "pack.german-everyday",
+      "version": 1
+    },
+    {
+      "ingredientId": "dill",
+      "latinName": "Anethum graveolens",
+      "tags": {
+        "de": [
+          "Kraut",
+          "Frisch"
+        ],
+        "en": [
+          "Herb",
+          "Fresh"
+        ]
+      },
+      "storageTips": [
+        {
+          "id": "fridge",
+          "title": {
+            "de": "Kühl und leicht feucht",
+            "en": "Cool and lightly damp"
+          },
+          "text": {
+            "de": "In ein leicht feuchtes Tuch wickeln und kühlen.",
+            "en": "Wrap in a slightly damp cloth and refrigerate."
+          },
+          "icon": "fridge"
+        },
+        {
+          "id": "freeze",
+          "title": {
+            "de": "Gehackt einfrieren",
+            "en": "Freeze chopped"
+          },
+          "text": {
+            "de": "Sauber hacken und portionsweise einfrieren.",
+            "en": "Chop cleanly and freeze in portions."
+          },
+          "icon": "freezer"
+        }
+      ],
+      "pairingIngredientIds": [
+        "cucumber",
+        "yogurt",
+        "potato",
+        "lemon"
+      ],
+      "season": {
+        "region": "DE",
+        "label": {
+          "de": "Mai – September",
+          "en": "May – September"
+        },
+        "activeMonths": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "rescue": {
+        "title": {
+          "de": "Beginnt zu welken?",
+          "en": "Starting to wilt?"
+        },
+        "text": {
+          "de": "Saubere, normal riechende Blätter sofort hacken und einfrieren. Bei Schleim oder Schimmel entsorgen.",
+          "en": "Chop and freeze clean leaves that smell normal. Discard if slimy or mouldy."
+        },
+        "actionLabel": {
+          "de": "Einfrieren",
+          "en": "Freeze"
+        },
+        "methodId": "freeze-herbs"
+      },
+      "sourceNote": {
+        "de": "Saison und Haltbarkeit hängen von Frische und Anbau ab.",
+        "en": "Season and shelf life depend on freshness and growing conditions."
+      },
+      "packId": "pack.german-everyday",
+      "version": 1
+    }
+  ],
+  "tips": [
+    {
+      "id": "tip-altbrot-retten",
+      "kind": "tip",
+      "category": "waste",
+      "scene": "bread",
+      "featured": false,
+      "title": {
+        "de": "Trockenes Brot retten",
+        "en": "Rescue stale bread"
+      },
+      "summary": {
+        "de": "Trocken ist nicht automatisch verdorben: schimmelfreies Brot wird zu Croutons oder Paniermehl.",
+        "en": "Dry does not automatically mean spoiled: mould-free bread can become croutons or breadcrumbs."
+      },
+      "body": {
+        "de": [
+          "Prüfe die ganze Oberfläche und den Geruch. Bei sichtbarem Schimmel das gesamte Brot entsorgen.",
+          "Schimmelfreies, trockenes Brot würfeln und rösten oder vollständig trocknen und zu Paniermehl mahlen.",
+          "Selbst gemachtes Paniermehl trocken, sauber und gut verschlossen lagern."
+        ],
+        "en": [
+          "Inspect the whole surface and smell. Discard the entire loaf if any mould is visible.",
+          "Cube and toast mould-free stale bread, or dry it fully and grind it into breadcrumbs.",
+          "Store homemade breadcrumbs dry, clean and tightly sealed."
+        ]
+      },
+      "packId": "pack.german-everyday",
+      "version": 1
+    },
+    {
+      "id": "article-eintopf-baukasten",
+      "kind": "article",
+      "category": "cook",
+      "scene": "soup",
+      "featured": false,
+      "title": {
+        "de": "Eintopf ohne Stress aufbauen",
+        "en": "Build a simple stew without stress"
+      },
+      "summary": {
+        "de": "Eine sichere Reihenfolge für Gemüse, Hülsenfrüchte und Gewürze.",
+        "en": "A safe order for vegetables, pulses and seasoning."
+      },
+      "body": {
+        "de": [
+          "Zuerst Zwiebel und festes Gemüse kurz in Öl garen.",
+          "Dann Flüssigkeit, Kartoffeln und abgespülte Hülsenfrüchte zugeben. Aufkochen und danach leise köcheln.",
+          "Tiefkühlerbsen und frische Kräuter erst am Ende zugeben.",
+          "Trockene Hülsenfrüchte vollständig weich kochen; Packungszeiten haben Vorrang."
+        ],
+        "en": [
+          "Cook onion and firm vegetables briefly in oil first.",
+          "Then add liquid, potatoes and rinsed pulses. Bring to a boil, then simmer gently.",
+          "Add frozen peas and fresh herbs near the end.",
+          "Cook dried pulses until fully tender; package timings take priority."
+        ]
+      },
+      "packId": "pack.german-everyday",
+      "version": 1
+    }
+  ],
+  "searchConcepts": [
+    {
+      "id": "concept-german-potato-soup",
+      "kind": "recipe",
+      "label": {
+        "de": "Kartoffelsuppe",
+        "en": "Potato soup"
+      },
+      "phrases": {
+        "de": [
+          "deutsche kartoffelsuppe",
+          "cremige suppe mit kartoffeln"
+        ],
+        "en": [
+          "german potato soup",
+          "creamy soup with potatoes"
+        ]
+      },
+      "recipeIds": [
+        "german-potato-soup"
+      ],
+      "packId": "pack.german-everyday",
+      "version": 1
+    },
+    {
+      "id": "concept-german-cheese-spaetzle",
+      "kind": "recipe",
+      "label": {
+        "de": "Käsespätzle",
+        "en": "Cheese spätzle"
+      },
+      "phrases": {
+        "de": [
+          "käsespätzle",
+          "kaesespaetzle",
+          "spätzle mit käse"
+        ],
+        "en": [
+          "cheese spaetzle",
+          "spatzle with cheese"
+        ]
+      },
+      "recipeIds": [
+        "german-cheese-spaetzle"
+      ],
+      "packId": "pack.german-everyday",
+      "version": 1
+    },
+    {
+      "id": "concept-german-lentil-stew",
+      "kind": "recipe",
+      "label": {
+        "de": "Linseneintopf",
+        "en": "Lentil stew"
+      },
+      "phrases": {
+        "de": [
+          "deutscher linseneintopf",
+          "linsen mit kartoffeln"
+        ],
+        "en": [
+          "german lentil stew",
+          "lentils with potatoes"
+        ]
+      },
+      "recipeIds": [
+        "german-lentil-stew"
+      ],
+      "packId": "pack.german-everyday",
+      "version": 1
+    },
+    {
+      "id": "concept-german-potato-pancakes",
+      "kind": "recipe",
+      "label": {
+        "de": "Kartoffelpuffer",
+        "en": "Potato pancakes"
+      },
+      "phrases": {
+        "de": [
+          "kartoffelpuffer",
+          "reibekuchen"
+        ],
+        "en": [
+          "potato pancakes",
+          "german potato fritters"
+        ]
+      },
+      "recipeIds": [
+        "german-potato-pancakes"
+      ],
+      "packId": "pack.german-everyday",
+      "version": 1
+    },
+    {
+      "id": "concept-german-apple-pancakes",
+      "kind": "recipe",
+      "label": {
+        "de": "Apfelpfannkuchen",
+        "en": "Apple pancakes"
+      },
+      "phrases": {
+        "de": [
+          "apfelpfannkuchen",
+          "pfannkuchen mit apfel"
+        ],
+        "en": [
+          "apple pancakes",
+          "pancakes with apple"
+        ]
+      },
+      "recipeIds": [
+        "german-apple-pancakes"
+      ],
+      "packId": "pack.german-everyday",
+      "version": 1
+    },
+    {
+      "id": "concept-german-sauerkraut-pan",
+      "kind": "recipe",
+      "label": {
+        "de": "Sauerkrautpfanne",
+        "en": "Sauerkraut skillet"
+      },
+      "phrases": {
+        "de": [
+          "sauerkraut mit kartoffeln",
+          "sauerkraut pfanne"
+        ],
+        "en": [
+          "sauerkraut with potatoes",
+          "sauerkraut skillet"
+        ]
+      },
+      "recipeIds": [
+        "german-sauerkraut-potato-pan"
+      ],
+      "packId": "pack.german-everyday",
+      "version": 1
+    }
+  ],
+  "searchModels": [],
+  "barcodeProducts": [],
+  "substitutionRules": []
+}

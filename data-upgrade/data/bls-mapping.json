@@ -1,0 +1,74 @@
+{
+  "_comment_1": "SBLS code → FütterMich canonical ingredient id.",
+  "_comment_2": "The 7-character SBLS codes below are from BLS 4.0 documentation. Verify against your downloaded CSV — some codes may have been reassigned between versions. Unmapped rows are printed by build-bls-pack.ts so you can extend this file.",
+  "_comment_3": "Convention: point at the *raw/unprocessed* form (e.g. 'raw carrot', not 'carrot, boiled') so nutrition values are pre-cooking.",
+  "_source": "https://blsdb.de/bls",
+  "_licenseNote": "The codes themselves are not copyrightable facts; this mapping is our own work under MIT.",
+
+  "B105000": "carrot",
+  "B215000": "onion",
+  "B216000": "red-onion",
+  "B213000": "spring-onion",
+  "B140000": "leek",
+  "B210000": "garlic",
+  "B310000": "potato",
+  "B305100": "tomato",
+  "B305200": "cherry-tomato",
+  "B370000": "cucumber",
+  "B420000": "zucchini",
+  "B460000": "mushroom",
+  "B486000": "bell-pepper-red",
+  "B510000": "spinach",
+  "B560000": "celeriac",
+
+  "F102000": "apple",
+  "F503100": "banana",
+  "F304200": "lemon",
+
+  "C120100": "rice",
+  "C310100": "oats",
+  "C711100": "pasta",
+  "C700100": "bread",
+  "C111000": "flour",
+
+  "K123000": "chickpeas-canned",
+  "K221000": "red-lentils",
+
+  "N100100": "milk",
+  "N410000": "butter",
+  "N360100": "yogurt",
+  "N351000": "quark",
+  "N400100": "cream",
+  "N800000": "cheese",
+
+  "T110000": "egg",
+
+  "U110100": "olive-oil",
+  "U120100": "oil",
+
+  "S110000": "salt",
+  "S310000": "pepper",
+  "S320000": "paprika-sweet",
+  "S330000": "chili-flakes",
+  "S340000": "cumin",
+  "S350000": "curry-powder",
+  "S360000": "nutmeg",
+  "S370000": "marjoram",
+  "S380000": "bay-leaf",
+
+  "S610000": "vinegar",
+  "S620000": "soy-sauce",
+  "S630000": "mustard",
+  "S640000": "honey",
+  "S650000": "tomato-paste",
+  "S651000": "canned-tomatoes",
+  "S710000": "sugar",
+
+  "R120000": "basil",
+  "R130000": "parsley",
+  "R140000": "chives",
+
+  "H100000": "tofu",
+  "N310100": "oat-milk",
+  "N320100": "coconut-milk"
+}

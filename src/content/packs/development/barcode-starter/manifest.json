@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "pack.barcode-starter",
+  "type": "barcode-index",
+  "title": {
+    "de": "Barcode Starter (Demo)",
+    "en": "Barcode starter (demo)"
+  },
+  "version": "1.0.0",
+  "languages": [
+    "de",
+    "en"
+  ],
+  "recipeCount": 0,
+  "ingredientCount": 0,
+  "templateCount": 0,
+  "ingredientKnowledgeCount": 0,
+  "tipCount": 0,
+  "searchConceptCount": 0,
+  "searchModelCount": 0,
+  "barcodeProductCount": 12,
+  "license": "MIT",
+  "attribution": "Original FütterMich demo barcode index",
+  "checksum": "sha256:5a76c3a921493555492b10b5a0d34bb02f3770382a250f2468fd427bfb830c03",
+  "bundled": false,
+  "minimumAppVersion": "0.1.0",
+  "dependencies": [
+    {
+      "packId": "pack.alltag-grundlagen",
+      "minimumVersion": "1.2.0"
+    }
+  ]
+}

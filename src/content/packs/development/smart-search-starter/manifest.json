@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "pack.smart-search-starter",
+  "type": "semantic-search",
+  "title": {
+    "de": "Smart Search Starter",
+    "en": "Smart Search Starter"
+  },
+  "version": "1.1.0",
+  "languages": [
+    "de",
+    "en"
+  ],
+  "recipeCount": 0,
+  "ingredientCount": 0,
+  "templateCount": 0,
+  "ingredientKnowledgeCount": 0,
+  "tipCount": 0,
+  "searchConceptCount": 33,
+  "license": "MIT",
+  "attribution": "Original FütterMich search vocabulary",
+  "checksum": "sha256:043f4d64b7564746dd7e746d29a0c4667866458975153034e71838902e7add45",
+  "bundled": false,
+  "minimumAppVersion": "0.1.0",
+  "dependencies": [
+    {
+      "packId": "pack.alltag-grundlagen",
+      "minimumVersion": "1.2.0"
+    }
+  ],
+  "searchModelCount": 1,
+  "barcodeProductCount": 0
+}

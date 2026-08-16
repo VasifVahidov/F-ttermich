@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "pack.turkish-alltag",
+  "type": "cuisine",
+  "title": {
+    "de": "Türkische Alltagsküche",
+    "en": "Turkish everyday cooking"
+  },
+  "version": "1.0.1",
+  "languages": [
+    "de",
+    "en"
+  ],
+  "recipeCount": 5,
+  "ingredientCount": 4,
+  "license": "MIT",
+  "attribution": "Original FütterMich recipes and metadata",
+  "checksum": "sha256:957006bc2c733116a93f85a3904a977b1725ec04bcf980a9e77d2f532fca79f5",
+  "bundled": false,
+  "minimumAppVersion": "0.1.0",
+  "dependencies": [
+    {
+      "packId": "pack.alltag-grundlagen",
+      "minimumVersion": "1.0.0"
+    }
+  ],
+  "templateCount": 0,
+  "searchConceptCount": 0,
+  "barcodeProductCount": 0
+}

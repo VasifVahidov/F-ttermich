@@ -1,0 +1,31 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "allowSyntheticDefaultImports": true,
+    "baseUrl": ".",
+    "paths": { "@/*": ["src/*"] },
+    "lib": ["ES2022", "DOM"],
+    "types": [],
+    "noEmit": true
+  },
+  "include": [
+    "src/domain/**/*.ts",
+    "src/content/types.ts",
+    "src/content/validatePack.ts",
+    "src/content/bundledPack.ts",
+    "src/content/ContentRepository.ts",
+    "src/storage/adapter.ts",
+    "src/storage/memory.ts",
+    "src/search/BasicSearchEngine.ts",
+    "src/search/SemanticConceptResolver.ts",
+    "src/search/MicroModelRuntime.ts",
+    "src/search/MicroModelSearchEngine.ts",
+    "src/search/SearchEngineRegistry.ts",
+    "src/search/types.ts"
+  ]
+}
