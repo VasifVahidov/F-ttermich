@@ -15,19 +15,19 @@ const handFont = Platform.select({
   default: undefined,
 });
 
-const CATEGORIES: Array<{ id: IngredientCategory | 'all'; label: string }> = [
-  { id: 'all', label: 'Alle' },
-  { id: 'vegetable', label: 'Gemüse' },
-  { id: 'fruit', label: 'Obst' },
-  { id: 'dairy', label: 'Milchprodukte' },
-  { id: 'protein', label: 'Protein' },
-  { id: 'grain', label: 'Getreide' },
-  { id: 'spice', label: 'Gewürze' },
-  { id: 'other', label: 'Sonstiges' },
+const CATEGORIES: Array<{ id: IngredientCategory | 'all'; de: string; en: string }> = [
+  { id: 'all', de: 'Alle', en: 'All' },
+  { id: 'vegetable', de: 'Gemüse', en: 'Vegetables' },
+  { id: 'fruit', de: 'Obst', en: 'Fruit' },
+  { id: 'dairy', de: 'Milchprodukte', en: 'Dairy' },
+  { id: 'protein', de: 'Protein', en: 'Protein' },
+  { id: 'grain', de: 'Getreide', en: 'Grains' },
+  { id: 'spice', de: 'Gewürze', en: 'Spices' },
+  { id: 'other', de: 'Sonstiges', en: 'Other' },
 ];
 
 export default function PantryIngredientSelectScreen() {
-  const { ingredients, contentPacks } = useAppState();
+  const { lang, ingredients, contentPacks } = useAppState();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<IngredientCategory | 'all'>('all');
 
@@ -47,36 +47,36 @@ export default function PantryIngredientSelectScreen() {
         ];
         return names.some((name) => normalize(name).includes(needle));
       })
-      .sort((a, b) => a.names.de.one.localeCompare(b.names.de.one, 'de'));
-  }, [ingredients, query, category]);
+      .sort((a, b) => a.names[lang].one.localeCompare(b.names[lang].one, lang));
+  }, [ingredients, query, category, lang]);
 
   const choose = (ingredientId: string) => {
     const ingredient = ingredients.find((item) => item.id === ingredientId);
     if (!ingredient) return;
     router.push({
       pathname: '/pantry/review',
-      params: { q: ingredient.names.de.one, source: 'selected' },
+      params: { q: ingredient.names[lang].one, source: 'selected' },
     });
   };
 
   return (
     <AppBackground bottomNav={<AppBottomNav active="pantry" />}>
       <View style={styles.topBar}>
-        <Pressable style={({ pressed }) => [styles.backButton, pressed && styles.pressed]} onPress={() => router.back()}>
+        <Pressable style={({ pressed }) => [styles.backButton, pressed && styles.pressed]} onPress={() => router.canGoBack() ? router.back() : router.replace('/pantry/add')}>
           <ArrowBack size={25} />
         </Pressable>
-        <Text style={styles.packCount}>{contentPacks.length} aktive Datenpakete</Text>
+        <Text style={styles.packCount}>{contentPacks.length} {lang === 'de' ? 'aktive Datenpakete' : 'active data packs'}</Text>
       </View>
 
-      <Text style={styles.title}>Zutat auswählen</Text>
-      <Text style={styles.subtitle}>Die Liste kommt aus deinen installierten Offline-Paketen.</Text>
+      <Text style={styles.title}>{lang === 'de' ? 'Zutat auswählen' : 'Choose ingredient'}</Text>
+      <Text style={styles.subtitle}>{lang === 'de' ? 'Die Liste kommt aus deinen installierten Offline-Paketen.' : 'This list comes from your installed offline packs.'}</Text>
 
       <View style={styles.searchBox}>
         <Search size={22} />
         <TextInput inputAccessoryViewID={KEYBOARD_DONE_ACCESSORY_ID}
           value={query}
           onChangeText={setQuery}
-          placeholder="Zutat oder anderes Wort suchen"
+          placeholder={lang === 'de' ? 'Zutat oder anderes Wort suchen' : 'Search ingredient or keyword'}
           placeholderTextColor={color.muted}
           autoFocus
           returnKeyType="search"
@@ -93,25 +93,25 @@ export default function PantryIngredientSelectScreen() {
             style={({ pressed }) => [styles.categoryChip, category === item.id && styles.categoryChipActive, pressed && styles.pressed]}
             onPress={() => setCategory(item.id)}
           >
-            <Text style={[styles.categoryText, category === item.id && styles.categoryTextActive]}>{item.label}</Text>
+            <Text style={[styles.categoryText, category === item.id && styles.categoryTextActive]}>{item[lang]}</Text>
           </Pressable>
         ))}
       </View>
 
       <View style={styles.resultHeader}>
-        <Text style={styles.resultCount}>{filtered.length} Zutaten</Text>
-        {query ? <Text style={styles.resultHint}>für „{query}“</Text> : null}
+        <Text style={styles.resultCount}>{filtered.length} {lang === 'de' ? 'Zutaten' : 'ingredients'}</Text>
+        {query ? <Text style={styles.resultHint}>{lang === 'de' ? 'für' : 'for'} „{query}“</Text> : null}
       </View>
 
       <View style={styles.list}>
         {filtered.map((ingredient) => (
           <Pressable key={ingredient.id} style={({ pressed }) => [styles.row, pressed && styles.rowPressed]} onPress={() => choose(ingredient.id)}>
             <View style={styles.artBox}>
-              <IngredientIllustration illustrationId={ingredient.illustrationId} name={ingredient.names.de.one} size={48} />
+              <IngredientIllustration illustrationId={ingredient.illustrationId} name={ingredient.names[lang].one} size={48} />
             </View>
             <View style={styles.rowCopy}>
-              <Text style={styles.rowTitle}>{ingredient.names.de.one}</Text>
-              <Text style={styles.rowSub}>{categoryLabel(ingredient.category)} · {ingredient.packId}</Text>
+              <Text style={styles.rowTitle}>{ingredient.names[lang].one}</Text>
+              <Text style={styles.rowSub}>{categoryLabel(ingredient.category, lang)} · {ingredient.packId}</Text>
             </View>
             <Chevron size={21} />
           </Pressable>
@@ -120,8 +120,8 @@ export default function PantryIngredientSelectScreen() {
 
       {!filtered.length ? (
         <View style={styles.emptyCard}>
-          <Text style={styles.emptyTitle}>Keine passende Zutat gefunden</Text>
-          <Text style={styles.emptyText}>Prüfe die Schreibweise oder lade später ein zusätzliches Zutaten- oder Küchenpaket herunter.</Text>
+          <Text style={styles.emptyTitle}>{lang === 'de' ? 'Keine passende Zutat gefunden' : 'No matching ingredient found'}</Text>
+          <Text style={styles.emptyText}>{lang === 'de' ? 'Prüfe die Schreibweise oder nutze die lokale KI im normalen Hinzufügen-Flow.' : 'Check the spelling or use local AI in the normal Add flow.'}</Text>
         </View>
       ) : null}
     </AppBackground>
@@ -132,12 +132,10 @@ function normalize(value: string): string {
   return value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss').trim();
 }
 
-function categoryLabel(category: IngredientCategory): string {
-  const labels: Record<IngredientCategory, string> = {
-    vegetable: 'Gemüse', fruit: 'Obst', herb: 'Kräuter', protein: 'Protein', dairy: 'Milchprodukt',
-    grain: 'Getreide', canned: 'Konserve', oil: 'Öl', sauce: 'Sauce', spice: 'Gewürz', baking: 'Backen', other: 'Sonstiges',
-  };
-  return labels[category];
+function categoryLabel(category: IngredientCategory, lang: 'de' | 'en'): string {
+  const de: Record<IngredientCategory, string> = { vegetable: 'Gemüse', fruit: 'Obst', herb: 'Kräuter', protein: 'Protein', dairy: 'Milchprodukt', grain: 'Getreide', canned: 'Konserve', oil: 'Öl', sauce: 'Sauce', spice: 'Gewürz', baking: 'Backen', other: 'Sonstiges' };
+  const en: Record<IngredientCategory, string> = { vegetable: 'Vegetable', fruit: 'Fruit', herb: 'Herb', protein: 'Protein', dairy: 'Dairy', grain: 'Grain', canned: 'Canned', oil: 'Oil', sauce: 'Sauce', spice: 'Spice', baking: 'Baking', other: 'Other' };
+  return (lang === 'de' ? de : en)[category];
 }
 
 const styles = StyleSheet.create({

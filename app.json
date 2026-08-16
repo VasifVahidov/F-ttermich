@@ -59,7 +59,8 @@
           "forceCxx20": true,
           "enableOpenCL": true
         }
-      ]
+      ],
+      "expo-build-properties"
     ],
     "experiments": {
       "typedRoutes": true,

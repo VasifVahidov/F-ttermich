@@ -30,7 +30,7 @@ export default function TipDetailScreen() {
     return (
       <AppBackground bottomNav={<AppBottomNav active="tips" />}>
         <View style={styles.headerBar}>
-          <Pressable style={({ pressed }) => [styles.squareButton, pressed && styles.pressed]} onPress={() => router.back()}>
+          <Pressable style={({ pressed }) => [styles.squareButton, pressed && styles.pressed]} onPress={() => router.canGoBack() ? router.back() : router.replace('/tips')}>
             <ArrowBack size={27} />
           </Pressable>
         </View>

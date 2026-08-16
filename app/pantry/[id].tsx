@@ -8,7 +8,7 @@ import { useAppState } from '@/state/AppState';
 import { color, type } from '@/design/tokens';
 import { ArrowBack, Chevron, Clock, Trash } from '@/illustrations/icons';
 import { BasketIcon, ChefHatIcon, DownloadIcon, HomeIcon, LeafIcon, MoreIcon } from '@/illustrations/HomeArt';
-import { BookmarkIcon, PeopleIcon } from '@/illustrations/ResultsArt';
+import { PeopleIcon } from '@/illustrations/ResultsArt';
 import { IngredientIllustration } from '@/illustrations/ingredients';
 import type { Ingredient, IngredientKnowledge, IngredientStorageTipIcon, PantryBatch, Recipe, StorageLocation } from '@/domain/types';
 
@@ -22,7 +22,7 @@ export default function PantryIngredientDetailScreen() {
   const { width } = useWindowDimensions();
   const wide = width >= 980;
   const mobile = width < 600;
-  const { lang, pantry, ingredientById, ingredientKnowledgeById, recipes, toggleSaved, removeBatch } = useAppState();
+  const { lang, pantry, ingredientById, ingredientKnowledgeById, recipes, removeBatch } = useAppState();
 
   const batch = pantry.find((b) => b.id === id);
   const ingredient = batch ? batch.customIngredient ?? ingredientById.get(batch.ingredientId) : undefined;
@@ -31,12 +31,12 @@ export default function PantryIngredientDetailScreen() {
     return (
       <AppBackground bottomNav={<AppBottomNav active="pantry" />}>
         <View style={styles.topBar}>
-          <Pressable style={({ pressed }) => [styles.lightSquare, pressed && styles.pressed]} onPress={() => router.back()}>
+          <Pressable style={({ pressed }) => [styles.lightSquare, pressed && styles.pressed]} onPress={() => router.canGoBack() ? router.back() : router.replace('/pantry')}>
             <ArrowBack size={28} />
           </Pressable>
         </View>
-        <Text style={[styles.pageTitle, mobile && styles.pageTitleMobile]}>Zutat-Detail</Text>
-        <Text style={styles.pageSubtitle}>Diese Zutat wurde nicht gefunden.</Text>
+        <Text style={[styles.pageTitle, mobile && styles.pageTitleMobile]}>{lang === 'de' ? 'Zutat-Detail' : 'Ingredient details'}</Text>
+        <Text style={styles.pageSubtitle}>{lang === 'de' ? 'Diese Zutat wurde nicht gefunden.' : 'This pantry item could not be found.'}</Text>
       </AppBackground>
     );
   }
@@ -47,21 +47,18 @@ export default function PantryIngredientDetailScreen() {
   return (
     <AppBackground bottomNav={<AppBottomNav active="pantry" />}>
       <View style={styles.topBar}>
-        <Pressable style={({ pressed }) => [styles.lightSquare, pressed && styles.pressed]} onPress={() => router.back()}>
+        <Pressable style={({ pressed }) => [styles.lightSquare, pressed && styles.pressed]} onPress={() => router.canGoBack() ? router.back() : router.replace('/pantry')}>
           <ArrowBack size={28} />
         </Pressable>
         <View style={styles.topRight}>
-          <Pressable style={({ pressed }) => [styles.lightSquare, pressed && styles.pressed]} onPress={() => void toggleSaved(ingredient.id)}>
-            <BookmarkIcon size={24} />
-          </Pressable>
           <Pressable style={({ pressed }) => [styles.lightSquare, pressed && styles.pressed]} onPress={() => router.push('/settings')}>
             <MoreIcon size={24} />
           </Pressable>
         </View>
       </View>
 
-      <Text style={styles.pageTitle}>Zutat-Detail</Text>
-      <Text style={styles.pageSubtitle}>Alles über deine Zutat.</Text>
+      <Text style={styles.pageTitle}>{lang === 'de' ? 'Zutat-Detail' : 'Ingredient details'}</Text>
+      <Text style={styles.pageSubtitle}>{lang === 'de' ? 'Alles über deine Zutat.' : 'Your ingredient at a glance.'}</Text>
 
       <View style={[styles.heroCard, !wide && styles.heroCardStack]}>
         <View style={styles.heroArtWrap}>
@@ -78,19 +75,15 @@ export default function PantryIngredientDetailScreen() {
           </View>
           <View style={styles.metaLine}>
             <CalendarMini />
-            <Text style={styles.metaText}>Haltbar: {detail.shelfLabel}</Text>
+            <Text style={styles.metaText}>{lang === 'de' ? 'Haltbar:' : 'Keeps:'} {detail.shelfLabel}</Text>
             <InfoMini />
           </View>
-          <Text style={styles.stockText}>Im Vorrat: {detail.stockLabel}</Text>
+          <Text style={styles.stockText}>{lang === 'de' ? 'Im Vorrat:' : 'In pantry:'} {detail.stockLabel}</Text>
         </View>
       </View>
 
       <View style={[styles.sectionHeadRow, mobile && styles.sectionHeadRowMobile]}>
-        <Text style={styles.sectionTitle}>Nährwerte (pro 100 g)</Text>
-        <Pressable style={({ pressed }) => [styles.inlineLink, pressed && styles.pressed]}>
-          <Text style={styles.inlineLinkText}>Details anzeigen</Text>
-          <Chevron size={18} />
-        </Pressable>
+        <Text style={styles.sectionTitle}>{lang === 'de' ? 'Nährwerte (pro 100 g)' : 'Nutrition (per 100 g)'}</Text>
       </View>
       <View style={styles.nutritionCard}>
         {detail.nutrition.map((item, idx) => (
@@ -101,7 +94,7 @@ export default function PantryIngredientDetailScreen() {
         ))}
       </View>
 
-      <Text style={styles.sectionTitle}>So lagerst du {detail.namePlural} richtig</Text>
+      <Text style={styles.sectionTitle}>{lang === 'de' ? `So lagerst du ${detail.namePlural} richtig` : `How to store ${detail.namePlural}`}</Text>
       <View style={[styles.storageCard, !wide && styles.storageCardStack]}>
         {detail.storageTips.map((tip, idx) => (
           <View key={tip.title} style={[styles.storageCol, idx < detail.storageTips.length - 1 && (wide ? styles.storageDivider : styles.storageDividerBottom)]}>
@@ -116,21 +109,21 @@ export default function PantryIngredientDetailScreen() {
 
       <View style={[styles.dualRow, !wide && styles.dualRowStack]}>
         <View style={styles.panelCard}>
-          <Text style={styles.panelTitle}>Passt gut zu</Text>
+          <Text style={styles.panelTitle}>{lang === 'de' ? 'Passt gut zu' : 'Pairs well with'}</Text>
           <View style={styles.matchGrid}>
             {detail.pairs.map((pair) => (
-              <Pressable key={pair.id} style={({ pressed }) => [styles.pairItem, pressed && styles.pressed]}>
+              <View key={pair.id} style={styles.pairItem}>
                 <IngredientIllustration illustrationId={pair.illustrationId} name={pair.name} size={56} />
                 <Text style={styles.pairName}>{pair.name}</Text>
-              </Pressable>
+              </View>
             ))}
           </View>
         </View>
 
         <View style={styles.panelCard}>
-          <Text style={styles.panelTitle}>Saison 🌱</Text>
+          <Text style={styles.panelTitle}>{lang === 'de' ? 'Saison 🌱' : 'Season 🌱'}</Text>
           <Text style={styles.seasonText}>{detail.seasonLabel}</Text>
-          <Text style={styles.seasonSub}>{detail.seasonRegion ? `Regional: ${detail.seasonRegion}` : ''}</Text>
+          <Text style={styles.seasonSub}>{detail.seasonRegion ? `${lang === 'de' ? 'Regional' : 'Region'}: ${detail.seasonRegion}` : ''}</Text>
           <View style={styles.monthRow}>
             {detail.months.map((m) => (
               <Text key={m} style={styles.monthLabel}>{m}</Text>
@@ -145,9 +138,9 @@ export default function PantryIngredientDetailScreen() {
       </View>
 
       <View style={[styles.sectionHeadRow, mobile && styles.sectionHeadRowMobile]}>
-        <Text style={styles.sectionTitle}>Rezepte mit {name} ({detail.relatedRecipes.length})</Text>
+        <Text style={styles.sectionTitle}>{lang === 'de' ? `Rezepte mit ${name}` : `Recipes with ${name}`} ({detail.relatedRecipes.length})</Text>
         <Pressable style={({ pressed }) => [styles.inlineLink, pressed && styles.pressed]} onPress={() => router.push('/results')}>
-          <Text style={styles.inlineLinkText}>Alle anzeigen</Text>
+          <Text style={styles.inlineLinkText}>{lang === 'de' ? 'Alle anzeigen' : 'Show all'}</Text>
           <Chevron size={18} />
         </Pressable>
       </View>
@@ -173,29 +166,16 @@ export default function PantryIngredientDetailScreen() {
       <View style={[styles.rescueCard, !wide && styles.rescueCardStack]}>
         <View style={styles.rescueMascot}><TinyCoolIngredient illustrationId={ingredient.illustrationId} name={name} /></View>
         <View style={styles.rescueCopy}>
-          <Text style={styles.rescueTitle}>Bald schlecht? Was tun?</Text>
+          <Text style={styles.rescueTitle}>{lang === 'de' ? 'Bald schlecht? Was tun?' : 'Use it before it spoils'}</Text>
           <Text style={styles.rescueQuestion}>{detail.rescueTitle}</Text>
           <Text style={styles.rescueText}>{detail.rescueText}</Text>
         </View>
-        <Pressable style={({ pressed }) => [styles.rescueButton, pressed && styles.pressed]}>
-          <JarMini />
-          <Text style={styles.rescueButtonText}>{detail.rescueAction}</Text>
-          <Chevron size={20} />
-        </Pressable>
       </View>
 
       <View style={[styles.actionRow, mobile && styles.actionRowMobile]}>
-        <Pressable style={({ pressed }) => [styles.actionButton, pressed && styles.pressed]}>
-          <EditPencil />
-          <Text style={styles.actionButtonText}>Notiz hinzufügen</Text>
-        </Pressable>
-        <Pressable style={({ pressed }) => [styles.actionButton, pressed && styles.pressed]}>
-          <HistoryMini />
-          <Text style={styles.actionButtonText}>Verlauf anzeigen</Text>
-        </Pressable>
         <Pressable style={({ pressed }) => [styles.actionButton, styles.dangerButton, pressed && styles.pressed]} onPress={async () => { await removeBatch(batch.id); router.replace('/pantry'); }}>
           <Trash size={20} stroke={color.dangerInk} />
-          <Text style={styles.dangerButtonText}>Aus Vorrat entfernen</Text>
+          <Text style={styles.dangerButtonText}>{lang === 'de' ? 'Aus Vorrat entfernen' : 'Remove from pantry'}</Text>
         </Pressable>
       </View>
     </AppBackground>

@@ -86,9 +86,6 @@ export default function TipsScreen() {
             <ArrowBack size={28} />
           </Pressable>
           <View style={styles.headerActions}>
-            <Pressable style={({ pressed }) => [styles.lightSquare, pressed && styles.pressed]}>
-              <BookmarkIcon size={24} />
-            </Pressable>
             <Pressable style={({ pressed }) => [styles.lightSquare, pressed && styles.pressed]} onPress={() => router.push('/settings')}>
               <MoreIcon size={24} />
             </Pressable>

@@ -12,24 +12,25 @@ const handFont = Platform.select({
   default: undefined,
 });
 
-const UNITS = ['Stück', 'g', 'kg', 'ml', 'l', 'Bund', 'Dose', 'Packung'];
-const LOCATIONS: Array<{ id: StorageLocation; label: string }> = [
-  { id: 'fridge', label: 'Kühlschrank' },
-  { id: 'freezer', label: 'Gefrierfach' },
-  { id: 'pantry', label: 'Vorratsschrank' },
-  { id: 'counter', label: 'Arbeitsfläche' },
-  { id: 'cellar', label: 'Keller' },
+const UNITS = { de: ['Stück', 'g', 'kg', 'ml', 'l', 'Bund', 'Dose', 'Packung'], en: ['pcs', 'g', 'kg', 'ml', 'l', 'bunch', 'can', 'pack'] } as const;
+const LOCATIONS: Array<{ id: StorageLocation; de: string; en: string }> = [
+  { id: 'fridge', de: 'Kühlschrank', en: 'Fridge' },
+  { id: 'freezer', de: 'Gefrierfach', en: 'Freezer' },
+  { id: 'pantry', de: 'Vorratsschrank', en: 'Pantry' },
+  { id: 'counter', de: 'Arbeitsfläche', en: 'Counter' },
+  { id: 'cellar', de: 'Keller', en: 'Cellar' },
 ];
 
 interface Props {
   draft: PantryBatchDraft;
   ingredient: Ingredient;
+  lang: 'de' | 'en';
   onChange: (next: PantryBatchDraft) => void;
   onRemove?: () => void;
 }
 
-export function PantryDraftCard({ draft, ingredient, onChange, onRemove }: Props) {
-  const name = ingredient.names.de.one;
+export function PantryDraftCard({ draft, ingredient, lang, onChange, onRemove }: Props) {
+  const name = ingredient.names[lang].one;
   const patch = (values: Partial<PantryBatchDraft>) => onChange({ ...draft, ...values });
 
   return (
@@ -40,18 +41,18 @@ export function PantryDraftCard({ draft, ingredient, onChange, onRemove }: Props
         </View>
         <View style={styles.headCopy}>
           <Text style={styles.name}>{name}</Text>
-          <Text style={styles.sourceText} numberOfLines={2}>Erkannt aus: „{draft.raw}“</Text>
-          {draft.confidence === 'fuzzy' ? <Text style={styles.fuzzy}>Schreibweise automatisch korrigiert</Text> : null}
+          <Text style={styles.sourceText} numberOfLines={2}>{lang === 'de' ? 'Erkannt aus:' : 'Recognized from:'} „{draft.raw}“</Text>
+          {draft.confidence === 'fuzzy' ? <Text style={styles.fuzzy}>{lang === 'de' ? 'Schreibweise automatisch korrigiert' : 'Spelling corrected automatically'}</Text> : null}
         </View>
         {onRemove ? (
-          <Pressable accessibilityLabel={`${name} entfernen`} style={({ pressed }) => [styles.removeButton, pressed && styles.pressed]} onPress={onRemove}>
+          <Pressable accessibilityLabel={lang === 'de' ? `${name} entfernen` : `Remove ${name}`} style={({ pressed }) => [styles.removeButton, pressed && styles.pressed]} onPress={onRemove}>
             <Trash size={20} />
           </Pressable>
         ) : null}
       </View>
 
       <View style={styles.twoColumns}>
-        <Field label="Menge">
+        <Field label={lang === 'de' ? 'Menge' : 'Quantity'}>
           <TextInput inputAccessoryViewID={KEYBOARD_DONE_ACCESSORY_ID}
             value={draft.quantityText}
             onChangeText={(quantityText) => patch({ quantityText })}
@@ -61,11 +62,11 @@ export function PantryDraftCard({ draft, ingredient, onChange, onRemove }: Props
             style={styles.input}
           />
         </Field>
-        <Field label="Einheit">
+        <Field label={lang === 'de' ? 'Einheit' : 'Unit'}>
           <TextInput inputAccessoryViewID={KEYBOARD_DONE_ACCESSORY_ID}
             value={draft.unit}
             onChangeText={(unit) => patch({ unit })}
-            placeholder="z. B. Stück"
+            placeholder={lang === 'de' ? 'z. B. Stück' : 'e.g. pcs'}
             placeholderTextColor={color.muted}
             style={styles.input}
           />
@@ -73,17 +74,17 @@ export function PantryDraftCard({ draft, ingredient, onChange, onRemove }: Props
       </View>
 
       <View style={styles.chipRow}>
-        {UNITS.map((unit) => (
+        {UNITS[lang].map((unit) => (
           <ChoiceChip key={unit} label={unit} selected={draft.unit === unit} onPress={() => patch({ unit })} />
         ))}
       </View>
 
-      <Text style={styles.label}>Lagerort</Text>
+      <Text style={styles.label}>{lang === 'de' ? 'Lagerort' : 'Storage'}</Text>
       <View style={styles.chipRow}>
         {LOCATIONS.map((location) => (
           <ChoiceChip
             key={location.id}
-            label={location.label}
+            label={location[lang]}
             selected={draft.location === location.id}
             onPress={() => patch({ location: location.id })}
           />
@@ -91,31 +92,31 @@ export function PantryDraftCard({ draft, ingredient, onChange, onRemove }: Props
       </View>
 
       <View style={styles.dateGrid}>
-        <Field label="Gekauft / erhalten">
+        <Field label={lang === 'de' ? 'Gekauft / erhalten' : 'Purchased / received'}>
           <TextInput inputAccessoryViewID={KEYBOARD_DONE_ACCESSORY_ID}
             value={draft.purchaseDate}
             onChangeText={(purchaseDate) => patch({ purchaseDate })}
-            placeholder="JJJJ-MM-TT"
+            placeholder={lang === 'de' ? 'JJJJ-MM-TT' : 'YYYY-MM-DD'}
             placeholderTextColor={color.muted}
             autoCapitalize="none"
             style={styles.input}
           />
         </Field>
-        <Field label="MHD (optional)">
+        <Field label={lang === 'de' ? 'MHD (optional)' : 'Best before (optional)'}>
           <TextInput inputAccessoryViewID={KEYBOARD_DONE_ACCESSORY_ID}
             value={draft.bestBeforeDate}
             onChangeText={(bestBeforeDate) => patch({ bestBeforeDate })}
-            placeholder="JJJJ-MM-TT"
+            placeholder={lang === 'de' ? 'JJJJ-MM-TT' : 'YYYY-MM-DD'}
             placeholderTextColor={color.muted}
             autoCapitalize="none"
             style={styles.input}
           />
         </Field>
-        <Field label="Verbrauchsdatum (optional)">
+        <Field label={lang === 'de' ? 'Verbrauchsdatum (optional)' : 'Use by (optional)'}>
           <TextInput inputAccessoryViewID={KEYBOARD_DONE_ACCESSORY_ID}
             value={draft.useByDate}
             onChangeText={(useByDate) => patch({ useByDate })}
-            placeholder="JJJJ-MM-TT"
+            placeholder={lang === 'de' ? 'JJJJ-MM-TT' : 'YYYY-MM-DD'}
             placeholderTextColor={color.muted}
             autoCapitalize="none"
             style={styles.input}
@@ -123,11 +124,11 @@ export function PantryDraftCard({ draft, ingredient, onChange, onRemove }: Props
         </Field>
       </View>
 
-      <Field label="Notiz (optional)">
+      <Field label={lang === 'de' ? 'Notiz (optional)' : 'Note (optional)'}>
         <TextInput inputAccessoryViewID={KEYBOARD_DONE_ACCESSORY_ID}
           value={draft.notes}
           onChangeText={(notes) => patch({ notes })}
-          placeholder="z. B. bereits geöffnet"
+          placeholder={lang === 'de' ? 'z. B. bereits geöffnet' : 'e.g. already opened'}
           placeholderTextColor={color.muted}
           style={[styles.input, styles.notes]}
           multiline

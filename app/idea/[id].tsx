@@ -51,7 +51,7 @@ export default function FlexibleIdeaScreen() {
     return (
       <AppBackground bottomNav={<AppBottomNav active="home" />}>
         <View style={styles.topBar}>
-          <Pressable onPress={() => router.back()} style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}>
+          <Pressable onPress={() => router.canGoBack() ? router.back() : router.replace('/results')} style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}>
             <ArrowBack size={24} stroke={color.onCharcoal} />
           </Pressable>
         </View>
@@ -70,7 +70,7 @@ export default function FlexibleIdeaScreen() {
   return (
     <AppBackground bottomNav={<AppBottomNav active="home" />}>
       <View style={styles.topBar}>
-        <Pressable onPress={() => router.back()} style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}>
+        <Pressable onPress={() => router.canGoBack() ? router.back() : router.replace('/results')} style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}>
           <ArrowBack size={24} stroke={color.onCharcoal} />
         </Pressable>
         <View style={styles.prototypeBadge}>

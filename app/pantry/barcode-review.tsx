@@ -23,6 +23,7 @@ export default function BarcodeReviewScreen() {
   const { code: rawCode } = useLocalSearchParams<{ code: string }>();
   const code = normalizeBarcode(rawCode ?? '');
   const {
+    lang,
     ingredients,
     ingredientById,
     barcodeProducts,
@@ -42,7 +43,7 @@ export default function BarcodeReviewScreen() {
     if (lookup.status === 'pack') {
       return {
         ingredientId: lookup.product.ingredientId,
-        productName: lookup.product.name.de,
+        productName: lookup.product.name[lang],
         brand: lookup.product.brand ?? '',
         quantity: lookup.product.quantity != null ? String(lookup.product.quantity) : '',
         unit: lookup.product.unit ?? '',
@@ -60,7 +61,7 @@ export default function BarcodeReviewScreen() {
       };
     }
     return { ingredientId: '', productName: '', brand: '', quantity: '', unit: '', location: undefined as StorageLocation | undefined };
-  }, [lookup]);
+  }, [lookup, lang]);
 
   const [ingredientId, setIngredientId] = useState(initial.ingredientId);
   const [productName, setProductName] = useState(initial.productName);
@@ -103,13 +104,13 @@ export default function BarcodeReviewScreen() {
 
   const save = async () => {
     if (!selectedIngredient) {
-      setError('Bitte zuerst eine Zutat auswählen.');
+      setError(lang === 'de' ? 'Bitte zuerst eine Zutat auswählen.' : 'Choose an ingredient first.');
       setShowPicker(true);
       return;
     }
     const parsedQuantity = quantity.trim() ? Number(quantity.replace(',', '.')) : undefined;
     if (parsedQuantity !== undefined && (!Number.isFinite(parsedQuantity) || parsedQuantity <= 0)) {
-      setError('Die Menge muss eine positive Zahl sein.');
+      setError(lang === 'de' ? 'Die Menge muss eine positive Zahl sein.' : 'Quantity must be a positive number.');
       return;
     }
 
@@ -134,7 +135,7 @@ export default function BarcodeReviewScreen() {
         await upsertBarcodeMapping({
           barcode: code,
           ingredientId: selectedIngredient.id,
-          productName: productName.trim() || selectedIngredient.names.de.one,
+          productName: productName.trim() || selectedIngredient.names[lang].one,
           brand: brand.trim() || undefined,
           quantity: parsedQuantity,
           unit: unit.trim() || undefined,
@@ -153,7 +154,7 @@ export default function BarcodeReviewScreen() {
       });
       router.replace('/pantry');
     } catch (saveError) {
-      setError(saveError instanceof Error ? saveError.message : 'Speichern fehlgeschlagen.');
+      setError(saveError instanceof Error ? saveError.message : (lang === 'de' ? 'Speichern fehlgeschlagen.' : 'Could not save.'));
     } finally {
       setSaving(false);
     }
@@ -163,23 +164,27 @@ export default function BarcodeReviewScreen() {
     return (
       <AppBackground bottomNav={<AppBottomNav active="pantry" />}>
         <View style={styles.topBar}>
-          <Pressable style={({ pressed }) => [styles.backButton, pressed && styles.pressed]} onPress={() => router.back()}><ArrowBack size={25} /></Pressable>
+          <Pressable style={({ pressed }) => [styles.backButton, pressed && styles.pressed]} onPress={() => router.canGoBack() ? router.back() : router.replace('/pantry/scan')}><ArrowBack size={25} /></Pressable>
         </View>
-        <Text style={styles.title}>Ungültiger Barcode</Text>
-        <Text style={styles.subtitle}>Der eingelesene Code hat keine gültige GTIN-Prüfziffer. Bitte scanne erneut oder gib ihn manuell ein.</Text>
+        <Text style={styles.title}>{lang === 'de' ? 'Ungültiger Barcode' : 'Invalid barcode'}</Text>
+        <Text style={styles.subtitle}>{lang === 'de' ? 'Der eingelesene Code hat keine gültige GTIN-Prüfziffer. Bitte scanne erneut oder gib ihn manuell ein.' : 'The scanned code does not have a valid GTIN check digit. Scan again or enter it manually.'}</Text>
         <Pressable style={({ pressed }) => [styles.primaryButton, pressed && styles.pressed]} onPress={() => router.replace('/pantry/scan')}>
-          <Text style={styles.primaryButtonText}>Erneut scannen</Text>
+          <Text style={styles.primaryButtonText}>{lang === 'de' ? 'Erneut scannen' : 'Scan again'}</Text>
         </Pressable>
       </AppBackground>
     );
   }
 
-  const sourceLabel = lookup.status === 'user' ? 'Eigene lokale Zuordnung' : lookup.status === 'pack' ? 'Offline-Paket erkannt' : 'Noch nicht im Katalog';
+  const sourceLabel = lookup.status === 'user'
+    ? (lang === 'de' ? 'Eigene lokale Zuordnung' : 'Your local mapping')
+    : lookup.status === 'pack'
+      ? (lang === 'de' ? 'Offline-Paket erkannt' : 'Found in offline pack')
+      : (lang === 'de' ? 'Noch nicht im Katalog' : 'Not in catalog yet');
 
   return (
     <AppBackground bottomNav={<AppBottomNav active="pantry" />}>
       <View style={styles.topBar}>
-        <Pressable style={({ pressed }) => [styles.backButton, pressed && styles.pressed]} onPress={() => router.back()}>
+        <Pressable style={({ pressed }) => [styles.backButton, pressed && styles.pressed]} onPress={() => router.canGoBack() ? router.back() : router.replace('/pantry/scan')}>
           <ArrowBack size={25} />
         </Pressable>
         <View style={styles.sourceBadge}><Text style={styles.sourceBadgeText}>{sourceLabel}</Text></View>
@@ -187,8 +192,8 @@ export default function BarcodeReviewScreen() {
 
       <View style={styles.hero}>
         <View style={styles.heroCopy}>
-          <Text style={styles.title}>{lookup.status === 'unknown' ? 'Produkt zuordnen' : 'Produkt prüfen'}</Text>
-          <Text style={styles.subtitle}>Nichts wird automatisch gespeichert. Prüfe Produkt, Zutat und Menge.</Text>
+          <Text style={styles.title}>{lookup.status === 'unknown' ? (lang === 'de' ? 'Produkt zuordnen' : 'Map product') : (lang === 'de' ? 'Produkt prüfen' : 'Review product')}</Text>
+          <Text style={styles.subtitle}>{lang === 'de' ? 'Nichts wird automatisch gespeichert. Prüfe Produkt, Zutat und Menge.' : 'Nothing is saved automatically. Review the product, ingredient and quantity.'}</Text>
         </View>
         <ProductBoxArt width={116} />
       </View>
@@ -199,15 +204,15 @@ export default function BarcodeReviewScreen() {
       </View>
 
       <View style={styles.formCard}>
-        <Field label="Produktname">
-          <TextInput inputAccessoryViewID={KEYBOARD_DONE_ACCESSORY_ID} value={productName} onChangeText={setProductName} placeholder="z. B. Vollmilch" placeholderTextColor={color.muted} style={styles.input} />
+        <Field label={lang === 'de' ? 'Produktname' : 'Product name'}>
+          <TextInput inputAccessoryViewID={KEYBOARD_DONE_ACCESSORY_ID} value={productName} onChangeText={setProductName} placeholder={lang === 'de' ? 'z. B. Vollmilch' : 'e.g. whole milk'} placeholderTextColor={color.muted} style={styles.input} />
         </Field>
-        <Field label="Marke (optional)">
-          <TextInput inputAccessoryViewID={KEYBOARD_DONE_ACCESSORY_ID} value={brand} onChangeText={setBrand} placeholder="Marke" placeholderTextColor={color.muted} style={styles.input} />
+        <Field label={lang === 'de' ? 'Marke (optional)' : 'Brand (optional)'}>
+          <TextInput inputAccessoryViewID={KEYBOARD_DONE_ACCESSORY_ID} value={brand} onChangeText={setBrand} placeholder={lang === 'de' ? 'Marke' : 'Brand'} placeholderTextColor={color.muted} style={styles.input} />
         </Field>
 
         <View style={styles.ingredientHeader}>
-          <Text style={styles.fieldLabel}>Zutat</Text>
+          <Text style={styles.fieldLabel}>{lang === 'de' ? 'Zutat' : 'Ingredient'}</Text>
           {selectedIngredient ? (
             <Pressable style={({ pressed }) => [styles.changeButton, pressed && styles.pressed]} onPress={() => setShowPicker((value) => !value)}>
               <Text style={styles.changeButtonText}>{showPicker ? 'Auswahl schließen' : 'Ändern'}</Text>
@@ -217,10 +222,10 @@ export default function BarcodeReviewScreen() {
 
         {selectedIngredient ? (
           <View style={styles.selectedCard}>
-            <IngredientIllustration illustrationId={selectedIngredient.illustrationId} name={selectedIngredient.names.de.one} size={54} />
+            <IngredientIllustration illustrationId={selectedIngredient.illustrationId} name={selectedIngredient.names[lang].one} size={54} />
             <View style={{ flex: 1 }}>
-              <Text style={styles.selectedTitle}>{selectedIngredient.names.de.one}</Text>
-              <Text style={styles.selectedMeta}>{selectedIngredient.category} · {locationLabel(location ?? selectedIngredient.defaultLocation)}</Text>
+              <Text style={styles.selectedTitle}>{selectedIngredient.names[lang].one}</Text>
+              <Text style={styles.selectedMeta}>{selectedIngredient.category} · {locationLabel(location ?? selectedIngredient.defaultLocation, lang)}</Text>
             </View>
             <Check size={22} />
           </View>
@@ -228,7 +233,7 @@ export default function BarcodeReviewScreen() {
 
         {showPicker ? (
           <View style={styles.pickerBox}>
-            <TextInput inputAccessoryViewID={KEYBOARD_DONE_ACCESSORY_ID} value={ingredientQuery} onChangeText={setIngredientQuery} placeholder="Zutat suchen …" placeholderTextColor={color.muted} style={styles.searchInput} />
+            <TextInput inputAccessoryViewID={KEYBOARD_DONE_ACCESSORY_ID} value={ingredientQuery} onChangeText={setIngredientQuery} placeholder={lang === 'de' ? 'Zutat suchen …' : 'Search ingredient …'} placeholderTextColor={color.muted} style={styles.searchInput} />
             <View style={styles.ingredientGrid}>
               {filteredIngredients.map((ingredient) => (
                 <Pressable
@@ -237,12 +242,12 @@ export default function BarcodeReviewScreen() {
                   onPress={() => {
                     setIngredientId(ingredient.id);
                     setLocation((current) => current ?? ingredient.defaultLocation);
-                    if (!productName.trim()) setProductName(ingredient.names.de.one);
+                    if (!productName.trim()) setProductName(ingredient.names[lang].one);
                     setShowPicker(false);
                   }}
                 >
-                  <IngredientIllustration illustrationId={ingredient.illustrationId} name={ingredient.names.de.one} size={38} />
-                  <Text style={styles.ingredientOptionText} numberOfLines={2}>{ingredient.names.de.one}</Text>
+                  <IngredientIllustration illustrationId={ingredient.illustrationId} name={ingredient.names[lang].one} size={38} />
+                  <Text style={styles.ingredientOptionText} numberOfLines={2}>{ingredient.names[lang].one}</Text>
                 </Pressable>
               ))}
             </View>
@@ -251,22 +256,22 @@ export default function BarcodeReviewScreen() {
 
         <View style={styles.twoCols}>
           <View style={styles.col}>
-            <Field label="Menge">
-              <TextInput inputAccessoryViewID={KEYBOARD_DONE_ACCESSORY_ID} value={quantity} onChangeText={setQuantity} keyboardType="decimal-pad" placeholder="z. B. 500" placeholderTextColor={color.muted} style={styles.input} />
+            <Field label={lang === 'de' ? 'Menge' : 'Quantity'}>
+              <TextInput inputAccessoryViewID={KEYBOARD_DONE_ACCESSORY_ID} value={quantity} onChangeText={setQuantity} keyboardType="decimal-pad" placeholder={lang === 'de' ? 'z. B. 500' : 'e.g. 500'} placeholderTextColor={color.muted} style={styles.input} />
             </Field>
           </View>
           <View style={styles.col}>
-            <Field label="Einheit">
-              <TextInput inputAccessoryViewID={KEYBOARD_DONE_ACCESSORY_ID} value={unit} onChangeText={setUnit} placeholder="g, ml, Stück …" placeholderTextColor={color.muted} style={styles.input} />
+            <Field label={lang === 'de' ? 'Einheit' : 'Unit'}>
+              <TextInput inputAccessoryViewID={KEYBOARD_DONE_ACCESSORY_ID} value={unit} onChangeText={setUnit} placeholder={lang === 'de' ? 'g, ml, Stück …' : 'g, ml, pcs …'} placeholderTextColor={color.muted} style={styles.input} />
             </Field>
           </View>
         </View>
 
-        <Text style={styles.fieldLabel}>Lagerort</Text>
+        <Text style={styles.fieldLabel}>{lang === 'de' ? 'Lagerort' : 'Storage'}</Text>
         <View style={styles.chipRow}>
           {LOCATIONS.map((item) => (
             <Pressable key={item} style={({ pressed }) => [styles.chip, location === item && styles.chipActive, pressed && styles.pressed]} onPress={() => setLocation(item)}>
-              <Text style={[styles.chipText, location === item && styles.chipTextActive]}>{locationLabel(item)}</Text>
+              <Text style={[styles.chipText, location === item && styles.chipTextActive]}>{locationLabel(item, lang)}</Text>
             </Pressable>
           ))}
         </View>
@@ -274,8 +279,8 @@ export default function BarcodeReviewScreen() {
         <Pressable style={({ pressed }) => [styles.rememberRow, pressed && styles.pressed]} onPress={() => setRemember((value) => !value)}>
           <View style={[styles.checkbox, remember && styles.checkboxActive]}>{remember ? <Check size={15} stroke={color.onCharcoal} /> : null}</View>
           <View style={{ flex: 1 }}>
-            <Text style={styles.rememberTitle}>Zuordnung auf diesem Gerät merken</Text>
-            <Text style={styles.rememberText}>Beim nächsten Scan wird sie direkt vorgeschlagen. Keine Cloud-Synchronisierung.</Text>
+            <Text style={styles.rememberTitle}>{lang === 'de' ? 'Zuordnung auf diesem Gerät merken' : 'Remember mapping on this device'}</Text>
+            <Text style={styles.rememberText}>{lang === 'de' ? 'Beim nächsten Scan wird sie direkt vorgeschlagen. Keine Cloud-Synchronisierung.' : 'It will be suggested automatically next time. No cloud sync.'}</Text>
           </View>
         </Pressable>
       </View>
@@ -284,18 +289,18 @@ export default function BarcodeReviewScreen() {
 
       <Pressable disabled={saving} style={({ pressed }) => [styles.primaryButton, saving && styles.disabled, pressed && styles.pressed]} onPress={() => void save()}>
         <Check size={23} stroke={color.onCharcoal} />
-        <Text style={styles.primaryButtonText}>{saving ? 'Speichern …' : 'Prüfen & zum Vorrat hinzufügen'}</Text>
+        <Text style={styles.primaryButtonText}>{saving ? (lang === 'de' ? 'Speichern …' : 'Saving …') : (lang === 'de' ? 'Prüfen & zum Vorrat hinzufügen' : 'Review & add to pantry')}</Text>
       </Pressable>
 
       {lookup.status === 'user' ? (
         <Pressable style={({ pressed }) => [styles.deleteButton, pressed && styles.pressed]} onPress={() => void removeBarcodeMapping(code)}>
           <Trash size={19} stroke={color.dangerInk} />
-          <Text style={styles.deleteButtonText}>Eigene Barcode-Zuordnung löschen</Text>
+          <Text style={styles.deleteButtonText}>{lang === 'de' ? 'Eigene Barcode-Zuordnung löschen' : 'Delete my barcode mapping'}</Text>
         </Pressable>
       ) : null}
 
       <Pressable style={({ pressed }) => [styles.scanAgainButton, pressed && styles.pressed]} onPress={() => router.replace('/pantry/scan')}>
-        <Text style={styles.scanAgainText}>Anderen Barcode scannen</Text>
+        <Text style={styles.scanAgainText}>{lang === 'de' ? 'Anderen Barcode scannen' : 'Scan another barcode'}</Text>
         <Chevron size={18} />
       </Pressable>
     </AppBackground>
@@ -306,14 +311,14 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
   return <View style={styles.field}><Text style={styles.fieldLabel}>{label}</Text>{children}</View>;
 }
 
-function locationLabel(location?: StorageLocation) {
+function locationLabel(location: StorageLocation | undefined, lang: 'de' | 'en') {
   switch (location) {
-    case 'fridge': return 'Kühlschrank';
-    case 'freezer': return 'Gefrierfach';
-    case 'pantry': return 'Vorratsschrank';
-    case 'counter': return 'Arbeitsfläche';
-    case 'cellar': return 'Keller';
-    default: return 'Nicht festgelegt';
+    case 'fridge': return lang === 'de' ? 'Kühlschrank' : 'Fridge';
+    case 'freezer': return lang === 'de' ? 'Gefrierfach' : 'Freezer';
+    case 'pantry': return lang === 'de' ? 'Vorratsschrank' : 'Pantry';
+    case 'counter': return lang === 'de' ? 'Arbeitsfläche' : 'Counter';
+    case 'cellar': return lang === 'de' ? 'Keller' : 'Cellar';
+    default: return lang === 'de' ? 'Nicht festgelegt' : 'Not set';
   }
 }
 

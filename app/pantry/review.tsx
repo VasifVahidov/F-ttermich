@@ -21,7 +21,7 @@ export default function PantryReviewScreen() {
   const params = useLocalSearchParams<{ q?: string; source?: string }>();
   const query = Array.isArray(params.q) ? params.q[0] : params.q ?? '';
   const source = normalizeSource(Array.isArray(params.source) ? params.source[0] : params.source);
-  const { ingredients, ingredientById, addBatch, recordPantryInput } = useAppState();
+  const { lang, ingredients, ingredientById, addBatch, recordPantryInput } = useAppState();
   const parsed = useMemo(() => parsePantryIntake(query, ingredients), [query, ingredients]);
   const [drafts, setDrafts] = useState<PantryBatchDraft[]>([]);
   const [remainingAmbiguous, setRemainingAmbiguous] = useState<number[]>([]);
@@ -48,7 +48,7 @@ export default function PantryReviewScreen() {
       }
       await recordPantryInput({
         id: `intake-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-        raw: query || drafts.map((draft) => ingredientById.get(draft.ingredientId)?.names.de.one ?? draft.ingredientId).join(', '),
+        raw: query || drafts.map((draft) => ingredientById.get(draft.ingredientId)?.names[lang].one ?? draft.ingredientId).join(', '),
         createdAt: now,
         ingredientIds: drafts.map((draft) => draft.ingredientId),
         source,
@@ -67,7 +67,7 @@ export default function PantryReviewScreen() {
       ingredientId,
       raw: ambiguous.raw,
       quantity: 1,
-      unit: 'Stück',
+      unit: lang === 'de' ? 'Stück' : 'pcs',
       confidence: 'exact',
     }, ingredient, drafts.length);
     setDrafts((current) => [...current, draft]);
@@ -77,18 +77,18 @@ export default function PantryReviewScreen() {
   return (
     <AppBackground bottomNav={<AppBottomNav active="pantry" />}>
       <View style={styles.topBar}>
-        <Pressable style={({ pressed }) => [styles.backButton, pressed && styles.pressed]} onPress={() => router.back()}>
+        <Pressable style={({ pressed }) => [styles.backButton, pressed && styles.pressed]} onPress={() => router.canGoBack() ? router.back() : router.replace('/pantry/add')}>
           <ArrowBack size={25} />
         </Pressable>
-        <View style={styles.stepBadge}><Text style={styles.stepBadgeText}>Prüfen</Text></View>
+        <View style={styles.stepBadge}><Text style={styles.stepBadgeText}>{lang === 'de' ? 'Prüfen' : 'Review'}</Text></View>
       </View>
 
-      <Text style={styles.title}>Passt das so?</Text>
-      <Text style={styles.subtitle}>Nichts wird gespeichert, bevor du unten bestätigst.</Text>
+      <Text style={styles.title}>{lang === 'de' ? 'Passt das so?' : 'Does this look right?'}</Text>
+      <Text style={styles.subtitle}>{lang === 'de' ? 'Nichts wird gespeichert, bevor du unten bestätigst.' : 'Nothing is saved until you confirm below.'}</Text>
 
       <View style={styles.queryCard}>
-        <Text style={styles.queryLabel}>Deine Eingabe</Text>
-        <Text style={styles.queryText}>„{query || 'Manuell ausgewählte Zutaten'}“</Text>
+        <Text style={styles.queryLabel}>{lang === 'de' ? 'Deine Eingabe' : 'Your input'}</Text>
+        <Text style={styles.queryText}>„{query || (lang === 'de' ? 'Manuell ausgewählte Zutaten' : 'Manually selected ingredients')}“</Text>
       </View>
 
       <View style={styles.list}>
@@ -100,6 +100,7 @@ export default function PantryReviewScreen() {
               key={draft.key}
               draft={draft}
               ingredient={ingredient}
+              lang={lang}
               onChange={(next) => setDrafts((current) => current.map((item, itemIndex) => itemIndex === index ? next : item))}
               onRemove={() => setDrafts((current) => current.filter((_, itemIndex) => itemIndex !== index))}
             />
@@ -112,8 +113,8 @@ export default function PantryReviewScreen() {
         if (!item) return null;
         return (
           <View key={`${item.raw}-${ambiguousIndex}`} style={styles.noticeCard}>
-            <Text style={styles.noticeTitle}>„{item.raw}“ ist mehrdeutig</Text>
-            <Text style={styles.noticeText}>Welche Zutat meinst du?</Text>
+            <Text style={styles.noticeTitle}>„{item.raw}“ {lang === 'de' ? 'ist mehrdeutig' : 'is ambiguous'}</Text>
+            <Text style={styles.noticeText}>{lang === 'de' ? 'Welche Zutat meinst du?' : 'Which ingredient did you mean?'}</Text>
             <View style={styles.candidateRow}>
               {item.candidates.map((candidateId) => {
                 const candidate = ingredientById.get(candidateId);
@@ -123,7 +124,7 @@ export default function PantryReviewScreen() {
                     key={candidateId}
                     small
                     variant="outline"
-                    label={candidate.names.de.one}
+                    label={candidate.names[lang].one}
                     onPress={() => resolveAmbiguous(ambiguousIndex, candidateId)}
                   />
                 );
@@ -135,12 +136,12 @@ export default function PantryReviewScreen() {
 
       {parsed.unknown.length ? (
         <View style={styles.unknownCard}>
-          <Text style={styles.noticeTitle}>Nicht erkannt</Text>
+          <Text style={styles.noticeTitle}>{lang === 'de' ? 'Nicht erkannt' : 'Not recognized'}</Text>
           <Text style={styles.noticeText}>{parsed.unknown.map((term) => `„${term}“`).join(', ')}</Text>
-          <Text style={styles.unknownHint}>Diese Begriffe werden nicht hinzugefügt. Du kannst sie über die Zutatenliste auswählen.</Text>
+          <Text style={styles.unknownHint}>{lang === 'de' ? 'Diese Begriffe werden nicht hinzugefügt. Nutze auf der vorherigen Seite die lokale KI, wenn sie nicht im Katalog stehen.' : 'These terms are not added. Use local AI on the previous screen if they are not in the catalog.'}</Text>
           <FutterButton
             variant="outline"
-            label="Aus Zutatenliste wählen"
+            label={lang === 'de' ? 'Aus Zutatenliste wählen' : 'Choose from ingredient list'}
             icon={<Plus size={19} />}
             onPress={() => router.push('/pantry/select')}
           />
@@ -149,15 +150,15 @@ export default function PantryReviewScreen() {
 
       {!drafts.length && !remainingAmbiguous.length ? (
         <View style={styles.emptyCard}>
-          <Text style={styles.emptyTitle}>Noch keine Zutat zum Hinzufügen</Text>
-          <Text style={styles.noticeText}>Geh zurück und gib zum Beispiel „2 Karotten, Milch 1 Liter“ ein.</Text>
+          <Text style={styles.emptyTitle}>{lang === 'de' ? 'Noch keine Zutat zum Hinzufügen' : 'Nothing to add yet'}</Text>
+          <Text style={styles.noticeText}>{lang === 'de' ? 'Geh zurück und gib zum Beispiel „2 Karotten, Milch 1 Liter“ ein.' : 'Go back and try something like “2 carrots, milk 1 liter”.'}</Text>
         </View>
       ) : null}
 
       <View style={styles.actions}>
-        <FutterButton variant="outline" label="Zurück bearbeiten" onPress={() => router.back()} />
+        <FutterButton variant="outline" label={lang === 'de' ? 'Zurück bearbeiten' : 'Edit input'} onPress={() => router.canGoBack() ? router.back() : router.replace('/pantry/add')} />
         <FutterButton
-          label={saving ? 'Wird gespeichert …' : `${drafts.length} ${drafts.length === 1 ? 'Zutat' : 'Zutaten'} hinzufügen`}
+          label={saving ? (lang === 'de' ? 'Wird gespeichert …' : 'Saving …') : (lang === 'de' ? `${drafts.length} ${drafts.length === 1 ? 'Zutat' : 'Zutaten'} hinzufügen` : `Add ${drafts.length} ${drafts.length === 1 ? 'ingredient' : 'ingredients'}`)}
           icon={<Check size={21} stroke={color.onCharcoal} />}
           disabled={!drafts.length || saving}
           onPress={() => void confirm()}

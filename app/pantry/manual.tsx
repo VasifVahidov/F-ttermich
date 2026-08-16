@@ -18,14 +18,14 @@ const handFont = Platform.select({
 });
 
 export default function PantryManualScreen() {
-  const { ingredients, ingredientById, addBatch, recordPantryInput } = useAppState();
+  const { lang, ingredients, ingredientById, addBatch, recordPantryInput } = useAppState();
   const [query, setQuery] = useState('');
   const [draft, setDraft] = useState<PantryBatchDraft | null>(null);
   const [saving, setSaving] = useState(false);
 
   const suggestions = useMemo(() => {
     const needle = normalize(query);
-    if (!needle) return ingredients.slice().sort((a, b) => a.names.de.one.localeCompare(b.names.de.one, 'de')).slice(0, 12);
+    if (!needle) return ingredients.slice().sort((a, b) => a.names[lang].one.localeCompare(b.names[lang].one, lang)).slice(0, 12);
     return ingredients
       .filter((ingredient) => [
         ingredient.names.de.one,
@@ -34,17 +34,17 @@ export default function PantryManualScreen() {
         ingredient.names.en.one,
         ingredient.names.en.other,
       ].some((name) => normalize(name).includes(needle)))
-      .sort((a, b) => a.names.de.one.localeCompare(b.names.de.one, 'de'))
+      .sort((a, b) => a.names[lang].one.localeCompare(b.names[lang].one, lang))
       .slice(0, 20);
   }, [ingredients, query]);
 
   const selectIngredient = (ingredientId: string) => {
     const ingredient = ingredientById.get(ingredientId);
     if (!ingredient) return;
-    setQuery(ingredient.names.de.one);
+    setQuery(ingredient.names[lang].one);
     setDraft(createPantryBatchDraft({
       ingredientId,
-      raw: ingredient.names.de.one,
+      raw: ingredient.names[lang].one,
       confidence: 'exact',
     }, ingredient));
   };
@@ -57,7 +57,7 @@ export default function PantryManualScreen() {
       await addBatch(pantryBatchFromDraft(draft, 'manual', now));
       await recordPantryInput({
         id: `intake-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-        raw: query || ingredientById.get(draft.ingredientId)?.names.de.one || draft.ingredientId,
+        raw: query || ingredientById.get(draft.ingredientId)?.names[lang].one || draft.ingredientId,
         createdAt: now,
         ingredientIds: [draft.ingredientId],
         source: 'manual',
@@ -73,14 +73,14 @@ export default function PantryManualScreen() {
   return (
     <AppBackground bottomNav={<AppBottomNav active="pantry" />}>
       <View style={styles.topBar}>
-        <Pressable style={({ pressed }) => [styles.backButton, pressed && styles.pressed]} onPress={() => router.back()}>
+        <Pressable style={({ pressed }) => [styles.backButton, pressed && styles.pressed]} onPress={() => router.canGoBack() ? router.back() : router.replace('/pantry')}>
           <ArrowBack size={25} />
         </Pressable>
-        <Text style={styles.modeLabel}>Manuelle Eingabe</Text>
+        <Text style={styles.modeLabel}>{lang === 'de' ? 'Manuelle Eingabe' : 'Manual entry'}</Text>
       </View>
 
-      <Text style={styles.title}>Zutat genau eintragen</Text>
-      <Text style={styles.subtitle}>Wähle zuerst die Zutat. Danach kannst du Menge, Lagerort und Datum bearbeiten.</Text>
+      <Text style={styles.title}>{lang === 'de' ? 'Zutat genau eintragen' : 'Add ingredient details'}</Text>
+      <Text style={styles.subtitle}>{lang === 'de' ? 'Wähle zuerst die Zutat. Danach kannst du Menge, Lagerort und Datum bearbeiten.' : 'Choose the ingredient first. Then you can edit quantity, storage location and dates.'}</Text>
 
       {!draft ? (
         <>
@@ -89,7 +89,7 @@ export default function PantryManualScreen() {
             <TextInput inputAccessoryViewID={KEYBOARD_DONE_ACCESSORY_ID}
               value={query}
               onChangeText={setQuery}
-              placeholder="Zutat suchen"
+              placeholder={lang === 'de' ? 'Zutat suchen' : 'Search ingredient'}
               placeholderTextColor={color.muted}
               autoFocus
               style={styles.searchInput}
@@ -99,10 +99,10 @@ export default function PantryManualScreen() {
           <View style={styles.suggestionList}>
             {suggestions.map((ingredient) => (
               <Pressable key={ingredient.id} style={({ pressed }) => [styles.suggestion, pressed && styles.pressed]} onPress={() => selectIngredient(ingredient.id)}>
-                <IngredientIllustration illustrationId={ingredient.illustrationId} name={ingredient.names.de.one} size={44} />
+                <IngredientIllustration illustrationId={ingredient.illustrationId} name={ingredient.names[lang].one} size={44} />
                 <View style={styles.suggestionCopy}>
-                  <Text style={styles.suggestionTitle}>{ingredient.names.de.one}</Text>
-                  <Text style={styles.suggestionSub}>{ingredient.names.en.one} · {ingredient.packId}</Text>
+                  <Text style={styles.suggestionTitle}>{ingredient.names[lang].one}</Text>
+                  <Text style={styles.suggestionSub}>{ingredient.names[lang === 'de' ? 'en' : 'de'].one} · {ingredient.packId}</Text>
                 </View>
                 <Text style={styles.plus}>＋</Text>
               </Pressable>
@@ -111,24 +111,24 @@ export default function PantryManualScreen() {
 
           {!suggestions.length ? (
             <View style={styles.emptyCard}>
-              <Text style={styles.emptyTitle}>Nicht in den installierten Datenpaketen</Text>
-              <Text style={styles.emptyText}>Damit Rezepte, Haltbarkeit und Suche zuverlässig bleiben, können nur bekannte kanonische Zutaten gespeichert werden.</Text>
+              <Text style={styles.emptyTitle}>{lang === 'de' ? 'Nicht in den installierten Datenpaketen' : 'Not in installed data packs'}</Text>
+              <Text style={styles.emptyText}>{lang === 'de' ? 'Damit Rezepte, Haltbarkeit und Suche zuverlässig bleiben, können nur bekannte kanonische Zutaten gespeichert werden.' : 'This manual-details screen uses catalog ingredients so recipe matching and expiry rules stay reliable. Use the normal Add screen for foods the local AI needs to learn.'}</Text>
             </View>
           ) : null}
         </>
       ) : selectedIngredient ? (
         <>
           <View style={styles.changeRow}>
-            <Text style={styles.changeText}>Ausgewählt: {selectedIngredient.names.de.one}</Text>
+            <Text style={styles.changeText}>{lang === 'de' ? 'Ausgewählt:' : 'Selected:'} {selectedIngredient.names[lang].one}</Text>
             <Pressable style={({ pressed }) => [styles.changeButton, pressed && styles.pressed]} onPress={() => { setDraft(null); setQuery(''); }}>
-              <Text style={styles.changeButtonText}>Andere wählen</Text>
+              <Text style={styles.changeButtonText}>{lang === 'de' ? 'Andere wählen' : 'Choose another'}</Text>
             </Pressable>
           </View>
-          <PantryDraftCard draft={draft} ingredient={selectedIngredient} onChange={setDraft} />
+          <PantryDraftCard draft={draft} ingredient={selectedIngredient} lang={lang} onChange={setDraft} />
           <View style={styles.actions}>
-            <FutterButton variant="outline" label="Abbrechen" onPress={() => router.back()} />
+            <FutterButton variant="outline" label={lang === 'de' ? 'Abbrechen' : 'Cancel'} onPress={() => router.canGoBack() ? router.back() : router.replace('/pantry')} />
             <FutterButton
-              label={saving ? 'Wird gespeichert …' : 'Zum Vorrat hinzufügen'}
+              label={saving ? (lang === 'de' ? 'Wird gespeichert …' : 'Saving …') : (lang === 'de' ? 'Zum Vorrat hinzufügen' : 'Add to pantry')}
               icon={<Check size={21} stroke={color.onCharcoal} />}
               disabled={saving}
               onPress={() => void save()}

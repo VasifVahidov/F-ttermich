@@ -44,7 +44,7 @@ export default function PantryPhotoScanScreen() {
   return (
     <AppBackground bottomNav={<AppBottomNav active="pantry" />}>
       <View style={styles.topBar}>
-        <Pressable style={({ pressed }) => [styles.backButton, pressed && styles.pressed]} onPress={() => router.back()}><ArrowBack size={25} /></Pressable>
+        <Pressable style={({ pressed }) => [styles.backButton, pressed && styles.pressed]} onPress={() => router.canGoBack() ? router.back() : router.replace('/pantry')}><ArrowBack size={25} /></Pressable>
         <Text style={styles.offline}>{lang === 'de' ? '100 % lokal · kein Upload' : '100% local · no upload'}</Text>
       </View>
       <Text style={styles.title}>{lang === 'de' ? 'Vorrat fotografieren' : 'Scan your pantry'}</Text>

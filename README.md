@@ -32,16 +32,18 @@ No social feed. No streaks. No coins. No leaderboards. No influencer recipes. No
 
 ```bash
 npm install
-npm run start        # then pick iOS / Android / web from the Expo CLI menu
+npm run start:dev    # Metro for the installed development build (native AI needs custom native code)
 npm run build:packs  # derive pack counts and checksums
 npm run check:packs  # fail if a committed manifest is stale
 npm run verify:packs # validate bundled/development packs and references
-npm run web          # web only
+npm run web          # web only; native llama/vision features fall back gracefully
 npm run typecheck    # strict TypeScript, whole project
 npm run typecheck:pure # dependency-light search/content typecheck
 npm test             # domain, content-pack, search and barcode tests
 npm run build:web    # static PWA export
 ```
+
+Native AI builds do **not** run in Expo Go because `llama.rn` is a custom native module. Install dependencies, create an EAS development build once (`eas build --profile development --platform ios` or Android), install that build on the phone, then use `npm run start:dev` for normal development.
 
 Node ≥ 18.18. See `docs/ARCHITECTURE.md` for how the pieces fit together, `docs/PACK_FORMAT.md` for the pack contract, `docs/CONTENT_PACK_PART3.md` for the online registry/download flow, `docs/CONTENT_PACK_PART4.md` for offline smart search, and `docs/CONTENT_PACK_PART5.md` for downloadable ingredient knowledge and tips, and `docs/CONTENT_PACK_PART6.md` for semantic concepts, plus `docs/CONTENT_PACK_PART7.md` for the tiny offline ML model and `docs/CONTENT_PACK_PART8.md` for the review-first pantry intake flow, plus `docs/CONTENT_PACK_PART9.md` for offline barcode scanning and local product mappings, and `docs/CONTENT_PACK_PART10.md` for local expiry reminders, plus `docs/PART_13_LANGUAGE_PARSER_PARITY.md` for device-language mode and parser parity, and `docs/PART_14_GERMAN_PACK_AUTHORING.md` for the first substantial cuisine pack and the pack-authoring pipeline.
 
@@ -95,3 +97,8 @@ MIT (code and original content). See `LICENSE`. Third-party runtime dependencies
 ## Part 6 — Multi-food camera recognition
 
 See `PART6_MULTI_FOOD_VISION.md`. The old static onion photo demo has been replaced by a camera → local multimodal model → multi-item review → batch-add flow. The camera vision model is downloaded separately from the text model and remains fully on-device.
+
+
+## Part 9 — Functional audit
+
+See `PART9_FUNCTIONAL_AUDIT.md`. This pass removes dead controls and demo scanner affordances, makes deep-link back navigation safe, closes remaining pantry EN/DE leaks, prevents losing unsaved photo detections, waits for app data before vision matching, and adds the native dependencies required by the cooking/dev-client flows.

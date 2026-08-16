@@ -59,7 +59,7 @@ export default function AddIngredientScreen() {
   return (
     <AppBackground bottomNav={<AppBottomNav active="pantry" />}>
       <View style={styles.topBar}>
-        <Pressable accessibilityLabel={lang === 'de' ? 'Zurück' : 'Back'} style={({ pressed }) => [styles.backButton, pressed && styles.pressed]} onPress={() => router.back()}>
+        <Pressable accessibilityLabel={lang === 'de' ? 'Zurück' : 'Back'} style={({ pressed }) => [styles.backButton, pressed && styles.pressed]} onPress={() => router.canGoBack() ? router.back() : router.replace('/pantry')}>
           <ArrowBack size={23} />
         </Pressable>
         <Text style={styles.localNote}>{t.local}</Text>

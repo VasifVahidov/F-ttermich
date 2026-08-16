@@ -6,14 +6,14 @@ import { AppBackground } from '@/components/AppBackground';
 import { AppBottomNav } from '@/components/AppBottomNav';
 import { useAppState } from '@/state/AppState';
 import { color } from '@/design/tokens';
-import { BookmarkIcon, DishDoodle, FilterIcon, PeopleIcon } from '@/illustrations/ResultsArt';
+import { BookmarkIcon, DishDoodle, PeopleIcon } from '@/illustrations/ResultsArt';
 import { Clock, Search } from '@/illustrations/icons';
-import { ChefHatIcon, MoreIcon } from '@/illustrations/HomeArt';
-import { HeartOutline, SavedHero, Sparkles, TagIcon, TipPotato } from '@/illustrations/SavedArt';
+import { ChefHatIcon } from '@/illustrations/HomeArt';
+import { HeartOutline, SavedHero, Sparkles, TipPotato } from '@/illustrations/SavedArt';
 import type { HistoryEntry, Recipe } from '@/domain/types';
 
 const handFont = Platform.select({ web: '"Trebuchet MS", "Comic Sans MS", sans-serif', default: undefined });
-type TabKey = 'all' | 'favorites' | 'cooked' | 'categories';
+type TabKey = 'all' | 'favorites' | 'cooked';
 
 export default function SavedScreen() {
   const { width } = useWindowDimensions();
@@ -34,7 +34,6 @@ export default function SavedScreen() {
       : tab === 'favorites'
         ? recipes.filter((recipe) => favoriteIds.has(recipe.id))
         : [...savedRecipes];
-    if (tab === 'categories') list.sort((a, b) => categoryLabel(a, lang).localeCompare(categoryLabel(b, lang)));
     if (query.trim()) {
       const needle = query.trim().toLowerCase();
       list = list.filter((recipe) => [recipe.title[lang], recipe.description[lang], recipe.cuisine?.[lang] ?? '', categoryLabel(recipe, lang)].join(' ').toLowerCase().includes(needle));
@@ -73,7 +72,6 @@ export default function SavedScreen() {
         <TabButton active={tab === 'all'} label={lang === 'de' ? 'Alle Rezepte' : 'All recipes'} onPress={() => setTab('all')} />
         <TabButton active={tab === 'favorites'} icon={<HeartOutline size={20} />} label={lang === 'de' ? 'Favoriten' : 'Favorites'} onPress={() => setTab('favorites')} />
         <TabButton active={tab === 'cooked'} icon={<ChefHatIcon size={22} />} label={lang === 'de' ? 'Selbst gemacht' : 'Cooked'} onPress={() => setTab('cooked')} />
-        <TabButton active={tab === 'categories'} icon={<TagIcon size={20} />} label={lang === 'de' ? 'Kategorien' : 'Categories'} onPress={() => setTab('categories')} />
       </ScrollView>
 
       <View style={styles.searchRow}>
@@ -81,10 +79,6 @@ export default function SavedScreen() {
           <Search size={phone ? 21 : 24} />
           <TextInput inputAccessoryViewID={KEYBOARD_DONE_ACCESSORY_ID} value={query} onChangeText={setQuery} placeholder={lang === 'de' ? 'Rezepte durchsuchen...' : 'Search recipes...'} placeholderTextColor={color.muted} style={[styles.searchInput, phone && styles.searchInputPhone]} />
         </View>
-        <Pressable style={({ pressed }) => [styles.filterButton, phone && styles.filterButtonPhone, pressed && styles.pressed]}>
-          <FilterIcon size={phone ? 21 : 23} />
-          {!phone ? <Text style={styles.filterText}>{lang === 'de' ? 'Filtern & Sortieren' : 'Filter & sort'}</Text> : null}
-        </Pressable>
       </View>
 
       {filteredRecipes.length === 0 ? (
@@ -123,7 +117,6 @@ export default function SavedScreen() {
                   <Pressable onPress={() => void toggleSaved(recipe.id)} style={({ pressed }) => [styles.bookmarkButton, phone && styles.bookmarkButtonPhone, pressed && styles.pressed]}>
                     <BookmarkIcon size={phone ? 20 : 24} />
                   </Pressable>
-                  <Pressable style={({ pressed }) => [styles.moreButton, phone && styles.moreButtonPhone, pressed && styles.pressed]}><MoreIcon size={phone ? 18 : 21} /></Pressable>
                 </View>
               </Pressable>
             );

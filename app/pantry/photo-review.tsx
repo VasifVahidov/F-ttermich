@@ -6,7 +6,7 @@ import { AppBottomNav } from '@/components/AppBottomNav';
 import { KEYBOARD_DONE_ACCESSORY_ID } from '@/components/KeyboardDoneAccessory';
 import { useAppState } from '@/state/AppState';
 import { color, type } from '@/design/tokens';
-import { ArrowBack, Check, Plus } from '@/illustrations/icons';
+import { ArrowBack, Check } from '@/illustrations/icons';
 import { recognizePantryPhoto, type VisionFoodCandidate } from '@/ai';
 
 const handFont = Platform.select({ web: '"Trebuchet MS", "Comic Sans MS", sans-serif', default: undefined });
@@ -14,7 +14,7 @@ const handFont = Platform.select({ web: '"Trebuchet MS", "Comic Sans MS", sans-s
 export default function PhotoReviewScreen() {
   const params = useLocalSearchParams<{ uri?: string | string[] }>();
   const imageUri = Array.isArray(params.uri) ? params.uri[0] : params.uri;
-  const { lang, ingredients, addBatch } = useAppState();
+  const { ready, lang, ingredients, addBatch } = useAppState();
   const [foods, setFoods] = useState<VisionFoodCandidate[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -27,7 +27,9 @@ export default function PhotoReviewScreen() {
     catch (e) { setError(e instanceof Error ? e.message : String(e)); }
     finally { setLoading(false); }
   };
-  useEffect(() => { void run(); }, [imageUri]);
+  useEffect(() => {
+    if (ready) void run();
+  }, [imageUri, ready]);
 
   const selectedCount = useMemo(() => foods.filter((food) => food.selected).length, [foods]);
   const patch = (id: string, next: Partial<VisionFoodCandidate>) => setFoods((current) => current.map((food) => food.id === id ? { ...food, ...next } : food));
@@ -59,7 +61,7 @@ export default function PhotoReviewScreen() {
   return (
     <AppBackground bottomNav={<AppBottomNav active="pantry" />}>
       <View style={styles.topBar}>
-        <Pressable style={({ pressed }) => [styles.back, pressed && styles.pressed]} onPress={() => router.back()}><ArrowBack size={25} /></Pressable>
+        <Pressable style={({ pressed }) => [styles.back, pressed && styles.pressed]} onPress={() => router.canGoBack() ? router.back() : router.replace('/pantry/photo-scan')}><ArrowBack size={25} /></Pressable>
         <Text style={styles.local}>{lang === 'de' ? 'Lokal erkannt · bitte prüfen' : 'Recognized locally · review first'}</Text>
       </View>
 
@@ -82,7 +84,6 @@ export default function PhotoReviewScreen() {
 
       {!loading && foods.length ? (
         <>
-          <Pressable style={({ pressed }) => [styles.addManual, pressed && styles.pressed]} onPress={() => router.push('/pantry/add')}><Plus size={18} /><Text style={styles.addManualText}>{lang === 'de' ? 'Fehlendes Lebensmittel manuell hinzufügen' : 'Add a missing food manually'}</Text></Pressable>
           <Pressable disabled={!selectedCount || saving} style={({ pressed }) => [styles.primary, (!selectedCount || saving) && styles.disabled, pressed && styles.pressed]} onPress={() => void confirm()}>
             {saving ? <ActivityIndicator color={color.onCharcoal} /> : <Check size={22} stroke={color.onCharcoal} />}
             <Text style={styles.primaryText}>{saving ? (lang === 'de' ? 'Wird gespeichert …' : 'Saving …') : (lang === 'de' ? `${selectedCount} hinzufügen` : `Add ${selectedCount}`)}</Text>
