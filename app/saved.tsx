@@ -1,5 +1,6 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, useWindowDimensions } from 'react-native';
+import { KEYBOARD_DONE_ACCESSORY_ID } from '@/components/KeyboardDoneAccessory';
 import { router } from 'expo-router';
 import { AppBackground } from '@/components/AppBackground';
 import { AppBottomNav } from '@/components/AppBottomNav';
@@ -42,18 +43,18 @@ export default function SavedScreen() {
   }, [savedRecipes, recipes, tab, favoriteIds, cookedIds, query, historyByRecipe, lang]);
 
   const stats = [
-    { icon: <BookmarkIcon size={phone ? 23 : 28} />, value: savedRecipes.length, label: 'Gespeichert' },
-    { icon: <ChefHatIcon size={phone ? 24 : 30} />, value: savedRecipes.filter((recipe) => cookedIds.has(recipe.id)).length, label: 'Selbst gemacht' },
-    { icon: <HeartOutline size={phone ? 23 : 28} />, value: savedRecipes.filter((recipe) => favoriteIds.has(recipe.id)).length, label: 'Favoriten' },
-    { icon: <Clock size={phone ? 23 : 28} />, value: new Set(history.slice(0, 8).map((entry) => entry.recipeId)).size, label: 'Zuletzt gekocht' },
+    { icon: <BookmarkIcon size={phone ? 23 : 28} />, value: savedRecipes.length, label: lang === 'de' ? 'Gespeichert' : 'Saved' },
+    { icon: <ChefHatIcon size={phone ? 24 : 30} />, value: savedRecipes.filter((recipe) => cookedIds.has(recipe.id)).length, label: lang === 'de' ? 'Selbst gemacht' : 'Cooked' },
+    { icon: <HeartOutline size={phone ? 23 : 28} />, value: savedRecipes.filter((recipe) => favoriteIds.has(recipe.id)).length, label: lang === 'de' ? 'Favoriten' : 'Favorites' },
+    { icon: <Clock size={phone ? 23 : 28} />, value: new Set(history.slice(0, 8).map((entry) => entry.recipeId)).size, label: lang === 'de' ? 'Zuletzt gekocht' : 'Recently cooked' },
   ];
 
   return (
-    <AppBackground>
+    <AppBackground bottomNav={<AppBottomNav active="saved" />}>
       <View style={[styles.header, phone && styles.headerPhone]}>
         <View style={styles.headerCopy}>
-          <Text style={[styles.title, phone && styles.titlePhone]}>Gespeichert</Text>
-          <Text style={[styles.subtitle, phone && styles.subtitlePhone]}>Deine Lieblingsrezepte auf einen Blick.</Text>
+          <Text style={[styles.title, phone && styles.titlePhone]}>{lang === 'de' ? 'Gespeichert' : 'Saved'}</Text>
+          <Text style={[styles.subtitle, phone && styles.subtitlePhone]}>{lang === 'de' ? 'Deine Lieblingsrezepte auf einen Blick.' : 'Your favorite recipes at a glance.'}</Text>
         </View>
         <SavedHero width={phone ? 150 : desktop ? 320 : 230} />
       </View>
@@ -69,20 +70,20 @@ export default function SavedScreen() {
       </View>
 
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.tabsScroller}>
-        <TabButton active={tab === 'all'} label="Alle Rezepte" onPress={() => setTab('all')} />
-        <TabButton active={tab === 'favorites'} icon={<HeartOutline size={20} />} label="Favoriten" onPress={() => setTab('favorites')} />
-        <TabButton active={tab === 'cooked'} icon={<ChefHatIcon size={22} />} label="Selbst gemacht" onPress={() => setTab('cooked')} />
-        <TabButton active={tab === 'categories'} icon={<TagIcon size={20} />} label="Kategorien" onPress={() => setTab('categories')} />
+        <TabButton active={tab === 'all'} label={lang === 'de' ? 'Alle Rezepte' : 'All recipes'} onPress={() => setTab('all')} />
+        <TabButton active={tab === 'favorites'} icon={<HeartOutline size={20} />} label={lang === 'de' ? 'Favoriten' : 'Favorites'} onPress={() => setTab('favorites')} />
+        <TabButton active={tab === 'cooked'} icon={<ChefHatIcon size={22} />} label={lang === 'de' ? 'Selbst gemacht' : 'Cooked'} onPress={() => setTab('cooked')} />
+        <TabButton active={tab === 'categories'} icon={<TagIcon size={20} />} label={lang === 'de' ? 'Kategorien' : 'Categories'} onPress={() => setTab('categories')} />
       </ScrollView>
 
       <View style={styles.searchRow}>
         <View style={styles.searchBox}>
           <Search size={phone ? 21 : 24} />
-          <TextInput value={query} onChangeText={setQuery} placeholder="Rezepte durchsuchen..." placeholderTextColor={color.muted} style={[styles.searchInput, phone && styles.searchInputPhone]} />
+          <TextInput inputAccessoryViewID={KEYBOARD_DONE_ACCESSORY_ID} value={query} onChangeText={setQuery} placeholder={lang === 'de' ? 'Rezepte durchsuchen...' : 'Search recipes...'} placeholderTextColor={color.muted} style={[styles.searchInput, phone && styles.searchInputPhone]} />
         </View>
         <Pressable style={({ pressed }) => [styles.filterButton, phone && styles.filterButtonPhone, pressed && styles.pressed]}>
           <FilterIcon size={phone ? 21 : 23} />
-          {!phone ? <Text style={styles.filterText}>Filtern & Sortieren</Text> : null}
+          {!phone ? <Text style={styles.filterText}>{lang === 'de' ? 'Filtern & Sortieren' : 'Filter & sort'}</Text> : null}
         </Pressable>
       </View>
 
@@ -90,11 +91,11 @@ export default function SavedScreen() {
         <View style={[styles.emptyCard, phone && styles.emptyCardPhone]}>
           <TipPotato size={phone ? 74 : 92} />
           <View style={styles.emptyCopy}>
-            <Text style={[styles.emptyTitle, phone && styles.emptyTitlePhone]}>Noch nichts gespeichert.</Text>
-            <Text style={[styles.emptyText, phone && styles.emptyTextPhone]}>Tippe bei einem Rezept auf das Lesezeichen. Dann findest du es hier sofort wieder.</Text>
+            <Text style={[styles.emptyTitle, phone && styles.emptyTitlePhone]}>{lang === 'de' ? 'Noch nichts gespeichert.' : 'Nothing saved yet.'}</Text>
+            <Text style={[styles.emptyText, phone && styles.emptyTextPhone]}>{lang === 'de' ? 'Tippe bei einem Rezept auf das Lesezeichen. Dann findest du es hier sofort wieder.' : 'Tap the bookmark on a recipe and it will appear here.'}</Text>
           </View>
           <Pressable onPress={() => router.push('/results')} style={({ pressed }) => [styles.primaryButton, phone && styles.primaryButtonPhone, pressed && styles.pressed]}>
-            <Text style={styles.primaryButtonText}>Rezepte entdecken</Text>
+            <Text style={styles.primaryButtonText}>{lang === 'de' ? 'Rezepte entdecken' : 'Discover recipes'}</Text>
           </Pressable>
         </View>
       ) : (
@@ -110,13 +111,13 @@ export default function SavedScreen() {
                 </View>
                 <View style={styles.recipeCopy}>
                   <Text numberOfLines={2} style={[styles.recipeTitle, phone && styles.recipeTitlePhone]}>{recipe.title[lang]}</Text>
-                  <Text numberOfLines={1} style={[styles.recipeSubtitle, phone && styles.recipeSubtitlePhone]}>{difficultyLabel(recipe)} · {cuisineLabel(recipe, lang)}</Text>
+                  <Text numberOfLines={1} style={[styles.recipeSubtitle, phone && styles.recipeSubtitlePhone]}>{difficultyLabel(recipe, lang)} · {cuisineLabel(recipe, lang)}</Text>
                   <View style={styles.metaRow}>
                     <MiniMeta icon={<Clock size={phone ? 17 : 20} />} text={`${recipe.prepMin + recipe.cookMin} Min.`} />
                     <MiniMeta icon={<PeopleIcon size={phone ? 17 : 20} />} text={`${recipe.baseServings}`} />
                   </View>
-                  <Text style={[styles.stars, phone && styles.starsPhone]}>{rating ? renderStars(rating) : '☆☆☆☆☆'} <Text style={styles.ratingCount}>{historyInfo?.ratedCount ? `(${historyInfo.ratedCount})` : '(noch nicht bewertet)'}</Text></Text>
-                  <Text style={[styles.lastCooked, phone && styles.lastCookedPhone]}>Zuletzt: {formatRelativeDate(historyInfo?.latestIso)}</Text>
+                  <Text style={[styles.stars, phone && styles.starsPhone]}>{rating ? renderStars(rating) : '☆☆☆☆☆'} <Text style={styles.ratingCount}>{historyInfo?.ratedCount ? `(${historyInfo.ratedCount})` : (lang === 'de' ? '(noch nicht bewertet)' : '(not rated yet)')}</Text></Text>
+                  <Text style={[styles.lastCooked, phone && styles.lastCookedPhone]}>{lang === 'de' ? 'Zuletzt' : 'Last'}: {formatRelativeDate(historyInfo?.latestIso, lang)}</Text>
                 </View>
                 <View style={styles.cardActions}>
                   <Pressable onPress={() => void toggleSaved(recipe.id)} style={({ pressed }) => [styles.bookmarkButton, phone && styles.bookmarkButtonPhone, pressed && styles.pressed]}>
@@ -131,13 +132,11 @@ export default function SavedScreen() {
       )}
 
       <View style={[styles.tipCard, phone && styles.tipCardPhone]}>
-        <View style={styles.tipIntro}><TipPotato size={phone ? 58 : 70} /><View style={styles.tipCopy}><Text style={styles.tipTitle}>Tipp vom Kartoffelkoch</Text><Text style={styles.tipText}>Speichere Rezepte mit dem Lesezeichen – ohne Suchen, ohne Chaos.</Text></View></View>
+        <View style={styles.tipIntro}><TipPotato size={phone ? 58 : 70} /><View style={styles.tipCopy}><Text style={styles.tipTitle}>{lang === 'de' ? 'Tipp vom Kartoffelkoch' : 'Potato chef tip'}</Text><Text style={styles.tipText}>{lang === 'de' ? 'Speichere Rezepte mit dem Lesezeichen – ohne Suchen, ohne Chaos.' : 'Bookmark recipes so you can find them without searching.'}</Text></View></View>
         <Pressable onPress={() => router.push('/results')} style={({ pressed }) => [styles.tipButton, phone && styles.tipButtonPhone, pressed && styles.pressed]}>
-          <Text style={styles.tipButtonText}>＋ Neues Rezept speichern</Text>
+          <Text style={styles.tipButtonText}>{lang === 'de' ? '＋ Neues Rezept speichern' : '＋ Save a new recipe'}</Text>
         </Pressable>
       </View>
-
-      <AppBottomNav active="saved" />
     </AppBackground>
   );
 }
@@ -172,8 +171,8 @@ function groupHistory(history: HistoryEntry[]) {
 }
 function renderStars(stars: number) { const full = Math.max(0, Math.min(5, Math.round(stars))); return `${'★'.repeat(full)}${'☆'.repeat(5 - full)}`; }
 function dishKindForRecipe(id: string): 'riceEgg' | 'carrotRice' | 'riceOnion' | 'eggRice' { if (id.includes('gebratener')) return 'eggRice'; if (id.includes('karotten') || id.includes('kartoffel')) return 'carrotRice'; if (id.includes('zwiebeln')) return 'riceOnion'; return 'riceEgg'; }
-function formatRelativeDate(iso?: string) { if (!iso) return '—'; const date = new Date(iso); const now = new Date(); const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime(); const day = new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime(); const diff = Math.round((today - day) / 86400000); if (diff === 0) return 'Heute'; if (diff === 1) return 'Gestern'; return date.toLocaleDateString('de-DE', { day: 'numeric', month: 'short' }); }
-function difficultyLabel(recipe: Recipe) { return recipe.difficulty === 'easy' ? 'Einfach' : 'Mittel'; }
+function formatRelativeDate(iso: string | undefined, lang: 'de' | 'en') { if (!iso) return '—'; const date = new Date(iso); const now = new Date(); const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime(); const day = new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime(); const diff = Math.round((today - day) / 86400000); if (diff === 0) return lang === 'de' ? 'Heute' : 'Today'; if (diff === 1) return lang === 'de' ? 'Gestern' : 'Yesterday'; return date.toLocaleDateString(lang === 'de' ? 'de-DE' : 'en-GB', { day: 'numeric', month: 'short' }); }
+function difficultyLabel(recipe: Recipe, lang: 'de' | 'en') { return recipe.difficulty === 'easy' ? (lang === 'de' ? 'Einfach' : 'Easy') : (lang === 'de' ? 'Mittel' : 'Medium'); }
 function cuisineLabel(recipe: Recipe, lang: 'de' | 'en') { return recipe.cuisine?.[lang] ?? categoryLabel(recipe, lang); }
 function categoryLabel(recipe: Recipe, lang: 'de' | 'en') { if (recipe.dietTags.includes('vegetarian')) return lang === 'de' ? 'Vegetarisch' : 'Vegetarian'; if (recipe.tools.includes('pot')) return lang === 'de' ? 'Eintopf' : 'One pot'; return lang === 'de' ? 'Alltag' : 'Everyday'; }
 

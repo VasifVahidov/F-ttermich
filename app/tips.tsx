@@ -32,14 +32,7 @@ const greenPale = '#EDF4E7';
 
 type Category = 'all' | 'shelf' | 'cook' | 'store' | 'waste' | 'earth';
 
-const categoryData: { key: Category; label: string; icon: Parameters<typeof CategoryIcon>[0]['kind'] }[] = [
-  { key: 'all', label: 'Alle Tipps', icon: 'all' },
-  { key: 'shelf', label: 'Haltbarkeit', icon: 'shelf' },
-  { key: 'cook', label: 'Kochen', icon: 'cook' },
-  { key: 'store', label: 'Lagern', icon: 'store' },
-  { key: 'waste', label: 'Zero Waste', icon: 'waste' },
-  { key: 'earth', label: 'Nachhaltig leben', icon: 'earth' },
-];
+
 
 export default function TipsScreen() {
   const { width } = useWindowDimensions();
@@ -49,6 +42,11 @@ export default function TipsScreen() {
   const { recipes, tips: contentTips, lang, saved, toggleSaved, pantry, settings, taste, history } = useAppState();
   const [category, setCategory] = useState<Category>('all');
   const [likedTips, setLikedTips] = useState<Set<string>>(new Set());
+  const categoryData: { key: Category; label: string; icon: Parameters<typeof CategoryIcon>[0]['kind'] }[] = lang === 'de' ? [
+    { key: 'all', label: 'Alle Tipps', icon: 'all' }, { key: 'shelf', label: 'Haltbarkeit', icon: 'shelf' }, { key: 'cook', label: 'Kochen', icon: 'cook' }, { key: 'store', label: 'Lagern', icon: 'store' }, { key: 'waste', label: 'Zero Waste', icon: 'waste' }, { key: 'earth', label: 'Nachhaltig leben', icon: 'earth' },
+  ] : [
+    { key: 'all', label: 'All tips', icon: 'all' }, { key: 'shelf', label: 'Shelf life', icon: 'shelf' }, { key: 'cook', label: 'Cooking', icon: 'cook' }, { key: 'store', label: 'Storage', icon: 'store' }, { key: 'waste', label: 'Zero waste', icon: 'waste' }, { key: 'earth', label: 'Sustainable living', icon: 'earth' },
+  ];
 
   const tipCards = useMemo(() => contentTips.filter((item) => item.kind === 'tip' && !item.featured), [contentTips]);
   const visibleTips = category === 'all' ? tipCards : tipCards.filter((tip) => tip.category === category);
@@ -81,7 +79,7 @@ export default function TipsScreen() {
   };
 
   return (
-    <AppBackground>
+    <AppBackground bottomNav={<AppBottomNav active="tips" />}>
       <View style={styles.page}>
         <View style={styles.headerBar}>
           <Pressable style={({ pressed }) => [styles.lightSquare, pressed && styles.pressed]} onPress={() => router.canGoBack() ? router.back() : router.replace('/')}>
@@ -100,10 +98,10 @@ export default function TipsScreen() {
         <View style={[styles.heroRow, !wide && styles.heroRowStack, mobile && styles.heroRowPhone]}>
           <View style={styles.heroCopy}>
             <View style={styles.titleRow}>
-              <Text style={[styles.pageTitle, mobile && styles.pageTitleMobile]}>Tipps & Rezepte</Text>
+              <Text style={[styles.pageTitle, mobile && styles.pageTitleMobile]}>{lang === 'de' ? 'Tipps & Rezepte' : 'Tips & recipes'}</Text>
               <LeafIcon size={42} />
             </View>
-            <Text style={styles.pageSubtitle}>Wissen, Inspiration und leckere Ideen.</Text>
+            <Text style={styles.pageSubtitle}>{lang === 'de' ? 'Wissen, Inspiration und leckere Ideen.' : 'Know-how, inspiration and useful ideas.'}</Text>
           </View>
           <View style={styles.heroArt}><TipsHero width={mobile ? 145 : wide ? 420 : Math.min(340, width - 32)} /></View>
         </View>
@@ -121,7 +119,7 @@ export default function TipsScreen() {
           ))}
         </View>
 
-        <SectionHeader title="Beliebte Tipps" action="Alle Tipps anzeigen" />
+        <SectionHeader title={lang === 'de' ? 'Beliebte Tipps' : 'Popular tips'} action={lang === 'de' ? 'Alle Tipps anzeigen' : 'Show all tips'} />
         <View style={styles.cardGrid}>
           {visibleTips.map((tip) => (
             <Pressable key={tip.id} style={({ pressed }) => [styles.tipCard, gridWidth(wide, medium), pressed && styles.pressed]} onPress={() => router.push({ pathname: '/tip/[id]', params: { id: tip.id } })}>
@@ -140,7 +138,7 @@ export default function TipsScreen() {
           ))}
         </View>
 
-        <SectionHeader title="Rezepte für dich" action="Alle Rezepte anzeigen" onPress={() => router.push('/results')} />
+        <SectionHeader title={lang === 'de' ? 'Rezepte für dich' : 'Recipes for you'} action={lang === 'de' ? 'Alle Rezepte anzeigen' : 'Show all recipes'} onPress={() => router.push('/results')} />
         <View style={styles.cardGrid}>
           {suggestedRecipes.map((recipe, index) => (
             <Pressable
@@ -163,9 +161,9 @@ export default function TipsScreen() {
                 <Text style={styles.recipeDescription} numberOfLines={2}>{recipe.description[lang]}</Text>
                 <View style={styles.recipeMetaRow}>
                   <ChefHatIcon size={20} />
-                  <Text style={styles.recipeMeta}>{recipe.difficulty === 'easy' ? 'Einfach' : 'Mittel'}</Text>
+                  <Text style={styles.recipeMeta}>{recipe.difficulty === 'easy' ? (lang === 'de' ? 'Einfach' : 'Easy') : (lang === 'de' ? 'Mittel' : 'Medium')}</Text>
                   {recipe.dietTags.includes('vegan') || recipe.dietTags.includes('vegetarian') ? <LeafIcon size={20} /> : null}
-                  <Text style={styles.recipeMeta}>{recipe.dietTags.includes('vegan') ? 'Vegan' : recipe.dietTags.includes('vegetarian') ? 'Vegetarisch' : 'Alltag'}</Text>
+                  <Text style={styles.recipeMeta}>{recipe.dietTags.includes('vegan') ? 'Vegan' : recipe.dietTags.includes('vegetarian') ? (lang === 'de' ? 'Vegetarisch' : 'Vegetarian') : (lang === 'de' ? 'Alltag' : 'Everyday')}</Text>
                 </View>
               </View>
             </Pressable>
@@ -175,7 +173,7 @@ export default function TipsScreen() {
         {featuredTip ? <View style={[styles.tipBanner, !medium && styles.tipBannerStack, mobile && styles.tipBannerMobile]}>
           <TipBannerArt width={92} />
           <View style={styles.tipBannerCopy}>
-            <Text style={styles.tipBannerTitle}>{featuredTip.label?.[lang] ?? 'FütterMich-Tipp'} ⭐</Text>
+            <Text style={styles.tipBannerTitle}>{featuredTip.label?.[lang] ?? (lang === 'de' ? 'FütterMich-Tipp' : 'FütterMich tip')} ⭐</Text>
             <Text style={styles.tipBannerText}>{featuredTip.summary[lang]}</Text>
           </View>
           <Pressable style={({ pressed }) => [styles.bannerButton, !medium && styles.bannerButtonCompact, pressed && styles.pressed]} onPress={() => router.push({ pathname: '/tip/[id]', params: { id: featuredTip.id } })}>
@@ -184,7 +182,7 @@ export default function TipsScreen() {
           </Pressable>
         </View> : null}
 
-        <SectionHeader title="Wissenswertes" action="Alle Artikel anzeigen" />
+        <SectionHeader title={lang === 'de' ? 'Wissenswertes' : 'Good to know'} action={lang === 'de' ? 'Alle Artikel anzeigen' : 'Show all articles'} />
         <View style={styles.knowledgeGrid}>
           {knowledge.map((article) => (
             <Pressable key={article.id} style={({ pressed }) => [styles.knowledgeCard, gridWidth(wide, medium), pressed && styles.pressed]} onPress={() => router.push({ pathname: '/tip/[id]', params: { id: article.id } })}>
@@ -200,8 +198,6 @@ export default function TipsScreen() {
             </Pressable>
           ))}
         </View>
-
-      <AppBottomNav active="tips" />
       </View>
     </AppBackground>
   );

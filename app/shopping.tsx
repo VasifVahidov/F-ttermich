@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { Platform, Pressable, StyleSheet, Text, TextInput, View, useWindowDimensions } from 'react-native';
+import { KEYBOARD_DONE_ACCESSORY_ID } from '@/components/KeyboardDoneAccessory';
 import { router } from 'expo-router';
 import { AppBackground } from '@/components/AppBackground';
 import { AppBottomNav } from '@/components/AppBottomNav';
@@ -61,7 +62,7 @@ export default function ShoppingListScreen() {
   };
 
   return (
-    <AppBackground>
+    <AppBackground bottomNav={<AppBottomNav active="pantry" />}>
       <View style={styles.topBar}>
         <Pressable style={({ pressed }) => [styles.squareButton, pressed && styles.pressed]} onPress={() => router.canGoBack() ? router.back() : router.replace('/pantry')}>
           <ArrowBack size={24} />
@@ -78,7 +79,7 @@ export default function ShoppingListScreen() {
       <View style={[styles.addCard, phone && styles.addCardPhone]}>
         <Text style={[styles.addLabel, phone && styles.addLabelPhone]}>{copy.addLabel}</Text>
         <View style={[styles.addRow, phone && styles.addRowPhone]}>
-          <TextInput
+          <TextInput inputAccessoryViewID={KEYBOARD_DONE_ACCESSORY_ID}
             value={query}
             onChangeText={setQuery}
             onSubmitEditing={() => void add()}
@@ -152,8 +153,6 @@ export default function ShoppingListScreen() {
       <View style={styles.localNote}>
         <Text style={styles.localNoteText}>{copy.local}</Text>
       </View>
-
-      <AppBottomNav active="pantry" />
     </AppBackground>
   );
 }

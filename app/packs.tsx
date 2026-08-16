@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, Platform, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { ActivityIndicator, Alert, Platform, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { router } from 'expo-router';
 import { AppBackground } from '@/components/AppBackground';
 import { AppBottomNav } from '@/components/AppBottomNav';
@@ -16,6 +16,21 @@ import {
 } from '@/illustrations/DownloadsArt';
 import { PackRegistryClient, compareSemver, getPackManager, type LoadedPackRegistry, type PackInstallPhase, type PackRegistryEntry } from '@/content/registry';
 import { useAppState } from '@/state/AppState';
+import {
+  LOCAL_AI_MODELS,
+  formatModelSize,
+  getLocalAIInstallState,
+  installLocalAIModel,
+  removeLocalAIModel,
+  type LocalAIInstallState,
+  type LocalAIModel,
+  type LocalAIModelId,
+  PANTRY_VISION_MODEL,
+  getVisionInstallState,
+  installVisionModel,
+  removeVisionModel,
+  type VisionInstallState,
+} from '@/ai';
 
 const handFont = Platform.select({
   web: '"Trebuchet MS", "Comic Sans MS", sans-serif',
@@ -37,12 +52,19 @@ export default function PacksScreen() {
   const wide = width >= 940;
   const medium = width >= 640;
   const mobile = width < 600;
-  const { contentPacks, reloadContent } = useAppState();
+  const { lang, contentPacks, reloadContent } = useAppState();
   const [catalog, setCatalog] = useState<LoadedPackRegistry | null>(null);
   const [catalogLoading, setCatalogLoading] = useState(true);
   const [activity, setActivity] = useState<Record<string, PackActivity>>({});
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [offlineBannerVisible, setOfflineBannerVisible] = useState(true);
+  const [aiState, setAiState] = useState<LocalAIInstallState | null>(null);
+  const [aiBusy, setAiBusy] = useState<LocalAIModelId | null>(null);
+  const [aiProgress, setAiProgress] = useState<Record<string, number>>({});
+  const [aiError, setAiError] = useState<string | null>(null);
+  const [visionState, setVisionState] = useState<VisionInstallState | null>(null);
+  const [visionBusy, setVisionBusy] = useState(false);
+  const [visionProgress, setVisionProgress] = useState(0);
 
   const loadCatalog = useCallback(async () => {
     setCatalogLoading(true);
@@ -58,7 +80,71 @@ export default function PacksScreen() {
 
   useEffect(() => {
     void loadCatalog();
+    void getLocalAIInstallState().then(setAiState);
+    void getVisionInstallState().then(setVisionState);
   }, [loadCatalog]);
+
+  const downloadAIModel = useCallback(async (id: LocalAIModelId) => {
+    setAiBusy(id);
+    setAiError(null);
+    try {
+      const next = await installLocalAIModel(id, (progress) => setAiProgress((current) => ({ ...current, [id]: progress }))); 
+      setAiState(next);
+    } catch (error) {
+      setAiError(messageOf(error));
+    } finally {
+      setAiBusy(null);
+      setAiProgress((current) => { const next = { ...current }; delete next[id]; return next; });
+    }
+  }, []);
+
+  const removeAIModel = useCallback(async (id: LocalAIModelId) => {
+    const execute = async () => {
+      setAiBusy(id);
+      setAiError(null);
+      try {
+        setAiState(await removeLocalAIModel(id));
+      } catch (error) {
+        setAiError(messageOf(error));
+      } finally {
+        setAiBusy(null);
+      }
+    };
+    if (Platform.OS === 'web') { await execute(); return; }
+    Alert.alert(
+      lang === 'de' ? 'AI-Modell entfernen?' : 'Remove AI model?',
+      lang === 'de' ? 'Der statische Offline-Modus bleibt erhalten. Das Modell kann später erneut geladen werden.' : 'The static offline mode remains available. You can download the model again later.',
+      [
+        { text: lang === 'de' ? 'Abbrechen' : 'Cancel', style: 'cancel' },
+        { text: lang === 'de' ? 'Entfernen' : 'Remove', style: 'destructive', onPress: () => void execute() },
+      ],
+    );
+  }, [lang]);
+
+  const downloadVisionModel = useCallback(async () => {
+    setVisionBusy(true); setAiError(null); setVisionProgress(0);
+    try { setVisionState(await installVisionModel(setVisionProgress)); }
+    catch (error) { setAiError(messageOf(error)); }
+    finally { setVisionBusy(false); }
+  }, []);
+
+  const removeVision = useCallback(async () => {
+    const execute = async () => {
+      setVisionBusy(true); setAiError(null);
+      try { setVisionState(await removeVisionModel()); }
+      catch (error) { setAiError(messageOf(error)); }
+      finally { setVisionBusy(false); }
+    };
+    if (Platform.OS === 'web') { await execute(); return; }
+    Alert.alert(
+      lang === 'de' ? 'Kamera-KI entfernen?' : 'Remove camera AI?',
+      lang === 'de' ? 'Pantry-Fotos können dann nicht mehr lokal erkannt werden, bis du das Modell erneut lädst.' : 'Pantry photos cannot be recognized locally until you download the model again.',
+      [
+        { text: lang === 'de' ? 'Abbrechen' : 'Cancel', style: 'cancel' },
+        { text: lang === 'de' ? 'Entfernen' : 'Remove', style: 'destructive', onPress: () => void execute() },
+      ],
+    );
+  }, [lang]);
 
   const installedVersions = useMemo(
     () => new Map(contentPacks.filter((manifest) => !manifest.bundled).map((manifest) => [manifest.id, manifest.version])),
@@ -133,7 +219,7 @@ export default function PacksScreen() {
   }, [reloadContent]);
 
   return (
-    <AppBackground>
+    <AppBackground bottomNav={<AppBottomNav active="downloads" />}>
       <View style={styles.page}>
         <View style={styles.headerBar}>
           <Pressable style={({ pressed }) => [styles.lightSquare, pressed && styles.pressed]} onPress={() => router.canGoBack() ? router.back() : router.replace('/')}>
@@ -141,7 +227,7 @@ export default function PacksScreen() {
           </Pressable>
           <Pressable style={({ pressed }) => [styles.helpButton, pressed && styles.pressed]} onPress={() => router.push('/about')}>
             <View style={styles.helpCircle}><HelpIcon size={28} /></View>
-            <Text style={styles.helpText}>Hilfe</Text>
+            <Text style={styles.helpText}>{lang === 'de' ? 'Hilfe' : 'Help'}</Text>
           </Pressable>
         </View>
 
@@ -151,7 +237,7 @@ export default function PacksScreen() {
               <Text style={[styles.pageTitle, mobile && styles.pageTitleMobile]}>Downloads</Text>
               <DownloadIcon size={mobile ? 31 : 42} />
             </View>
-            <Text style={styles.pageSubtitle}>Küchenpakete für unterwegs</Text>
+            <Text style={styles.pageSubtitle}>{lang === 'de' ? 'Küchenpakete für unterwegs' : 'Kitchen packs for offline use'}</Text>
           </View>
           <View style={styles.heroArt}><DownloadsHero width={mobile ? 145 : wide ? 420 : Math.min(340, width - 32)} /></View>
         </View>
@@ -160,8 +246,8 @@ export default function PacksScreen() {
           <View style={[styles.offlineBanner, !medium && styles.offlineBannerStack]}>
             <WifiOfflineIcon size={48} />
             <View style={styles.offlineCopy}>
-              <Text style={styles.offlineTitle}>Online laden, offline kochen</Text>
-              <Text style={styles.offlineText}>Installierte JSON-Pakete werden lokal gespeichert und funktionieren danach ohne Internet.</Text>
+              <Text style={styles.offlineTitle}>{lang === 'de' ? 'Online laden, offline kochen' : 'Download online, cook offline'}</Text>
+              <Text style={styles.offlineText}>{lang === 'de' ? 'Installierte JSON-Pakete werden lokal gespeichert und funktionieren danach ohne Internet.' : 'Installed JSON packs are stored locally and work without internet afterward.'}</Text>
             </View>
             <Pressable style={({ pressed }) => [styles.closeButton, pressed && styles.pressed]} onPress={() => setOfflineBannerVisible(false)}>
               <Text style={styles.closeText}>×</Text>
@@ -171,11 +257,64 @@ export default function PacksScreen() {
 
         {catalog?.warning ? <StatusBanner text={catalog.warning} kind="warning" /> : null}
         {errorMessage ? <StatusBanner text={errorMessage} kind="error" /> : null}
+        {aiError ? <StatusBanner text={aiError} kind="error" /> : null}
+
+        <View style={[styles.sectionCard, styles.aiSection]}>
+          <View style={styles.sectionHeader}>
+            <View style={styles.aiHeadingWrap}>
+              <View style={styles.aiPill}><Text style={styles.aiPillText}>AI · LOCAL</Text></View>
+              <Text style={styles.sectionTitle}>{lang === 'de' ? 'Lokale Intelligenz' : 'Local intelligence'}</Text>
+            </View>
+            <Text style={styles.storageText}>{lang === 'de' ? 'Modellspeicher' : 'Model storage'}: <Text style={styles.storageGreen}>{formatModelSize(aiState?.installedSizeBytes ?? 0)}</Text></Text>
+          </View>
+          <Text style={styles.aiIntro}>{lang === 'de'
+            ? 'Diese Modelle laufen später direkt auf deinem Handy. Sie sollen freie Pantry-Eingaben, Synonyme und Tippfehler verstehen. Kein Cloud-API-Key und keine Zutat muss vorher hart codiert sein.'
+            : 'These models will run directly on your phone. They are intended to understand free-form pantry input, synonyms and typos. No cloud API key, and ingredients do not need to be hard-coded first.'}</Text>
+          <View style={styles.aiList}>
+            {LOCAL_AI_MODELS.map((model) => (
+              <AIModelRow
+                key={model.id}
+                model={model}
+                installed={aiState?.installedModelId === model.id}
+                installedSize={aiState?.installedModelId === model.id ? aiState.installedSizeBytes : 0}
+                busy={aiBusy === model.id}
+                progress={aiProgress[model.id]}
+                disabled={Boolean(aiBusy && aiBusy !== model.id)}
+                lang={lang}
+                onInstall={() => void downloadAIModel(model.id)}
+                onRemove={() => void removeAIModel(model.id)}
+              />
+            ))}
+          </View>
+          <View style={styles.visionDivider} />
+          <View style={[styles.aiModelRow, visionState?.installed && styles.aiModelRowInstalled]}>
+            <View style={styles.aiModelCopy}>
+              <View style={styles.aiModelTitleLine}>
+                <Text style={styles.aiModelTitle}>{PANTRY_VISION_MODEL.shortTitle}</Text>
+                <View style={styles.recommendedPill}><Text style={styles.recommendedPillText}>{lang === 'de' ? 'Kamera' : 'Camera'}</Text></View>
+                {visionState?.installed ? <View style={styles.installedPill}><Text style={styles.installedPillText}>✓ {lang === 'de' ? 'Installiert' : 'Installed'}</Text></View> : null}
+              </View>
+              <Text style={styles.aiModelDescription}>{PANTRY_VISION_MODEL.description[lang]}</Text>
+              {visionBusy ? <View style={styles.aiProgressTrack}><View style={[styles.aiProgressFill, { width: `${Math.round(visionProgress * 100)}%` }]} /></View> : null}
+              <View style={styles.aiMetaLine}>
+                <Text style={styles.aiMeta}>{formatModelSize(visionState?.installedSizeBytes || PANTRY_VISION_MODEL.totalSizeBytes)}</Text>
+                <Text style={styles.aiMeta}>· Vision</Text>
+                <Text style={styles.aiMeta}>· {lang === 'de' ? `ab ~${PANTRY_VISION_MODEL.minimumMemoryGb} GB RAM` : `~${PANTRY_VISION_MODEL.minimumMemoryGb} GB+ RAM`}</Text>
+              </View>
+            </View>
+            <Pressable disabled={visionBusy} style={({ pressed }) => [visionState?.installed ? styles.aiRemoveButton : styles.aiInstallButton, visionBusy && styles.disabled, pressed && styles.pressed]} onPress={() => visionState?.installed ? void removeVision() : void downloadVisionModel()}>
+              {visionBusy ? <ActivityIndicator color={visionState?.installed ? color.ink : color.onCharcoal} /> : <Text style={visionState?.installed ? styles.aiRemoveButtonText : styles.aiInstallButtonText}>{visionState?.installed ? (lang === 'de' ? 'Entfernen' : 'Remove') : (lang === 'de' ? 'Laden' : 'Download')}</Text>}
+            </Pressable>
+          </View>
+          <Text style={styles.aiFootnote}>{lang === 'de'
+            ? 'Text-KI und Kamera-KI sind getrennt. So muss ein Handy für normale Pantry-Eingaben nicht zusätzlich das Vision-Modell im Speicher halten. Beide laufen vollständig lokal und benötigen einen Development/Store-Build statt Expo Go.'
+            : 'Text AI and camera AI are separate so ordinary pantry input does not also keep the vision model in memory. Both run fully on-device and require a development/store build rather than Expo Go.'}</Text>
+        </View>
 
         <View style={styles.sectionCard}>
           <View style={styles.sectionHeader}>
-            <Text style={styles.sectionTitle}>Meine Downloads</Text>
-            <Text style={styles.storageText}>Paketdaten: <Text style={styles.storageGreen}>{formatPackSize(usedKb)}</Text></Text>
+            <Text style={styles.sectionTitle}>{lang === 'de' ? 'Meine Downloads' : 'My downloads'}</Text>
+            <Text style={styles.storageText}>{lang === 'de' ? 'Paketdaten' : 'Pack data'}: <Text style={styles.storageGreen}>{formatPackSize(usedKb)}</Text></Text>
           </View>
 
           <View style={styles.downloadGrid}>
@@ -189,6 +328,7 @@ export default function PacksScreen() {
                 phase={activity[pack.id]?.phase}
                 onUpdate={() => void downloadPack(pack)}
                 onRemove={() => void removePack(pack)}
+                lang={lang}
               />
             ))}
             <Pressable
@@ -196,30 +336,30 @@ export default function PacksScreen() {
               onPress={() => void loadCatalog()}
             >
               <View style={styles.addCircle}>{catalogLoading ? <ActivityIndicator color={greenDark} /> : <Plus size={30} stroke={greenDark} />}</View>
-              <Text style={styles.addPackText}>{catalogLoading ? 'Katalog wird geladen' : 'Online-Katalog aktualisieren'}</Text>
+              <Text style={styles.addPackText}>{catalogLoading ? (lang === 'de' ? 'Katalog wird geladen' : 'Loading catalog') : (lang === 'de' ? 'Online-Katalog aktualisieren' : 'Refresh online catalog')}</Text>
             </Pressable>
           </View>
           {!catalogLoading && downloaded.length === 0 ? (
-            <Text style={styles.emptyHint}>Noch kein zusätzliches Küchenpaket installiert. Das Grundpaket bleibt immer verfügbar.</Text>
+            <Text style={styles.emptyHint}>{lang === 'de' ? 'Noch kein zusätzliches Küchenpaket installiert. Das Grundpaket bleibt immer verfügbar.' : 'No additional kitchen pack installed yet. The base pack is always available.'}</Text>
           ) : null}
         </View>
 
         <View style={styles.sectionCard}>
           <View style={styles.sectionHeader}>
-            <Text style={styles.sectionTitle}>Verfügbare Küchenpakete</Text>
+            <Text style={styles.sectionTitle}>{lang === 'de' ? 'Verfügbare Küchenpakete' : 'Available kitchen packs'}</Text>
             <View style={styles.catalogBadge}>
-              <Text style={styles.catalogBadgeText}>{catalog?.source === 'remote' ? 'Online-Katalog' : 'Entwicklungskatalog'}</Text>
+              <Text style={styles.catalogBadgeText}>{catalog?.source === 'remote' ? (lang === 'de' ? 'Online-Katalog' : 'Online catalog') : (lang === 'de' ? 'Entwicklungskatalog' : 'Development catalog')}</Text>
             </View>
           </View>
 
           {catalogLoading ? (
-            <View style={styles.loadingBox}><ActivityIndicator color={greenDark} /><Text style={styles.loadingText}>Paketkatalog wird geladen …</Text></View>
+            <View style={styles.loadingBox}><ActivityIndicator color={greenDark} /><Text style={styles.loadingText}>{lang === 'de' ? 'Paketkatalog wird geladen …' : 'Loading pack catalog …'}</Text></View>
           ) : (
             <View style={styles.recommendedList}>
               {recommended.length === 0 ? (
                 <View style={styles.allDownloadedBox}>
-                  <Text style={styles.allDownloadedTitle}>Alles geladen.</Text>
-                  <Text style={styles.allDownloadedText}>Alle aktuell verfügbaren Pakete sind lokal installiert.</Text>
+                  <Text style={styles.allDownloadedTitle}>{lang === 'de' ? 'Alles geladen.' : 'Everything installed.'}</Text>
+                  <Text style={styles.allDownloadedText}>{lang === 'de' ? 'Alle aktuell verfügbaren Pakete sind lokal installiert.' : 'All currently available packs are installed locally.'}</Text>
                 </View>
               ) : recommended.map((pack) => (
                 <RecommendedPackRow
@@ -229,6 +369,7 @@ export default function PacksScreen() {
                   mobile={mobile}
                   phase={activity[pack.id]?.phase}
                   onDownload={() => void downloadPack(pack)}
+                  lang={lang}
                 />
               ))}
             </View>
@@ -238,23 +379,53 @@ export default function PacksScreen() {
         <View style={[styles.tipBanner, !medium && styles.tipBannerStack, mobile && styles.tipBannerMobile]}>
           {!mobile ? <MegaphonePotato width={100} /> : null}
           <View style={styles.tipCopy}>
-            <Text style={styles.tipTitle}>Offline-Pakete sind echte App-Inhalte</Text>
-            <Text style={styles.tipText}>Auch Barcode-Indizes werden wie Küchenpakete geprüft, lokal installiert und funktionieren danach ohne Internet.</Text>
+            <Text style={styles.tipTitle}>{lang === 'de' ? 'Offline-Pakete sind echte App-Inhalte' : 'Offline packs are real app content'}</Text>
+            <Text style={styles.tipText}>{lang === 'de' ? 'Auch Barcode-Indizes werden wie Küchenpakete geprüft, lokal installiert und funktionieren danach ohne Internet.' : 'Barcode indexes are verified and installed locally like kitchen packs, then work without internet.'}</Text>
           </View>
           <Pressable style={({ pressed }) => [styles.tipButton, !medium && styles.tipButtonCompact, pressed && styles.pressed]} onPress={() => router.push('/tips')}>
             <Text style={styles.tipBulb}>💡</Text>
-            <Text style={styles.tipButtonText}>Offline-Tipps</Text>
+            <Text style={styles.tipButtonText}>{lang === 'de' ? 'Offline-Tipps' : 'Offline tips'}</Text>
             <Chevron size={20} stroke={greenDark} />
           </Pressable>
         </View>
-
-        <AppBottomNav active="downloads" />
       </View>
     </AppBackground>
   );
 }
 
-function DownloadedPackCard({ pack, wide, medium, busy, phase, onUpdate, onRemove }: { pack: PackItem; wide: boolean; medium: boolean; busy: boolean; phase?: PackInstallPhase; onUpdate: () => void; onRemove: () => void }) {
+function AIModelRow({ model, installed, installedSize, busy, progress, disabled, lang, onInstall, onRemove }: { model: LocalAIModel; installed: boolean; installedSize: number; busy: boolean; progress?: number; disabled: boolean; lang: 'de' | 'en'; onInstall: () => void; onRemove: () => void }) {
+  return (
+    <View style={[styles.aiModelRow, installed && styles.aiModelRowInstalled]}>
+      <View style={styles.aiModelCopy}>
+        <View style={styles.aiModelTitleLine}>
+          <Text style={styles.aiModelTitle}>{model.shortTitle}</Text>
+          {model.recommended ? <View style={styles.recommendedPill}><Text style={styles.recommendedPillText}>{lang === 'de' ? 'Empfohlen' : 'Recommended'}</Text></View> : null}
+          {installed ? <View style={styles.installedPill}><Text style={styles.installedPillText}>✓ {lang === 'de' ? 'Installiert' : 'Installed'}</Text></View> : null}
+        </View>
+        <Text style={styles.aiModelDescription}>{model.description[lang]}</Text>
+        {busy && typeof progress === 'number' ? (
+          <View style={styles.aiProgressTrack}><View style={[styles.aiProgressFill, { width: `${Math.round(progress * 100)}%` }]} /></View>
+        ) : null}
+        <View style={styles.aiMetaLine}>
+          <Text style={styles.aiMeta}>{installed && installedSize > 0 ? formatModelSize(installedSize) : formatModelSize(model.sizeBytes)}</Text>
+          <Text style={styles.aiMeta}>· {model.parameterLabel}</Text>
+          <Text style={styles.aiMeta}>· {model.quantization}</Text>
+          <Text style={styles.aiMeta}>· {lang === 'de' ? `ab ~${model.minimumMemoryGb} GB RAM` : `~${model.minimumMemoryGb} GB+ RAM`}</Text>
+        </View>
+      </View>
+      <Pressable
+        disabled={busy || disabled}
+        style={({ pressed }) => [installed ? styles.aiRemoveButton : styles.aiInstallButton, (busy || disabled) && styles.disabled, pressed && styles.pressed]}
+        onPress={installed ? onRemove : onInstall}
+      >
+        {busy ? <ActivityIndicator color={installed ? color.ink : color.onCharcoal} /> : null}
+        <Text style={installed ? styles.aiRemoveButtonText : styles.aiInstallButtonText}>{busy ? (typeof progress === 'number' ? `${Math.round(progress * 100)}%` : (lang === 'de' ? 'Bitte warten …' : 'Please wait …')) : installed ? (lang === 'de' ? 'Entfernen' : 'Remove') : (lang === 'de' ? 'Herunterladen' : 'Download')}</Text>
+      </Pressable>
+    </View>
+  );
+}
+
+function DownloadedPackCard({ pack, wide, medium, busy, phase, onUpdate, onRemove, lang }: { pack: PackItem; wide: boolean; medium: boolean; busy: boolean; phase?: PackInstallPhase; onUpdate: () => void; onRemove: () => void; lang: 'de' | 'en' }) {
   const sceneWidth = wide ? 236 : medium ? 250 : 220;
   const installedVersion = pack.installedVersion ?? pack.version;
   const updateAvailable = pack.status === 'available' && compareSemver(pack.version, installedVersion) > 0;
@@ -266,20 +437,20 @@ function DownloadedPackCard({ pack, wide, medium, busy, phase, onUpdate, onRemov
         {updateAvailable ? <View style={styles.updateBadge}><Text style={styles.updateBadgeText}>Update</Text></View> : null}
       </View>
       <View style={styles.downloadBody}>
-        <Text style={styles.downloadTitle}>{pack.title.de} {pack.emoji ?? ''}</Text>
-        <Text style={styles.downloadMeta}>{packContentSummary(pack)} · Installiert v{installedVersion}</Text>
-        {updateAvailable ? <Text style={styles.updateText}>Neue Version v{pack.version} verfügbar</Text> : null}
+        <Text style={styles.downloadTitle}>{pack.title[lang]} {pack.emoji ?? ''}</Text>
+        <Text style={styles.downloadMeta}>{packContentSummary(pack, lang)} · {lang === 'de' ? 'Installiert' : 'Installed'} v{installedVersion}</Text>
+        {updateAvailable ? <Text style={styles.updateText}>{lang === 'de' ? 'Neue Version' : 'New version'} v{pack.version} {lang === 'de' ? 'verfügbar' : 'available'}</Text> : null}
         <View style={styles.downloadFooter}>
           <Text style={styles.downloadMeta}>{formatPackSize(pack.approxSizeKb)}</Text>
           <View style={styles.downloadCardActions}>
             {updateAvailable ? (
               <Pressable disabled={busy} style={({ pressed }) => [styles.updateButton, pressed && styles.pressed, busy && styles.disabled]} onPress={onUpdate}>
                 {busy ? <ActivityIndicator color={color.onCharcoal} /> : null}
-                <Text style={styles.updateButtonText}>{busy ? phaseLabel(phase) : 'Aktualisieren'}</Text>
+                <Text style={styles.updateButtonText}>{busy ? phaseLabel(phase, lang) : (lang === 'de' ? 'Aktualisieren' : 'Update')}</Text>
               </Pressable>
             ) : null}
             <Pressable disabled={busy} style={({ pressed }) => [styles.removeButton, pressed && styles.pressed, busy && styles.disabled]} onPress={onRemove}>
-              <Text style={styles.removeButtonText}>Entfernen</Text>
+              <Text style={styles.removeButtonText}>{lang === 'de' ? 'Entfernen' : 'Remove'}</Text>
             </Pressable>
           </View>
         </View>
@@ -288,7 +459,7 @@ function DownloadedPackCard({ pack, wide, medium, busy, phase, onUpdate, onRemov
   );
 }
 
-function RecommendedPackRow({ pack, wide, mobile, phase, onDownload }: { pack: PackItem; wide: boolean; mobile: boolean; phase?: PackInstallPhase; onDownload: () => void }) {
+function RecommendedPackRow({ pack, wide, mobile, phase, onDownload, lang }: { pack: PackItem; wide: boolean; mobile: boolean; phase?: PackInstallPhase; onDownload: () => void; lang: 'de' | 'en' }) {
   const planned = pack.status === 'planned';
   const busy = Boolean(phase);
   return (
@@ -298,21 +469,21 @@ function RecommendedPackRow({ pack, wide, mobile, phase, onDownload }: { pack: P
       </View>
       <View style={styles.recommendedCopy}>
         <View style={styles.recommendedTitleRow}>
-          <Text style={styles.recommendedTitle}>{pack.title.de} {pack.emoji ?? ''}</Text>
+          <Text style={styles.recommendedTitle}>{pack.title[lang]} {pack.emoji ?? ''}</Text>
           <View style={[styles.statusPill, planned && styles.statusPillPlanned]}>
-            <Text style={styles.statusPillText}>{planned ? 'Geplant' : 'Verfügbar'}</Text>
+            <Text style={styles.statusPillText}>{planned ? (lang === 'de' ? 'Geplant' : 'Planned') : (lang === 'de' ? 'Verfügbar' : 'Available')}</Text>
           </View>
         </View>
-        <Text style={styles.recommendedDescription}>{pack.description.de}</Text>
+        <Text style={styles.recommendedDescription}>{pack.description[lang]}</Text>
         <View style={styles.recommendedMetaRow}>
           <Text style={styles.metaCalendar}>▣</Text>
-          {pack.recipeCount > 0 ? <Text style={styles.recommendedMeta}>{pack.recipeCount} Rezepte</Text> : null}
-          {pack.ingredientCount > 0 ? <Text style={styles.recommendedMeta}>{pack.ingredientCount} neue Zutaten</Text> : null}
-          {(pack.ingredientKnowledgeCount ?? 0) > 0 ? <Text style={styles.recommendedMeta}>{pack.ingredientKnowledgeCount} Zutatenprofile</Text> : null}
-          {(pack.tipCount ?? 0) > 0 ? <Text style={styles.recommendedMeta}>{pack.tipCount} Tipps</Text> : null}
-          {(pack.searchConceptCount ?? 0) > 0 ? <Text style={styles.recommendedMeta}>{pack.searchConceptCount} Suchkonzepte</Text> : null}
-          {(pack.searchModelCount ?? 0) > 0 ? <Text style={styles.recommendedMeta}>{pack.searchModelCount} lokales ML-Modell</Text> : null}
-          {(pack.barcodeProductCount ?? 0) > 0 ? <Text style={styles.recommendedMeta}>{pack.barcodeProductCount} Barcode-Produkte</Text> : null}
+          {pack.recipeCount > 0 ? <Text style={styles.recommendedMeta}>{pack.recipeCount} {lang === 'de' ? 'Rezepte' : 'recipes'}</Text> : null}
+          {pack.ingredientCount > 0 ? <Text style={styles.recommendedMeta}>{pack.ingredientCount} {lang === 'de' ? 'neue Zutaten' : 'new ingredients'}</Text> : null}
+          {(pack.ingredientKnowledgeCount ?? 0) > 0 ? <Text style={styles.recommendedMeta}>{pack.ingredientKnowledgeCount} {lang === 'de' ? 'Zutatenprofile' : 'ingredient profiles'}</Text> : null}
+          {(pack.tipCount ?? 0) > 0 ? <Text style={styles.recommendedMeta}>{pack.tipCount} {lang === 'de' ? 'Tipps' : 'tips'}</Text> : null}
+          {(pack.searchConceptCount ?? 0) > 0 ? <Text style={styles.recommendedMeta}>{pack.searchConceptCount} {lang === 'de' ? 'Suchkonzepte' : 'search concepts'}</Text> : null}
+          {(pack.searchModelCount ?? 0) > 0 ? <Text style={styles.recommendedMeta}>{pack.searchModelCount} {lang === 'de' ? 'lokales ML-Modell' : 'local ML model'}</Text> : null}
+          {(pack.barcodeProductCount ?? 0) > 0 ? <Text style={styles.recommendedMeta}>{pack.barcodeProductCount} {lang === 'de' ? 'Barcode-Produkte' : 'barcode products'}</Text> : null}
           <Text style={styles.recommendedMeta}>v{pack.version}</Text>
         </View>
       </View>
@@ -324,7 +495,7 @@ function RecommendedPackRow({ pack, wide, mobile, phase, onDownload }: { pack: P
           onPress={onDownload}
         >
           {busy ? <ActivityIndicator color={color.onCharcoal} /> : <Text style={styles.downloadArrow}>{planned ? '◷' : '⇩'}</Text>}
-          <Text style={styles.downloadButtonText}>{busy ? phaseLabel(phase) : planned ? 'Demnächst' : 'Installieren'}</Text>
+          <Text style={styles.downloadButtonText}>{busy ? phaseLabel(phase, lang) : planned ? (lang === 'de' ? 'Demnächst' : 'Coming soon') : (lang === 'de' ? 'Installieren' : 'Install')}</Text>
         </Pressable>
       </View>
     </View>
@@ -343,32 +514,32 @@ function downloadedCardWidth(wide: boolean, medium: boolean) {
   return wide ? styles.downloadGridFour : medium ? styles.downloadGridTwo : styles.downloadGridOne;
 }
 
-function phaseLabel(phase?: PackInstallPhase) {
+function phaseLabel(phase: PackInstallPhase | undefined, lang: 'de' | 'en') {
   switch (phase) {
     case 'manifest': return 'Manifest';
-    case 'contents': return 'Inhalte';
-    case 'checksum': return 'Prüfen';
-    case 'installing': return 'Speichern';
-    case 'done': return 'Fertig';
-    default: return 'Laden';
+    case 'contents': return lang === 'de' ? 'Inhalte' : 'Contents';
+    case 'checksum': return lang === 'de' ? 'Prüfen' : 'Verify';
+    case 'installing': return lang === 'de' ? 'Speichern' : 'Install';
+    case 'done': return lang === 'de' ? 'Fertig' : 'Done';
+    default: return lang === 'de' ? 'Laden' : 'Loading';
   }
 }
 
-function packContentSummary(pack: PackRegistryEntry): string {
+function packContentSummary(pack: PackRegistryEntry, lang: 'de' | 'en'): string {
   const parts: string[] = [];
-  if (pack.recipeCount > 0) parts.push(`${pack.recipeCount} Rezepte`);
-  if (pack.ingredientCount > 0) parts.push(`${pack.ingredientCount} Zutaten`);
-  if ((pack.ingredientKnowledgeCount ?? 0) > 0) parts.push(`${pack.ingredientKnowledgeCount} Profile`);
-  if ((pack.tipCount ?? 0) > 0) parts.push(`${pack.tipCount} Tipps`);
-  if ((pack.searchConceptCount ?? 0) > 0) parts.push(`${pack.searchConceptCount} Suchkonzepte`);
-  if ((pack.searchModelCount ?? 0) > 0) parts.push(`${pack.searchModelCount} ML-Modell`);
+  if (pack.recipeCount > 0) parts.push(`${pack.recipeCount} {lang === 'de' ? 'Rezepte' : 'recipes'}`);
+  if (pack.ingredientCount > 0) parts.push(`${pack.ingredientCount} ${lang === 'de' ? 'Zutaten' : 'ingredients'}`);
+  if ((pack.ingredientKnowledgeCount ?? 0) > 0) parts.push(`${pack.ingredientKnowledgeCount} ${lang === 'de' ? 'Profile' : 'profiles'}`);
+  if ((pack.tipCount ?? 0) > 0) parts.push(`${pack.tipCount} {lang === 'de' ? 'Tipps' : 'tips'}`);
+  if ((pack.searchConceptCount ?? 0) > 0) parts.push(`${pack.searchConceptCount} {lang === 'de' ? 'Suchkonzepte' : 'search concepts'}`);
+  if ((pack.searchModelCount ?? 0) > 0) parts.push(`${pack.searchModelCount} ${lang === 'de' ? 'ML-Modell' : 'ML model'}`);
   if ((pack.barcodeProductCount ?? 0) > 0) parts.push(`${pack.barcodeProductCount} Barcodes`);
-  return parts.join(' · ') || 'Inhaltspaket';
+  return parts.join(' · ') || (lang === 'de' ? 'Inhaltspaket' : 'content pack');
 }
 
 function formatPackSize(sizeKb: number) {
   if (sizeKb < 1024) return `${sizeKb} KB`;
-  return `${(sizeKb / 1024).toFixed(1).replace('.', ',')} MB`;
+  return `${(sizeKb / 1024).toFixed(1)} MB`;
 }
 
 function messageOf(error: unknown) {
@@ -376,6 +547,32 @@ function messageOf(error: unknown) {
 }
 
 const styles = StyleSheet.create({
+  aiSection: { backgroundColor: '#FBFCF8' },
+  aiHeadingWrap: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 10 },
+  aiPill: { borderRadius: 999, backgroundColor: '#232621', paddingHorizontal: 10, paddingVertical: 5 },
+  aiPillText: { color: color.onCharcoal, fontSize: 11, fontWeight: '800', letterSpacing: 0.8 },
+  aiIntro: { ...type.body, fontFamily: handFont, fontSize: 16, lineHeight: 23, marginBottom: 14, maxWidth: 850 },
+  aiList: { gap: 12 },
+  aiModelRow: { borderWidth: 1.2, borderColor: color.divider, borderRadius: 16, padding: 16, flexDirection: 'row', alignItems: 'center', gap: 16, backgroundColor: color.surface, flexWrap: 'wrap' },
+  aiModelRowInstalled: { borderColor: '#9FB58F', backgroundColor: '#F3F7EF' },
+  aiModelCopy: { flex: 1, minWidth: 230 },
+  aiModelTitleLine: { flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' },
+  aiModelTitle: { ...type.title, fontFamily: handFont, fontSize: 20 },
+  aiModelDescription: { ...type.body, fontFamily: handFont, fontSize: 15, lineHeight: 21, marginTop: 5 },
+  aiProgressTrack: { height: 6, borderRadius: 999, overflow: 'hidden', backgroundColor: '#E5E8E0', marginTop: 10 },
+  aiProgressFill: { height: '100%', borderRadius: 999, backgroundColor: greenDark },
+  aiMetaLine: { flexDirection: 'row', flexWrap: 'wrap', marginTop: 8 },
+  aiMeta: { ...type.muted, fontFamily: handFont, fontSize: 13 },
+  recommendedPill: { borderRadius: 999, backgroundColor: '#EDF4E7', paddingHorizontal: 9, paddingVertical: 4 },
+  recommendedPillText: { color: greenDark, fontSize: 12, fontWeight: '800' },
+  installedPill: { borderRadius: 999, backgroundColor: greenDark, paddingHorizontal: 9, paddingVertical: 4 },
+  installedPillText: { color: color.onCharcoal, fontSize: 12, fontWeight: '800' },
+  aiInstallButton: { minHeight: 48, minWidth: 150, borderRadius: 15, backgroundColor: greenDark, paddingHorizontal: 15, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
+  aiInstallButtonText: { ...type.body, color: color.onCharcoal, fontWeight: '800', fontFamily: handFont },
+  aiRemoveButton: { minHeight: 48, minWidth: 120, borderRadius: 15, borderWidth: 1.2, borderColor: color.divider, paddingHorizontal: 15, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
+  aiRemoveButtonText: { ...type.body, color: color.ink, fontWeight: '700', fontFamily: handFont },
+  visionDivider: { borderTopWidth: 1, borderColor: color.divider, marginVertical: 14 },
+  aiFootnote: { ...type.muted, fontFamily: handFont, fontSize: 13, lineHeight: 19, marginTop: 13 },
   pageTitleMobile: { fontSize: 30, lineHeight: 35 },
   page: { width: '100%', maxWidth: 1180, alignSelf: 'center' },
   tipBannerMobile: { paddingHorizontal: 12 },

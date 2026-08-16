@@ -4,6 +4,7 @@ import { StatusBar } from 'expo-status-bar';
 import { AppStateProvider } from '@/state/AppState';
 import { color } from '@/design/tokens';
 import { useNotificationNavigation } from '@/notifications/useNotificationNavigation';
+import { LocalAIOnboarding } from '@/components/LocalAIOnboarding';
 
 export default function RootLayout() {
   useNotificationNavigation();
@@ -11,6 +12,7 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <AppStateProvider>
         <StatusBar style="dark" />
+        <LocalAIOnboarding />
         <Stack
           screenOptions={{
             headerShown: false,

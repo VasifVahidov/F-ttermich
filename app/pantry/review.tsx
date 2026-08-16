@@ -75,7 +75,7 @@ export default function PantryReviewScreen() {
   };
 
   return (
-    <AppBackground>
+    <AppBackground bottomNav={<AppBottomNav active="pantry" />}>
       <View style={styles.topBar}>
         <Pressable style={({ pressed }) => [styles.backButton, pressed && styles.pressed]} onPress={() => router.back()}>
           <ArrowBack size={25} />
@@ -163,8 +163,6 @@ export default function PantryReviewScreen() {
           onPress={() => void confirm()}
         />
       </View>
-
-      <AppBottomNav active="pantry" />
     </AppBackground>
   );
 }

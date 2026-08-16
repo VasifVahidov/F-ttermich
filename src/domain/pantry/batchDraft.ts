@@ -9,6 +9,7 @@ import type {
 export interface PantryBatchDraft {
   key: string;
   ingredientId: string;
+  customIngredient?: Ingredient;
   raw: string;
   quantityText: string;
   unit: string;
@@ -29,6 +30,7 @@ export function createPantryBatchDraft(
   return {
     key: `${item.ingredientId}-${index}-${Math.random().toString(36).slice(2, 8)}`,
     ingredientId: item.ingredientId,
+    customIngredient: item.customIngredient,
     raw: item.raw,
     quantityText: item.quantity == null ? '' : formatQuantity(item.quantity),
     unit: item.unit ?? defaultUnitForIngredient(ingredient),
@@ -51,6 +53,7 @@ export function pantryBatchFromDraft(
   return {
     id: `${draft.ingredientId}-${Date.now()}-${idSuffix}`,
     ingredientId: draft.ingredientId,
+    customIngredient: draft.customIngredient,
     quantity,
     unit: draft.unit.trim() || undefined,
     purchaseDate: validIsoDateOrUndefined(draft.purchaseDate),

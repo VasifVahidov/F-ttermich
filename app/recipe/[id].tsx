@@ -57,7 +57,7 @@ export default function RecipeDetail() {
 
   if (!recipe) {
     return (
-      <AppBackground>
+      <AppBackground bottomNav={<AppBottomNav active="home" />}>
         <Text style={type.h2}>—</Text>
       </AppBackground>
     );
@@ -67,16 +67,20 @@ export default function RecipeDetail() {
   const activeSession = cookingSessions.find((session) => session.recipeId === recipe.id);
   const missingShoppingItems = shoppingItemsForMissingRecipeIngredients({ recipe, pantry, ingredients, lang });
   const total = recipe.prepMin + recipe.cookMin;
-  const cuisine = recipe.cuisine?.[lang] ?? 'Alltag';
+  const cuisine = recipe.cuisine?.[lang] ?? (lang === 'de' ? 'Alltag' : 'Everyday');
   const difficulty = recipe.difficulty === 'easy' ? s.easy : s.medium;
   const stepsPreview = recipe.steps.slice(0, 3);
   const required = recipe.ingredients.filter((i) => i.required);
   const optional = recipe.ingredients.filter((i) => !i.required);
   const availableSet = new Set(pantry.map((b) => b.ingredientId));
-  const requiredText = match && match.missingRequired.length === 0 ? 'Du hast alles.' : `${required.filter((ri) => availableSet.has(ri.ingredientId)).length}/${required.length} da`;
+  const availableRequired = required.filter((ri) => availableSet.has(ri.ingredientId));
+  const missingRequired = required.filter((ri) => !availableSet.has(ri.ingredientId));
+  const requiredText = match && match.missingRequired.length === 0
+    ? (lang === 'de' ? 'Alles Wichtige ist da' : 'You have all essentials')
+    : (lang === 'de' ? `${availableRequired.length}/${required.length} wichtige Zutaten da` : `${availableRequired.length}/${required.length} essential ingredients ready`);
 
   return (
-    <AppBackground>
+    <AppBackground bottomNav={<AppBottomNav active="home" />}>
       <View style={styles.topBar}>
         <Pressable
           onPress={() => (router.canGoBack() ? router.back() : router.replace('/results'))}
@@ -85,14 +89,9 @@ export default function RecipeDetail() {
         >
           <ArrowBack size={24} stroke={color.onCharcoal} />
         </Pressable>
-        <View style={styles.topRightButtons}>
-          <Pressable style={({ pressed }) => [styles.lightSquare, pressed && styles.pressed]} onPress={() => void toggleSaved(recipe.id)}>
-            <BookmarkIcon size={24} />
-          </Pressable>
-          <Pressable style={({ pressed }) => [styles.lightSquare, pressed && styles.pressed]}>
-            <MoreIcon size={22} />
-          </Pressable>
-        </View>
+        <Pressable style={({ pressed }) => [styles.lightSquare, pressed && styles.pressed]} onPress={() => void toggleSaved(recipe.id)}>
+          <BookmarkIcon size={24} />
+        </Pressable>
       </View>
 
       <View style={[styles.heroSection, compact && styles.heroSectionCompact]}>
@@ -111,45 +110,41 @@ export default function RecipeDetail() {
       </View>
 
       <View style={[styles.metaBand, compact && styles.metaBandCompact]}>
-        <MetaCol icon={<MetaTimeIcon size={28} />} value={`${total} Min.`} label="Gesamt" />
-        <MetaCol icon={<MetaPrepIcon size={28} />} value={`${recipe.prepMin} Min.`} label="Zubereitung" />
-        <MetaCol icon={<MetaCookIcon size={28} />} value={`${recipe.cookMin} Min.`} label="Kochen" />
-        <MetaCol icon={<PeopleIcon size={28} />} value={recipe.baseServings > 1 ? `2–${recipe.baseServings}` : '1'} label="Portionen" />
-        <MetaCol icon={<MetaDifficultyIcon size={28} />} value={difficulty} label="Schwierigkeit" />
+        <MetaCol icon={<MetaTimeIcon size={28} />} value={`${total} min`} label={lang === 'de' ? 'Gesamt' : 'Total'} />
+        <MetaCol icon={<PeopleIcon size={28} />} value={`${recipe.baseServings}`} label={lang === 'de' ? 'Portionen' : 'Servings'} />
+        <MetaCol icon={<MetaDifficultyIcon size={28} />} value={difficulty} label={lang === 'de' ? 'Schwierigkeit' : 'Difficulty'} />
       </View>
 
       <View style={styles.ingredientsCard}>
         <View style={[styles.ingredientsCols, compact && styles.ingredientsColsCompact]}>
           <View style={styles.ingColLeft}>
-            <Text style={styles.cardHeading}>Zutaten, die du hast</Text>
+            <Text style={styles.cardHeading}>{lang === 'de' ? 'Schon da' : 'Already have'}</Text>
             <View style={styles.ingList}>
-              {required.map((ri) => {
+              {availableRequired.length > 0 ? availableRequired.map((ri) => {
                 const ing = ingredientById.get(ri.ingredientId);
                 const label = ing?.names[lang]?.one ?? ri.ingredientId;
-                const available = availableSet.has(ri.ingredientId);
                 return (
                   <View key={ri.ingredientId} style={styles.ingRow}>
-                    <View style={[styles.ingBullet, available ? styles.ingBulletActive : styles.ingBulletInactive]}>
-                      {available ? <Text style={styles.ingBulletCheck}>✓</Text> : null}
-                    </View>
+                    <View style={[styles.ingBullet, styles.ingBulletActive]}><Text style={styles.ingBulletCheck}>✓</Text></View>
                     <Text style={styles.ingRowText}>{label}</Text>
                   </View>
                 );
-              })}
+              }) : <Text style={styles.optionalText}>{lang === 'de' ? 'Noch nichts davon im Vorrat.' : 'None of these are in your pantry yet.'}</Text>}
             </View>
           </View>
           {!compact ? <View style={styles.vertDash} /> : null}
           <View style={styles.ingColRight}>
-            <Text style={styles.cardHeading}>Optional (gut, wenn da)</Text>
-            <View style={styles.optionalWrap}>
-              <View style={{ flex: 1 }}>
-                {optional.length > 0 ? optional.slice(0, 5).map((ri) => {
-                  const ing = ingredientById.get(ri.ingredientId);
-                  const label = ing?.names[lang]?.one ?? ri.ingredientId;
-                  return <Text key={ri.ingredientId} style={styles.optionalText}>• {label}</Text>;
-                }) : <Text style={styles.optionalText}>• Nichts extra nötig</Text>}
-              </View>
-              {!mobile ? <DetailCat width={120} /> : null}
+            <Text style={styles.cardHeading}>{missingRequired.length > 0 ? (lang === 'de' ? 'Fehlt noch' : 'Still missing') : (lang === 'de' ? 'Optional' : 'Optional')}</Text>
+            <View style={styles.ingList}>
+              {missingRequired.length > 0 ? missingRequired.map((ri) => {
+                const ing = ingredientById.get(ri.ingredientId);
+                const label = ing?.names[lang]?.one ?? ri.ingredientId;
+                return <Text key={ri.ingredientId} style={styles.optionalText}>• {label}</Text>;
+              }) : optional.length > 0 ? optional.slice(0, 5).map((ri) => {
+                const ing = ingredientById.get(ri.ingredientId);
+                const label = ing?.names[lang]?.one ?? ri.ingredientId;
+                return <Text key={ri.ingredientId} style={styles.optionalText}>• {label}</Text>;
+              }) : <Text style={styles.optionalText}>{lang === 'de' ? 'Nichts extra nötig.' : 'Nothing extra needed.'}</Text>}
             </View>
           </View>
         </View>
@@ -158,7 +153,7 @@ export default function RecipeDetail() {
       <View style={[styles.actionRow, mobile && styles.actionRowMobile]}>
         <Pressable style={({ pressed }) => [styles.primaryAction, pressed && styles.darkPressed]} onPress={() => router.push({ pathname: '/cook/[id]', params: { id: recipe.id } })}>
           <PotPanIcon kind="pot" size={18} />
-          <Text style={styles.primaryActionText}>{activeSession ? 'Weiterkochen' : 'Kochen starten'}</Text>
+          <Text style={styles.primaryActionText}>{activeSession ? (lang === 'de' ? 'Weiterkochen' : 'Resume cooking') : (lang === 'de' ? 'Kochen starten' : 'Start cooking')}</Text>
         </Pressable>
         <Pressable
           style={({ pressed }) => [styles.secondaryAction, pressed && styles.pressed]}
@@ -171,7 +166,7 @@ export default function RecipeDetail() {
             router.push('/shopping');
           }}
         >
-          <Text style={styles.secondaryActionText}>{missingShoppingItems.length ? `Fehlendes kaufen (${missingShoppingItems.length})` : 'Einkaufsliste'}</Text>
+          <Text style={styles.secondaryActionText}>{missingShoppingItems.length ? (lang === 'de' ? `Fehlendes kaufen (${missingShoppingItems.length})` : `Add missing (${missingShoppingItems.length})`) : (lang === 'de' ? 'Einkaufsliste' : 'Shopping list')}</Text>
         </Pressable>
       </View>
 
@@ -182,9 +177,9 @@ export default function RecipeDetail() {
       ) : null}
 
       <View style={[styles.stepsHeader, mobile && styles.stepsHeaderMobile]}>
-        <Text style={styles.stepsTitle}>Schritt für Schritt</Text>
+        <Text style={styles.stepsTitle}>{lang === 'de' ? 'So geht’s' : 'How to make it'}</Text>
         <View style={styles.scalePill}>
-          <Text style={styles.scalePillText}>Herdskala: {settings.stoveScale}</Text>
+          <Text style={styles.scalePillText}>{lang === 'de' ? 'Herdskala' : 'Stove scale'}: {settings.stoveScale}</Text>
           <Chevron size={14} stroke={color.ink} />
         </View>
       </View>
@@ -204,24 +199,6 @@ export default function RecipeDetail() {
         ))}
       </View>
 
-      <View style={[styles.stepFooterCard, mobile && styles.stepFooterCardMobile]}>
-        <Pressable style={({ pressed }) => [styles.footerOutlineBtn, pressed && styles.pressed]} onPress={() => router.back()}>
-          <ArrowBack size={18} stroke={color.ink} />
-          <Text style={styles.footerBtnText}>Zurück</Text>
-        </Pressable>
-        <View style={styles.footerMiddle}>
-          <Text style={styles.footerMiddleText}>Schritt 1 von {recipe.steps.length}</Text>
-          <View style={styles.footerProgressTrack}>
-            <View style={[styles.footerProgressFill, { width: `${(1 / recipe.steps.length) * 100}%` }]} />
-          </View>
-        </View>
-        <Pressable style={({ pressed }) => [styles.footerOutlineBtn, pressed && styles.pressed]} onPress={() => router.push({ pathname: '/cook/[id]', params: { id: recipe.id } })}>
-          <Text style={styles.footerBtnText}>Weiter</Text>
-          <Chevron size={18} stroke={color.ink} />
-        </Pressable>
-      </View>
-
-      <AppBottomNav active="home" />
     </AppBackground>
   );
 }

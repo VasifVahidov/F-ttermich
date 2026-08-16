@@ -49,7 +49,7 @@ export default function FlexibleIdeaScreen() {
 
   if (!suggestion) {
     return (
-      <AppBackground>
+      <AppBackground bottomNav={<AppBottomNav active="home" />}>
         <View style={styles.topBar}>
           <Pressable onPress={() => router.back()} style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}>
             <ArrowBack size={24} stroke={color.onCharcoal} />
@@ -60,7 +60,6 @@ export default function FlexibleIdeaScreen() {
           <Text style={styles.missingTitle}>Diese Idee passt gerade nicht mehr.</Text>
           <Text style={styles.missingText}>Der Vorrat oder die installierten Inhalte haben sich geändert. Starte die Suche erneut.</Text>
         </View>
-        <AppBottomNav active="home" />
       </AppBackground>
     );
   }
@@ -69,7 +68,7 @@ export default function FlexibleIdeaScreen() {
   const toolKind = suggestion.tools.includes('pan') ? 'pan' : 'pot';
 
   return (
-    <AppBackground>
+    <AppBackground bottomNav={<AppBottomNav active="home" />}>
       <View style={styles.topBar}>
         <Pressable onPress={() => router.back()} style={({ pressed }) => [styles.backButton, pressed && styles.pressed]}>
           <ArrowBack size={24} stroke={color.onCharcoal} />
@@ -141,8 +140,6 @@ export default function FlexibleIdeaScreen() {
       >
         <Text style={styles.primaryButtonText}>Zurück zu den Ideen</Text>
       </Pressable>
-
-      <AppBottomNav active="home" />
     </AppBackground>
   );
 }

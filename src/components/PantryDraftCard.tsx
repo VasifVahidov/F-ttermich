@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { KEYBOARD_DONE_ACCESSORY_ID } from '@/components/KeyboardDoneAccessory';
 import type { Ingredient, StorageLocation } from '@/domain/types';
 import type { PantryBatchDraft } from '@/domain/pantry/batchDraft';
 import { IngredientIllustration } from '@/illustrations/ingredients';
@@ -51,7 +52,7 @@ export function PantryDraftCard({ draft, ingredient, onChange, onRemove }: Props
 
       <View style={styles.twoColumns}>
         <Field label="Menge">
-          <TextInput
+          <TextInput inputAccessoryViewID={KEYBOARD_DONE_ACCESSORY_ID}
             value={draft.quantityText}
             onChangeText={(quantityText) => patch({ quantityText })}
             keyboardType="decimal-pad"
@@ -61,7 +62,7 @@ export function PantryDraftCard({ draft, ingredient, onChange, onRemove }: Props
           />
         </Field>
         <Field label="Einheit">
-          <TextInput
+          <TextInput inputAccessoryViewID={KEYBOARD_DONE_ACCESSORY_ID}
             value={draft.unit}
             onChangeText={(unit) => patch({ unit })}
             placeholder="z. B. Stück"
@@ -91,7 +92,7 @@ export function PantryDraftCard({ draft, ingredient, onChange, onRemove }: Props
 
       <View style={styles.dateGrid}>
         <Field label="Gekauft / erhalten">
-          <TextInput
+          <TextInput inputAccessoryViewID={KEYBOARD_DONE_ACCESSORY_ID}
             value={draft.purchaseDate}
             onChangeText={(purchaseDate) => patch({ purchaseDate })}
             placeholder="JJJJ-MM-TT"
@@ -101,7 +102,7 @@ export function PantryDraftCard({ draft, ingredient, onChange, onRemove }: Props
           />
         </Field>
         <Field label="MHD (optional)">
-          <TextInput
+          <TextInput inputAccessoryViewID={KEYBOARD_DONE_ACCESSORY_ID}
             value={draft.bestBeforeDate}
             onChangeText={(bestBeforeDate) => patch({ bestBeforeDate })}
             placeholder="JJJJ-MM-TT"
@@ -111,7 +112,7 @@ export function PantryDraftCard({ draft, ingredient, onChange, onRemove }: Props
           />
         </Field>
         <Field label="Verbrauchsdatum (optional)">
-          <TextInput
+          <TextInput inputAccessoryViewID={KEYBOARD_DONE_ACCESSORY_ID}
             value={draft.useByDate}
             onChangeText={(useByDate) => patch({ useByDate })}
             placeholder="JJJJ-MM-TT"
@@ -123,7 +124,7 @@ export function PantryDraftCard({ draft, ingredient, onChange, onRemove }: Props
       </View>
 
       <Field label="Notiz (optional)">
-        <TextInput
+        <TextInput inputAccessoryViewID={KEYBOARD_DONE_ACCESSORY_ID}
           value={draft.notes}
           onChangeText={(notes) => patch({ notes })}
           placeholder="z. B. bereits geöffnet"

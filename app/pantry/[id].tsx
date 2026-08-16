@@ -25,11 +25,11 @@ export default function PantryIngredientDetailScreen() {
   const { lang, pantry, ingredientById, ingredientKnowledgeById, recipes, toggleSaved, removeBatch } = useAppState();
 
   const batch = pantry.find((b) => b.id === id);
-  const ingredient = batch ? ingredientById.get(batch.ingredientId) : undefined;
+  const ingredient = batch ? batch.customIngredient ?? ingredientById.get(batch.ingredientId) : undefined;
 
   if (!batch || !ingredient) {
     return (
-      <AppBackground>
+      <AppBackground bottomNav={<AppBottomNav active="pantry" />}>
         <View style={styles.topBar}>
           <Pressable style={({ pressed }) => [styles.lightSquare, pressed && styles.pressed]} onPress={() => router.back()}>
             <ArrowBack size={28} />
@@ -45,7 +45,7 @@ export default function PantryIngredientDetailScreen() {
   const detail = buildIngredientDetail(ingredient, batch, recipes, lang, ingredientKnowledgeById.get(ingredient.id), ingredientById);
 
   return (
-    <AppBackground>
+    <AppBackground bottomNav={<AppBottomNav active="pantry" />}>
       <View style={styles.topBar}>
         <Pressable style={({ pressed }) => [styles.lightSquare, pressed && styles.pressed]} onPress={() => router.back()}>
           <ArrowBack size={28} />
@@ -198,8 +198,6 @@ export default function PantryIngredientDetailScreen() {
           <Text style={styles.dangerButtonText}>Aus Vorrat entfernen</Text>
         </Pressable>
       </View>
-
-      <AppBottomNav active="pantry" />
     </AppBackground>
   );
 }

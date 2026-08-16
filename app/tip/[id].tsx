@@ -28,7 +28,7 @@ export default function TipDetailScreen() {
 
   if (!item) {
     return (
-      <AppBackground>
+      <AppBackground bottomNav={<AppBottomNav active="tips" />}>
         <View style={styles.headerBar}>
           <Pressable style={({ pressed }) => [styles.squareButton, pressed && styles.pressed]} onPress={() => router.back()}>
             <ArrowBack size={27} />
@@ -40,7 +40,6 @@ export default function TipDetailScreen() {
             ? 'Dieser Tipp gehört möglicherweise zu einem deaktivierten oder entfernten Inhaltspaket.'
             : 'This tip may belong to a disabled or removed content pack.'}</Text>
         </View>
-        <AppBottomNav active="tips" />
       </AppBackground>
     );
   }
@@ -50,7 +49,7 @@ export default function TipDetailScreen() {
   const body = item.body?.[lang] ?? [summary];
 
   return (
-    <AppBackground>
+    <AppBackground bottomNav={<AppBottomNav active="tips" />}>
       <View style={styles.page}>
         <View style={styles.headerBar}>
           <Pressable style={({ pressed }) => [styles.squareButton, pressed && styles.pressed]} onPress={() => router.canGoBack() ? router.back() : router.replace('/tips')}>
@@ -91,8 +90,6 @@ export default function TipDetailScreen() {
               : 'This content comes from an installed JSON pack and works without internet.'}</Text>
           </View>
         </View>
-
-        <AppBottomNav active="tips" />
       </View>
     </AppBackground>
   );

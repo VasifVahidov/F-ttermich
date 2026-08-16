@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Platform, Pressable, Share, StyleSheet, Text, TextInput, View, useWindowDimensions } from 'react-native';
+import { KEYBOARD_DONE_ACCESSORY_ID } from '@/components/KeyboardDoneAccessory';
 import { router, useLocalSearchParams } from 'expo-router';
 import { AppBackground } from '@/components/AppBackground';
 import { AppBottomNav } from '@/components/AppBottomNav';
@@ -56,7 +57,7 @@ export default function FinishedScreen() {
 
   if (!recipe) {
     return (
-      <AppBackground>
+      <AppBackground bottomNav={<AppBottomNav active="home" />}>
         <Text style={type.h2}>—</Text>
       </AppBackground>
     );
@@ -125,7 +126,7 @@ export default function FinishedScreen() {
   };
 
   return (
-    <AppBackground>
+    <AppBackground bottomNav={<AppBottomNav active="home" />}>
       <View style={styles.topBar}>
         <Pressable onPress={() => (router.canGoBack() ? router.back() : router.replace(`/recipe/${recipe.id}`))} style={({ pressed }) => [styles.darkSquare, pressed && styles.pressed]}>
           <ArrowBack size={24} stroke={color.onCharcoal} />
@@ -142,8 +143,8 @@ export default function FinishedScreen() {
 
       <View style={[styles.heroSection, !wide && styles.heroSectionStack]}>
         <View style={styles.heroLeft}>
-          <Text style={[styles.doneTitle, mobile && styles.doneTitleMobile]}>Fertig!</Text>
-          <Text style={styles.doneSubtitle}>Guten Appetit!</Text>
+          <Text style={[styles.doneTitle, mobile && styles.doneTitleMobile]}>{lang === 'de' ? 'Fertig!' : 'Done!'}</Text>
+          <Text style={styles.doneSubtitle}>{lang === 'de' ? 'Guten Appetit!' : 'Enjoy your meal!'}</Text>
           <DonePotatoHero width={mobile ? 130 : wide ? 290 : Math.min(240, width - 48)} />
         </View>
         <View style={styles.heroRight}>
@@ -156,43 +157,43 @@ export default function FinishedScreen() {
           <Text style={styles.recipeTitle}>{recipe.title[lang]}</Text>
           <View style={styles.starRow}>
             <Text style={styles.stars}>{historySummary.averageScore ? renderStars(historySummary.averageScore) : '☆☆☆☆☆'}</Text>
-            <Text style={styles.starCount}>{historySummary.ratedCount ? `(${historySummary.ratedCount})` : 'Deine erste Bewertung'}</Text>
+            <Text style={styles.starCount}>{historySummary.ratedCount ? `(${historySummary.ratedCount})` : (lang === 'de' ? 'Deine erste Bewertung' : 'Your first rating')}</Text>
           </View>
           <Text style={styles.recipeDesc}>{recipe.description[lang]}</Text>
         </View>
         <View style={[styles.metricsCol, !wide && styles.metricsColCompact]}>
-          <MetricItem icon={<ClockCircle />} top={currentEntry.durationSec ? formatDuration(currentEntry.durationSec) : `${totalMin} Min.`} bottom={currentEntry.durationSec ? 'Tatsächlich' : 'Gesamtzeit'} />
-          <MetricItem icon={<PeopleIcon size={28} />} top={`${currentEntry.servings}`} bottom="Portionen" />
-          <MetricItem icon={<BarsIcon />} top={recipe.difficulty === 'easy' ? 'Einfach' : 'Mittel'} bottom="Schwierigkeit" />
+          <MetricItem icon={<ClockCircle />} top={currentEntry.durationSec ? formatDuration(currentEntry.durationSec) : `${totalMin} Min.`} bottom={currentEntry.durationSec ? (lang === 'de' ? 'Tatsächlich' : 'Actual') : (lang === 'de' ? 'Gesamtzeit' : 'Total time')} />
+          <MetricItem icon={<PeopleIcon size={28} />} top={`${currentEntry.servings}`} bottom={lang === 'de' ? 'Portionen' : 'Servings'} />
+          <MetricItem icon={<BarsIcon />} top={recipe.difficulty === 'easy' ? (lang === 'de' ? 'Einfach' : 'Easy') : (lang === 'de' ? 'Mittel' : 'Medium')} bottom={lang === 'de' ? 'Schwierigkeit' : 'Difficulty'} />
         </View>
       </View>
 
       <View style={[styles.nutritionCard, !wide && styles.nutritionCardStack]}>
         <View style={styles.nutritionMain}>
-          <Text style={styles.sectionTitle}>Nährwerte pro Portion (ca.)</Text>
+          <Text style={styles.sectionTitle}>{lang === 'de' ? 'Nährwerte pro Portion (ca.)' : 'Nutrition per serving (approx.)'}</Text>
           <View style={[styles.nutrientRow, mobile && styles.nutrientRowMobile]}>
             <NutrientItem value={formatNutrient(nutrients?.energyKcal)} label="kcal" />
             <Divider />
-            <NutrientItem value={formatNutrient(nutrients?.proteinG, ' g')} label="Protein" />
+            <NutrientItem value={formatNutrient(nutrients?.proteinG, ' g')} label={lang === 'de' ? 'Protein' : 'Protein'} />
             <Divider />
-            <NutrientItem value={formatNutrient(nutrients?.fatG, ' g')} label="Fett" />
+            <NutrientItem value={formatNutrient(nutrients?.fatG, ' g')} label={lang === 'de' ? 'Fett' : 'Fat'} />
             <Divider />
-            <NutrientItem value={formatNutrient(nutrients?.carbohydratesG, ' g')} label="Kohlenhydrate" />
+            <NutrientItem value={formatNutrient(nutrients?.carbohydratesG, ' g')} label={lang === 'de' ? 'Kohlenhydrate' : 'Carbs'} />
             <Divider />
-            <NutrientItem value={formatNutrient(nutrients?.fiberG, ' g')} label="Ballaststoffe" />
+            <NutrientItem value={formatNutrient(nutrients?.fiberG, ' g')} label={lang === 'de' ? 'Ballaststoffe' : 'Fiber'} />
           </View>
         </View>
         <Pressable style={({ pressed }) => [styles.detailsBtn, mobile && styles.detailsBtnMobile, pressed && styles.pressed]} onPress={() => router.push(`/recipe/${recipe.id}`)}>
           <ListIcon size={28} />
           <View>
-            <Text style={styles.detailsBtnText}>Details</Text>
-            <Text style={styles.detailsBtnText}>anzeigen</Text>
+            <Text style={styles.detailsBtnText}>{lang === 'de' ? 'Details' : 'View'}</Text>
+            <Text style={styles.detailsBtnText}>{lang === 'de' ? 'anzeigen' : 'details'}</Text>
           </View>
         </Pressable>
       </View>
 
       <View style={styles.ingredientsCard}>
-        <Text style={styles.sectionTitle}>Das hast du verwendet</Text>
+        <Text style={styles.sectionTitle}>{lang === 'de' ? 'Verwendete Zutaten' : 'Ingredients used'}</Text>
         <View style={styles.ingredientsRow}>
           {requiredIngredients.map((ri) => {
             const ing = ingredientById.get(ri.ingredientId);
@@ -206,17 +207,13 @@ export default function FinishedScreen() {
               </View>
             );
           })}
-          <View style={styles.ingredientItem}>
-            <MoreTileIcon size={mobile ? 46 : 58} />
-            <Text style={styles.ingredientLabel}>{'Weitere\nhinzufügen'}</Text>
-          </View>
         </View>
       </View>
 
       <View style={styles.nextSection}>
-        <Text style={styles.sectionTitle}>Was als Nächstes?</Text>
+        <Text style={styles.sectionTitle}>{lang === 'de' ? 'Was als Nächstes?' : 'What next?'}</Text>
         <View style={[styles.actionGrid, !wide && styles.actionGridStack]}>
-          <ActionCard icon={<ChefHatCardIcon />} title="Ähnliches kochen" line1="Neue Ideen" line2="entdecken" onPress={() => router.push('/results')} />
+          <ActionCard icon={<ChefHatCardIcon />} title={lang === 'de' ? 'Ähnliches kochen' : 'Cook something similar'} line1={lang === 'de' ? 'Neue Ideen' : 'Discover new'} line2={lang === 'de' ? 'entdecken' : 'ideas'} onPress={() => router.push('/results')} />
           <ActionCard
             icon={<BasketCardIcon />}
             title={currentEntry.pantryAdjusted ? 'Vorrat angepasst' : 'Vorrat anpassen'}
@@ -224,8 +221,8 @@ export default function FinishedScreen() {
             line2={currentEntry.pantryAdjusted ? 'bereits gespeichert' : 'jetzt abziehen'}
             onPress={() => currentEntry.pantryAdjusted ? router.push('/pantry') : setAskAdjust(true)}
           />
-          <ActionCard icon={<SaveCardIcon active={savedNow} />} title="Rezept speichern" line1="Für später" line2="behalten" onPress={() => void toggleSaved(recipe.id)} />
-          <ActionCard icon={<ShareIcon size={34} />} title="Teilen" line1="Mit Freunden" line2="teilen" onPress={() => void shareRecipe()} />
+          <ActionCard icon={<SaveCardIcon active={savedNow} />} title={lang === 'de' ? 'Rezept speichern' : 'Save recipe'} line1={lang === 'de' ? 'Für später' : 'Keep it'} line2={lang === 'de' ? 'behalten' : 'for later'} onPress={() => void toggleSaved(recipe.id)} />
+          <ActionCard icon={<ShareIcon size={34} />} title={lang === 'de' ? 'Teilen' : 'Share'} line1={lang === 'de' ? 'Mit Freunden' : 'Send to'} line2={lang === 'de' ? 'teilen' : 'friends'} onPress={() => void shareRecipe()} />
         </View>
       </View>
 
@@ -233,29 +230,29 @@ export default function FinishedScreen() {
         <View style={styles.feedbackIntro}>
           <TinyPotato size={60} />
           <View style={styles.feedbackTextWrap}>
-            <Text style={styles.feedbackTitle}>Hat es geschmeckt?</Text>
-            <Text style={styles.feedbackBody}>Dein Feedback hilft, FütterMich besser zu machen.</Text>
+            <Text style={styles.feedbackTitle}>{lang === 'de' ? 'Hat es geschmeckt?' : 'How was it?'}</Text>
+            <Text style={styles.feedbackBody}>{lang === 'de' ? 'Dein Feedback hilft, FütterMich besser zu machen.' : 'Your feedback helps FütterMich improve.'}</Text>
           </View>
         </View>
         <View style={styles.feedbackOptions}>
-          <MoodButton mood="awful" label="Schrecklich" active={selectedMood === 'awful'} onPress={() => saveFeedback(1, 'awful')} />
-          <MoodButton mood="meh" label="Naja" active={selectedMood === 'meh'} onPress={() => saveFeedback(2, 'meh')} />
+          <MoodButton mood="awful" label={lang === 'de' ? 'Schrecklich' : 'Awful'} active={selectedMood === 'awful'} onPress={() => saveFeedback(1, 'awful')} />
+          <MoodButton mood="meh" label={lang === 'de' ? 'Naja' : 'Meh'} active={selectedMood === 'meh'} onPress={() => saveFeedback(2, 'meh')} />
           <MoodButton mood="okay" label="Okay" active={selectedMood === 'okay'} onPress={() => saveFeedback(3, 'okay')} />
-          <MoodButton mood="good" label="Gut" active={selectedMood === 'good'} onPress={() => saveFeedback(4, 'good')} />
-          <MoodButton mood="love" label="Lecker!" active={selectedMood === 'love'} onPress={() => saveFeedback(5, 'love')} />
+          <MoodButton mood="good" label={lang === 'de' ? 'Gut' : 'Good'} active={selectedMood === 'good'} onPress={() => saveFeedback(4, 'good')} />
+          <MoodButton mood="love" label={lang === 'de' ? 'Lecker!' : 'Loved it!'} active={selectedMood === 'love'} onPress={() => saveFeedback(5, 'love')} />
         </View>
         <View style={styles.noteRow}>
-          <TextInput
+          <TextInput inputAccessoryViewID={KEYBOARD_DONE_ACCESSORY_ID}
             value={notes}
             onChangeText={setNotes}
             onBlur={() => void saveNotes()}
-            placeholder="Private Notiz, z. B. nächstes Mal mehr Gewürz"
+            placeholder={lang === 'de' ? 'Private Notiz, z. B. nächstes Mal mehr Gewürz' : 'Private note, e.g. more seasoning next time'}
             placeholderTextColor={color.muted}
             multiline
             style={styles.noteInput}
           />
           <Pressable style={({ pressed }) => [styles.noteSaveButton, pressed && styles.pressed]} onPress={() => void saveNotes()}>
-            <Text style={styles.noteSaveText}>Notiz speichern</Text>
+            <Text style={styles.noteSaveText}>{lang === 'de' ? 'Notiz speichern' : 'Save note'}</Text>
           </Pressable>
         </View>
       </View>
@@ -263,17 +260,15 @@ export default function FinishedScreen() {
       <FutterDialog
         visible={askAdjust}
         onDismiss={() => setAskAdjust(false)}
-        title="Vorrat anpassen?"
-        body={deductions.length ? deductions.slice(0, 8).map((item) => deductionLabel(item, ingredientById, lang)).join('\n') : 'Für dieses Rezept sind keine automatisch passenden Mengen im Vorrat hinterlegt.'}
+        title={lang === 'de' ? 'Vorrat anpassen?' : 'Adjust pantry?'}
+        body={deductions.length ? deductions.slice(0, 8).map((item) => deductionLabel(item, ingredientById, lang)).join('\n') : (lang === 'de' ? 'Für dieses Rezept sind keine automatisch passenden Mengen im Vorrat hinterlegt.' : 'No matching pantry quantities are available to deduct automatically for this recipe.')}
         actions={
           <>
-            <FutterButton label="Später" variant="outline" onPress={() => setAskAdjust(false)} />
-            <FutterButton label="Vorrat anpassen" onPress={() => void applyPantryDeductions()} disabled={!deductions.some((item) => item.mode === 'auto' || item.mode === 'remove')} />
+            <FutterButton label={lang === 'de' ? 'Später' : 'Later'} variant="outline" onPress={() => setAskAdjust(false)} />
+            <FutterButton label={lang === 'de' ? 'Vorrat anpassen' : 'Adjust pantry'} onPress={() => void applyPantryDeductions()} disabled={!deductions.some((item) => item.mode === 'auto' || item.mode === 'remove')} />
           </>
         }
       />
-
-      <AppBottomNav active="home" />
     </AppBackground>
   );
 }

@@ -8,27 +8,22 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { KEYBOARD_DONE_ACCESSORY_ID } from '@/components/KeyboardDoneAccessory';
 import { router } from 'expo-router';
 import { AppBackground } from '@/components/AppBackground';
+import { AppBottomNav } from '@/components/AppBottomNav';
 import { Wordmark } from '@/illustrations/Wordmark';
 import {
-  BasketIcon,
   CameraIcon,
-  ChefHatIcon,
-  DownloadIcon,
   GearIcon,
-  HomeIcon,
   KitchenHero,
-  MicIcon,
-  LeafIcon, MoreIcon,
-  PencilIcon,
   ScanIcon,
   WorriedCarrotCard,
 } from '@/illustrations/HomeArt';
 import { useAppState } from '@/state/AppState';
 import { stringsFor } from '@/i18n';
 import { expiryInfo } from '@/domain/expiry/expiry';
-import { color, radius, space, touch, type } from '@/design/tokens';
+import { color, space, touch, type } from '@/design/tokens';
 
 const handFont = Platform.select({
   web: '"Trebuchet MS", "Comic Sans MS", sans-serif',
@@ -46,7 +41,7 @@ export default function HomeScreen() {
     ? pantry
         .map((batch) => ({
           batch,
-          info: expiryInfo(batch, ingredientById.get(batch.ingredientId), today),
+          info: expiryInfo(batch, batch.customIngredient ?? ingredientById.get(batch.ingredientId), today),
         }))
         .filter((entry) => entry.info.urgency > 0.5 && entry.info.status !== 'pastUseBy')
         .sort((a, b) => b.info.urgency - a.info.urgency)
@@ -68,16 +63,12 @@ export default function HomeScreen() {
     router.push({ pathname: '/results', params: { q: query.trim() } });
   };
 
-  const showUnavailable = () => {
-    Alert.alert(s.featureNotReadyTitle, s.featureNotReadyBody);
-  };
-
   const heroLines = lang === 'de'
     ? { line1: 'Was hast', line2: 'du zuhause?' }
     : { line1: 'What do you', line2: 'have at home?' };
 
   return (
-    <AppBackground preserveLayout>
+    <AppBackground preserveLayout bottomNav={<AppBottomNav active="home" />}>
       <View style={styles.page}>
         <View style={styles.headerRow}>
           <View style={styles.headerSide} />
@@ -99,7 +90,7 @@ export default function HomeScreen() {
         </View>
 
         <View style={styles.searchBox}>
-          <TextInput
+          <TextInput inputAccessoryViewID={KEYBOARD_DONE_ACCESSORY_ID}
             ref={inputRef}
             value={text}
             onChangeText={setText}
@@ -110,23 +101,9 @@ export default function HomeScreen() {
             returnKeyType="search"
             onSubmitEditing={() => findIdeas()}
           />
-          <Pressable
-            onPress={showUnavailable}
-            accessibilityRole="button"
-            accessibilityLabel="Spracheingabe"
-            style={({ pressed }) => [styles.micButton, pressed && styles.pressed]}
-          >
-            <MicIcon size={27} />
-          </Pressable>
         </View>
 
         <View style={styles.actionGrid}>
-          <ActionCard
-            icon={<PencilIcon size={49} />}
-            title={s.actionType}
-            subtitle={s.actionTypeHint}
-            onPress={() => inputRef.current?.focus()}
-          />
           <ActionCard
             icon={<ScanIcon size={50} />}
             title={s.actionScan}
@@ -137,7 +114,7 @@ export default function HomeScreen() {
             icon={<CameraIcon size={50} />}
             title={s.actionPhoto}
             subtitle={s.actionPhotoHint}
-            onPress={showUnavailable}
+            onPress={() => router.push('/pantry/photo-scan')}
           />
         </View>
 
@@ -145,29 +122,29 @@ export default function HomeScreen() {
           <View style={styles.resumeCard}>
             <View style={styles.resumeBadge}><Text style={styles.resumeBadgeText}>▶</Text></View>
             <View style={styles.resumeCopy}>
-              <Text style={styles.resumeEyebrow}>Kochen läuft noch</Text>
+              <Text style={styles.resumeEyebrow}>{lang === 'de' ? 'Kochen läuft noch' : 'Cooking in progress'}</Text>
               <Text style={styles.resumeTitle} numberOfLines={2}>{activeCookingRecipe.title[lang]}</Text>
-              <Text style={styles.resumeMeta}>Schritt {activeCookingSession.currentStepIndex + 1} von {activeCookingRecipe.steps.length}</Text>
+              <Text style={styles.resumeMeta}>{lang === 'de' ? 'Schritt' : 'Step'} {activeCookingSession.currentStepIndex + 1} {lang === 'de' ? 'von' : 'of'} {activeCookingRecipe.steps.length}</Text>
             </View>
             <View style={styles.resumeActions}>
               <Pressable
                 onPress={() => router.push({ pathname: '/cook/[id]', params: { id: activeCookingRecipe.id } })}
                 style={({ pressed }) => [styles.resumeButton, pressed && styles.darkButtonPressed]}
               >
-                <Text style={styles.resumeButtonText}>Weiterkochen</Text>
+                <Text style={styles.resumeButtonText}>{lang === 'de' ? 'Weiterkochen' : 'Continue'}</Text>
               </Pressable>
               <Pressable
                 onPress={() => Alert.alert(
-                  'Kochvorgang beenden?',
-                  'Der gespeicherte Schritt und Timer werden entfernt.',
+                  lang === 'de' ? 'Kochvorgang beenden?' : 'End cooking?',
+                  lang === 'de' ? 'Der gespeicherte Schritt und Timer werden entfernt.' : 'The saved step and timer will be removed.',
                   [
-                    { text: 'Abbrechen', style: 'cancel' },
-                    { text: 'Beenden', style: 'destructive', onPress: () => void removeCookingSession(activeCookingSession.id) },
+                    { text: lang === 'de' ? 'Abbrechen' : 'Cancel', style: 'cancel' },
+                    { text: lang === 'de' ? 'Beenden' : 'End', style: 'destructive', onPress: () => void removeCookingSession(activeCookingSession.id) },
                   ],
                 )}
                 style={({ pressed }) => [styles.resumeDiscard, pressed && styles.pressed]}
               >
-                <Text style={styles.resumeDiscardText}>Beenden</Text>
+                <Text style={styles.resumeDiscardText}>{lang === 'de' ? 'Beenden' : 'End'}</Text>
               </Pressable>
             </View>
           </View>
@@ -204,14 +181,6 @@ export default function HomeScreen() {
             <WorriedCarrotCard days={null} />
           </View>
         )}
-
-        <View style={styles.bottomNav}>
-          <BottomItem active icon={<HomeIcon />} label={s.navStart} onPress={() => undefined} />
-          <BottomItem icon={<BasketIcon />} label={s.navPantry} onPress={() => router.push('/pantry')} />
-          <BottomItem icon={<ChefHatIcon />} label={s.navSaved} onPress={() => router.push('/saved')} />
-          <BottomItem icon={<LeafIcon />} label="Tipps" onPress={() => router.push('/tips')} />
-          <BottomItem icon={<DownloadIcon />} label={s.navDownloads} onPress={() => router.push('/packs')} />
-        </View>
       </View>
     </AppBackground>
   );
@@ -238,31 +207,6 @@ function ActionCard({
       <View style={styles.actionIcon}>{icon}</View>
       <Text style={styles.actionTitle}>{title}</Text>
       <Text style={styles.actionSubtitle}>{subtitle}</Text>
-    </Pressable>
-  );
-}
-
-function BottomItem({
-  icon,
-  label,
-  active,
-  onPress,
-}: {
-  icon: ReactNode;
-  label: string;
-  active?: boolean;
-  onPress: () => void;
-}) {
-  return (
-    <Pressable
-      onPress={onPress}
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      style={({ pressed }) => [styles.bottomItem, pressed && styles.pressed]}
-    >
-      {icon}
-      <Text style={[styles.bottomLabel, active && styles.bottomLabelActive]}>{label}</Text>
-      {active ? <View style={styles.activeLine} /> : null}
     </Pressable>
   );
 }
@@ -319,12 +263,6 @@ const styles = StyleSheet.create({
     ...type.bodyBig,
     fontFamily: handFont,
     color: color.ink,
-  },
-  micButton: {
-    width: 58,
-    minHeight: 64,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
   actionGrid: {
     flexDirection: 'row',
@@ -445,40 +383,6 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: '700',
     fontFamily: handFont,
-  },
-  bottomNav: {
-    minHeight: 104,
-    marginTop: space.lg,
-    borderWidth: 2.2,
-    borderColor: color.ink,
-    borderRadius: radius.lg,
-    backgroundColor: color.surface,
-    flexDirection: 'row',
-    alignItems: 'stretch',
-    paddingTop: 14,
-    paddingHorizontal: 4,
-  },
-  bottomItem: {
-    flex: 1,
-    minWidth: 0,
-    alignItems: 'center',
-    justifyContent: 'flex-start',
-    gap: 5,
-  },
-  bottomLabel: {
-    color: color.ink,
-    fontSize: 12,
-    lineHeight: 16,
-    fontFamily: handFont,
-    textAlign: 'center',
-  },
-  bottomLabelActive: { fontWeight: '800' },
-  activeLine: {
-    width: 48,
-    height: 3,
-    borderRadius: 3,
-    backgroundColor: color.ink,
-    marginTop: 3,
   },
   pressed: { opacity: 0.72 },
 });

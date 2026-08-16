@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { KEYBOARD_DONE_ACCESSORY_ID } from '@/components/KeyboardDoneAccessory';
 import { router, useLocalSearchParams } from 'expo-router';
 import { AppBackground } from '@/components/AppBackground';
 import { AppBottomNav } from '@/components/AppBottomNav';
@@ -160,7 +161,7 @@ export default function BarcodeReviewScreen() {
 
   if (lookup.status === 'invalid') {
     return (
-      <AppBackground>
+      <AppBackground bottomNav={<AppBottomNav active="pantry" />}>
         <View style={styles.topBar}>
           <Pressable style={({ pressed }) => [styles.backButton, pressed && styles.pressed]} onPress={() => router.back()}><ArrowBack size={25} /></Pressable>
         </View>
@@ -176,7 +177,7 @@ export default function BarcodeReviewScreen() {
   const sourceLabel = lookup.status === 'user' ? 'Eigene lokale Zuordnung' : lookup.status === 'pack' ? 'Offline-Paket erkannt' : 'Noch nicht im Katalog';
 
   return (
-    <AppBackground>
+    <AppBackground bottomNav={<AppBottomNav active="pantry" />}>
       <View style={styles.topBar}>
         <Pressable style={({ pressed }) => [styles.backButton, pressed && styles.pressed]} onPress={() => router.back()}>
           <ArrowBack size={25} />
@@ -199,10 +200,10 @@ export default function BarcodeReviewScreen() {
 
       <View style={styles.formCard}>
         <Field label="Produktname">
-          <TextInput value={productName} onChangeText={setProductName} placeholder="z. B. Vollmilch" placeholderTextColor={color.muted} style={styles.input} />
+          <TextInput inputAccessoryViewID={KEYBOARD_DONE_ACCESSORY_ID} value={productName} onChangeText={setProductName} placeholder="z. B. Vollmilch" placeholderTextColor={color.muted} style={styles.input} />
         </Field>
         <Field label="Marke (optional)">
-          <TextInput value={brand} onChangeText={setBrand} placeholder="Marke" placeholderTextColor={color.muted} style={styles.input} />
+          <TextInput inputAccessoryViewID={KEYBOARD_DONE_ACCESSORY_ID} value={brand} onChangeText={setBrand} placeholder="Marke" placeholderTextColor={color.muted} style={styles.input} />
         </Field>
 
         <View style={styles.ingredientHeader}>
@@ -227,7 +228,7 @@ export default function BarcodeReviewScreen() {
 
         {showPicker ? (
           <View style={styles.pickerBox}>
-            <TextInput value={ingredientQuery} onChangeText={setIngredientQuery} placeholder="Zutat suchen …" placeholderTextColor={color.muted} style={styles.searchInput} />
+            <TextInput inputAccessoryViewID={KEYBOARD_DONE_ACCESSORY_ID} value={ingredientQuery} onChangeText={setIngredientQuery} placeholder="Zutat suchen …" placeholderTextColor={color.muted} style={styles.searchInput} />
             <View style={styles.ingredientGrid}>
               {filteredIngredients.map((ingredient) => (
                 <Pressable
@@ -251,12 +252,12 @@ export default function BarcodeReviewScreen() {
         <View style={styles.twoCols}>
           <View style={styles.col}>
             <Field label="Menge">
-              <TextInput value={quantity} onChangeText={setQuantity} keyboardType="decimal-pad" placeholder="z. B. 500" placeholderTextColor={color.muted} style={styles.input} />
+              <TextInput inputAccessoryViewID={KEYBOARD_DONE_ACCESSORY_ID} value={quantity} onChangeText={setQuantity} keyboardType="decimal-pad" placeholder="z. B. 500" placeholderTextColor={color.muted} style={styles.input} />
             </Field>
           </View>
           <View style={styles.col}>
             <Field label="Einheit">
-              <TextInput value={unit} onChangeText={setUnit} placeholder="g, ml, Stück …" placeholderTextColor={color.muted} style={styles.input} />
+              <TextInput inputAccessoryViewID={KEYBOARD_DONE_ACCESSORY_ID} value={unit} onChangeText={setUnit} placeholder="g, ml, Stück …" placeholderTextColor={color.muted} style={styles.input} />
             </Field>
           </View>
         </View>
@@ -297,8 +298,6 @@ export default function BarcodeReviewScreen() {
         <Text style={styles.scanAgainText}>Anderen Barcode scannen</Text>
         <Chevron size={18} />
       </Pressable>
-
-      <AppBottomNav active="pantry" />
     </AppBackground>
   );
 }

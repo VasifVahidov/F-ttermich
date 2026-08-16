@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { KEYBOARD_DONE_ACCESSORY_ID } from '@/components/KeyboardDoneAccessory';
 import { router } from 'expo-router';
 import { AppBackground } from '@/components/AppBackground';
 import { AppBottomNav } from '@/components/AppBottomNav';
@@ -70,7 +71,7 @@ export default function PantryManualScreen() {
   const selectedIngredient = draft ? ingredientById.get(draft.ingredientId) : undefined;
 
   return (
-    <AppBackground>
+    <AppBackground bottomNav={<AppBottomNav active="pantry" />}>
       <View style={styles.topBar}>
         <Pressable style={({ pressed }) => [styles.backButton, pressed && styles.pressed]} onPress={() => router.back()}>
           <ArrowBack size={25} />
@@ -85,7 +86,7 @@ export default function PantryManualScreen() {
         <>
           <View style={styles.searchBox}>
             <Search size={22} />
-            <TextInput
+            <TextInput inputAccessoryViewID={KEYBOARD_DONE_ACCESSORY_ID}
               value={query}
               onChangeText={setQuery}
               placeholder="Zutat suchen"
@@ -135,8 +136,6 @@ export default function PantryManualScreen() {
           </View>
         </>
       ) : null}
-
-      <AppBottomNav active="pantry" />
     </AppBackground>
   );
 }

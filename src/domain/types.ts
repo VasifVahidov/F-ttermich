@@ -47,6 +47,8 @@ export type BatchSource = 'typed' | 'manual' | 'scanned' | 'photographed' | 'est
 export interface PantryBatch {
   id: string;
   ingredientId: string;
+  /** Snapshot for ingredients learned locally by the on-device model and not present in content packs. */
+  customIngredient?: Ingredient;
   quantity?: number;
   unit?: string;
   purchaseDate?: string; // ISO date
@@ -324,6 +326,8 @@ export type PantryIntakeSource = 'typed' | 'selected' | 'manual' | 'scanned' | '
 /** One canonical pantry item resolved from a free-form intake message. */
 export interface PantryIntakeItem {
   ingredientId: string;
+  /** Present when local AI recognized a real ingredient outside the packaged catalog. */
+  customIngredient?: Ingredient;
   raw: string;
   quantity?: number;
   unit?: string;

@@ -24,7 +24,7 @@ export default function ExpiryScreen() {
     const soon: typeof rows = [];
     const unclear: typeof rows = [];
     const rows = pantry
-      .map((b) => ({ batch: b, info: expiryInfo(b, ingredientById.get(b.ingredientId), todayIso) }))
+      .map((b) => ({ batch: b, info: expiryInfo(b, b.customIngredient ?? ingredientById.get(b.ingredientId), todayIso) }))
       .filter((r) => r.info.status !== 'ok' && r.info.status !== 'unknown');
     for (const r of rows) {
       if (r.info.status === 'today' || r.info.status === 'pastUseBy') today.push(r);
@@ -72,7 +72,7 @@ export default function ExpiryScreen() {
           onPress={() => {
             const names = pantry
               .filter((b) => groups.today.some((r) => r.batch.id === b.id) || groups.soon.some((r) => r.batch.id === b.id))
-              .map((b) => ingredientById.get(b.ingredientId)?.names[lang]?.one)
+              .map((b) => (b.customIngredient ?? ingredientById.get(b.ingredientId))?.names[lang]?.one)
               .filter(Boolean) as string[];
             router.push({ pathname: '/results', params: { q: names.join(', ') } });
           }}
@@ -100,7 +100,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 function renderRow(batch: any, info: any, ingredientById: any, lang: any, s: any) {
-  const ing = ingredientById.get(batch.ingredientId);
+  const ing = batch.customIngredient ?? ingredientById.get(batch.ingredientId);
   if (!ing) return null;
   return (
     <IngredientRow

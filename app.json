@@ -8,7 +8,11 @@
     "scheme": "fuettermich",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/expo.icon",
+      "bundleIdentifier": "com.v202.fuettermich",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -20,7 +24,8 @@
       "predictiveBackGestureEnabled": false,
       "permissions": [
         "android.permission.CAMERA"
-      ]
+      ],
+      "package": "com.v202.fuettermich"
     },
     "web": {
       "output": "static",
@@ -39,12 +44,22 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "FütterMich braucht die Kamera, um Barcodes von Lebensmitteln zu scannen.",
+          "cameraPermission": "FütterMich nutzt die Kamera, um Barcodes zu lesen und Lebensmittel für die lokale Pantry-Erkennung zu fotografieren. Fotos werden nicht hochgeladen.",
           "recordAudioAndroid": false,
           "barcodeScannerEnabled": true
         }
       ],
-      "expo-notifications"
+      "expo-notifications",
+      "expo-sqlite",
+      [
+        "llama.rn",
+        {
+          "enableEntitlements": true,
+          "entitlementsProfile": "production",
+          "forceCxx20": true,
+          "enableOpenCL": true
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,
@@ -56,6 +71,13 @@
         "projectId": "7b585065-f285-4b30-a74e-a31c06f0158f"
       }
     },
-    "owner": "v202"
+    "owner": "v202",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/7b585065-f285-4b30-a74e-a31c06f0158f"
+    },
+    "newArchEnabled": true
   }
 }

@@ -91,3 +91,7 @@ All shipped ingredient and recipe content is original and released under this pr
 ## Licence
 
 MIT (code and original content). See `LICENSE`. Third-party runtime dependencies list their own licences via `npm ls --all`; no GPL is in the tree.
+
+## Part 6 — Multi-food camera recognition
+
+See `PART6_MULTI_FOOD_VISION.md`. The old static onion photo demo has been replaced by a camera → local multimodal model → multi-item review → batch-add flow. The camera vision model is downloaded separately from the text model and remains fully on-device.

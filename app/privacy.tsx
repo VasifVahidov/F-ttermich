@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { StyleSheet, Text, TextInput, View } from 'react-native';
+import { KEYBOARD_DONE_ACCESSORY_ID } from '@/components/KeyboardDoneAccessory';
 import * as Clipboard from '@/hooks/clipboard';
 import { AppBackground } from '@/components/AppBackground';
 import { ScreenHeader } from '@/components/ScreenHeader';
@@ -65,7 +66,7 @@ export default function PrivacyScreen() {
       <FutterCard padding="md" style={styles.card}>
         <Text style={styles.h}>{s.importTitle}</Text>
         <Text style={type.body}>{s.importBody}</Text>
-        <TextInput
+        <TextInput inputAccessoryViewID={KEYBOARD_DONE_ACCESSORY_ID}
           value={importText}
           onChangeText={setImportText}
           multiline

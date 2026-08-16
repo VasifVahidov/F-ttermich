@@ -3,6 +3,8 @@ import { Platform, Pressable, StyleSheet, Text, View, useWindowDimensions } from
 import { router } from 'expo-router';
 import { BasketIcon, ChefHatIcon, DownloadIcon, HomeIcon, LeafIcon } from '@/illustrations/HomeArt';
 import { color } from '@/design/tokens';
+import { useAppState } from '@/state/AppState';
+import { stringsFor } from '@/i18n';
 
 const handFont = Platform.select({
   web: '"Trebuchet MS", "Comic Sans MS", sans-serif',
@@ -13,14 +15,16 @@ type ActiveKey = 'home' | 'pantry' | 'saved' | 'tips' | 'downloads';
 
 export function AppBottomNav({ active }: { active: ActiveKey }) {
   const { width } = useWindowDimensions();
+  const { lang } = useAppState();
+  const s = stringsFor(lang);
   const phone = width < 600;
   const iconSize = phone ? 24 : 28;
   const items: Array<{ key: ActiveKey; label: string; icon: ReactNode; onPress: () => void }> = [
-    { key: 'home', label: 'Start', icon: <HomeIcon size={iconSize} />, onPress: () => router.replace('/') },
-    { key: 'pantry', label: 'Vorrat', icon: <BasketIcon size={iconSize} />, onPress: () => router.push('/pantry') },
-    { key: 'saved', label: 'Gespeichert', icon: <ChefHatIcon size={iconSize} />, onPress: () => router.push('/saved') },
-    { key: 'tips', label: 'Tipps', icon: <LeafIcon size={iconSize} />, onPress: () => router.push('/tips') },
-    { key: 'downloads', label: 'Downloads', icon: <DownloadIcon size={iconSize} />, onPress: () => router.push('/packs') },
+    { key: 'home', label: s.navStart, icon: <HomeIcon size={iconSize} />, onPress: () => router.replace('/') },
+    { key: 'pantry', label: s.navPantry, icon: <BasketIcon size={iconSize} />, onPress: () => router.push('/pantry') },
+    { key: 'saved', label: s.navSaved, icon: <ChefHatIcon size={iconSize} />, onPress: () => router.push('/saved') },
+    { key: 'tips', label: s.navTips, icon: <LeafIcon size={iconSize} />, onPress: () => router.push('/tips') },
+    { key: 'downloads', label: s.navDownloads, icon: <DownloadIcon size={iconSize} />, onPress: () => router.push('/packs') },
   ];
 
   return (
@@ -47,22 +51,21 @@ export function AppBottomNav({ active }: { active: ActiveKey }) {
 
 const styles = StyleSheet.create({
   nav: {
-    marginTop: 20,
-    minHeight: 82,
+    minHeight: 76,
     borderWidth: 1.8,
     borderColor: color.ink,
     borderRadius: 20,
     backgroundColor: color.surface,
     paddingHorizontal: 8,
-    paddingVertical: 10,
+    paddingVertical: 8,
     flexDirection: 'row',
     alignItems: 'stretch',
   },
   navPhone: {
-    minHeight: 70,
+    minHeight: 66,
     borderRadius: 18,
     paddingHorizontal: 2,
-    paddingVertical: 8,
+    paddingVertical: 7,
   },
   item: {
     flex: 1,
@@ -72,7 +75,7 @@ const styles = StyleSheet.create({
     gap: 3,
   },
   itemPhone: { gap: 2 },
-  icon: { height: 30, justifyContent: 'center' },
+  icon: { height: 28, justifyContent: 'center' },
   label: {
     color: color.ink,
     fontSize: 13,

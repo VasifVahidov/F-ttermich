@@ -246,14 +246,14 @@ export default function CookMode() {
 
   if (!recipe || !step || !session) {
     return (
-      <AppBackground>
-        <Text style={type.h2}>{ready ? '—' : 'Lade Kochmodus …'}</Text>
+      <AppBackground bottomNav={<AppBottomNav active="home" />}>
+        <Text style={type.h2}>{ready ? '—' : (lang === 'de' ? 'Kochmodus wird geladen …' : 'Loading cooking mode …')}</Text>
       </AppBackground>
     );
   }
 
   return (
-    <AppBackground>
+    <AppBackground bottomNav={<AppBottomNav active="home" />}>
       <View style={styles.topBar}>
         <Pressable
           onPress={() => (router.canGoBack() ? router.back() : router.replace(`/recipe/${recipe.id}`))}
@@ -262,34 +262,22 @@ export default function CookMode() {
         >
           <ArrowBack size={24} stroke={color.onCharcoal} />
         </Pressable>
-        <View style={styles.topRightButtons}>
-          <Pressable style={({ pressed }) => [styles.lightSquare, pressed && styles.pressed]} onPress={() => void toggleSaved(recipe.id)}>
-            <BookmarkIcon size={24} />
-          </Pressable>
-          <Pressable style={({ pressed }) => [styles.lightSquare, pressed && styles.pressed]} onPress={() => router.push({ pathname: '/recipe/[id]', params: { id: recipe.id } })}>
-            <MoreIcon size={22} />
-          </Pressable>
-        </View>
+        <Pressable style={({ pressed }) => [styles.lightSquare, pressed && styles.pressed]} onPress={() => void toggleSaved(recipe.id)}>
+          <BookmarkIcon size={24} />
+        </Pressable>
       </View>
 
-      <View style={[styles.heroRow, !wide && styles.heroRowStack]}>
-        <View style={styles.heroCopy}>
-          <Text style={styles.heroTitle}>Kochen läuft!</Text>
-          <Text style={styles.heroRecipe}>{recipe.title[lang]}</Text>
-          <Text style={styles.heroStepCount}>Schritt {i + 1} von {recipe.steps.length}</Text>
-          <ProgressPills current={i + 1} total={recipe.steps.length} width={wide ? 360 : Math.max(220, Math.min(320, width - 48))} />
-          {!mobile ? <View style={styles.tipWrap}><TipBubble /></View> : null}
-        </View>
-        <View style={styles.heroArtWrap}>
-          <CookHeroScene width={mobile ? 235 : wide ? 390 : Math.max(260, Math.min(340, width - 32))} />
-        </View>
+      <View style={styles.cookHeader}>
+        <Text style={styles.heroRecipe}>{recipe.title[lang]}</Text>
+        <Text style={styles.heroStepCount}>{lang === 'de' ? `Schritt ${i + 1} von ${recipe.steps.length}` : `Step ${i + 1} of ${recipe.steps.length}`}</Text>
+        <ProgressPills current={i + 1} total={recipe.steps.length} width={Math.max(220, Math.min(360, width - 48))} />
       </View>
 
       <View style={[styles.timerCard, !wide && styles.timerCardStack]}>
         <View style={styles.timeCol}>
-          <Text style={styles.smallLabel}>Gesamtzeit</Text>
+          <Text style={styles.smallLabel}>{lang === 'de' ? 'Restzeit' : 'Time left'}</Text>
           <Text style={styles.bigTimer}>{formatTime(remainingTotal)}</Text>
-          <Text style={styles.smallSub}>verbleibend</Text>
+          <Text style={styles.smallSub}>{lang === 'de' ? 'für das Rezept' : 'for the recipe'}</Text>
           {stepDuration > 0 ? (
             <Pressable style={({ pressed }) => [styles.pauseBtn, pressed && styles.pressed]} onPress={running ? pauseTimer : startOrResume}>
               <Text style={styles.pauseIcon}>{running ? '❚❚' : '▶'}</Text>
@@ -301,7 +289,7 @@ export default function CookMode() {
         {!wide ? null : <View style={styles.timerDivider} />}
 
         <View style={styles.currentStepCol}>
-          <Text style={styles.smallLabel}>Aktueller Schritt</Text>
+          <Text style={styles.smallLabel}>{lang === 'de' ? 'Jetzt' : 'Now'}</Text>
           <Text style={styles.currentStepTitle}>{step.title[lang]}</Text>
           <Text style={styles.currentStepText} numberOfLines={3}>{step.text[lang]}</Text>
         </View>
@@ -311,40 +299,18 @@ export default function CookMode() {
             size={mobile ? 112 : wide ? 148 : 132}
             progress={currentProgress}
             main={formatTime(currentStepRemaining)}
-            sub="in diesem Schritt"
+            sub={lang === 'de' ? 'dieser Schritt' : 'this step'}
           />
         </View>
       </View>
 
-      <View style={styles.ingredientsCard}>
-        <Text style={styles.sectionTitle}>Verwendete Zutaten</Text>
-        <View style={styles.ingredientsRow}>
-          {visibleIngredients.map((ri) => {
-            const ing = ingredientById.get(ri.ingredientId);
-            const label = ing?.names[lang]?.one ?? ri.ingredientId;
-            const kind = ingredientKind(ri.ingredientId);
-            const ok = availableSet.has(ri.ingredientId);
-            return (
-              <View key={ri.ingredientId} style={styles.ingredientItem}>
-                <IngredientDoodle kind={kind} size={mobile ? 46 : 58} />
-                {ok ? <View style={styles.ingredientCheck}><Check size={14} stroke={color.onCharcoal} /></View> : <View style={styles.ingredientMissing}><Text style={styles.ingredientMissingText}>!</Text></View>}
-                <Text style={styles.ingredientLabel}>{label}</Text>
-              </View>
-            );
-          })}
-          <View style={styles.ingredientItem}>
-            <MoreTileIcon size={mobile ? 46 : 58} />
-            <Text style={styles.ingredientLabel}>{'Fehlt dir\netwas?'}</Text>
-          </View>
-        </View>
-      </View>
 
       <View style={[styles.stepsCard, !wide && styles.stepsCardStack]}>
         <View style={styles.stepsMainCol}>
           <View style={styles.stepsHeaderRow}>
-            <Text style={styles.sectionTitle}>Schritte</Text>
+            <Text style={styles.sectionTitle}>{lang === 'de' ? 'Schritte' : 'Steps'}</Text>
             <View style={styles.scalePill}>
-              <Text style={styles.scalePillText}>Herdskala: {settings.stoveScale}</Text>
+              <Text style={styles.scalePillText}>{lang === 'de' ? 'Herdskala' : 'Stove scale'}: {settings.stoveScale}</Text>
               <Chevron size={14} stroke={color.ink} />
             </View>
           </View>
@@ -363,13 +329,13 @@ export default function CookMode() {
                     <Check size={18} stroke={color.ink} />
                   ) : isCurrent ? (
                     <>
-                      <Text style={styles.stepMeta}>{currentStepRemaining > 0 ? `noch ${formatTime(currentStepRemaining)}` : 'jetzt'}</Text>
+                      <Text style={styles.stepMeta}>{currentStepRemaining > 0 ? (lang === 'de' ? `noch ${formatTime(currentStepRemaining)}` : `${formatTime(currentStepRemaining)} left`) : (lang === 'de' ? 'jetzt' : 'now')}</Text>
                       <PotPanIcon kind="pan" size={18} />
                     </>
                   ) : idx === i + 1 ? (
-                    <Text style={styles.stepMeta}>als Nächstes</Text>
+                    <Text style={styles.stepMeta}>{lang === 'de' ? 'als Nächstes' : 'next'}</Text>
                   ) : (
-                    <Text style={styles.stepMeta}>danach</Text>
+                    <Text style={styles.stepMeta}>{lang === 'de' ? 'danach' : 'later'}</Text>
                   )}
                 </View>
               );
@@ -381,45 +347,19 @@ export default function CookMode() {
         </View>
       </View>
 
-      <View style={[styles.extraCard, !wide && styles.extraCardStack, mobile && styles.extraCardMobile]}>
-        <View style={styles.extraCol}>
-          {!mobile ? <MusicPotato width={100} /> : null}
-          <View style={styles.extraTextWrap}>
-            <Text style={styles.extraTitle}>Keine Lust zu warten?</Text>
-            <Text style={styles.extraBody}>Hier ein passender Soundtrack für deine Küche.</Text>
-            <View style={styles.awakeStatus}>
-              <Text style={styles.awakeStatusText}>✓ Bildschirm bleibt wach</Text>
-            </View>
-          </View>
-        </View>
-        {!wide ? null : <View style={styles.extraDivider} />}
-        <View style={styles.extraCol}>
-          {!mobile ? <CuteFridge width={90} /> : null}
-          <View style={styles.extraTextWrap}>
-            <Text style={styles.extraTitle}>Schau in den Kühlschrank!</Text>
-            <Text style={styles.extraBody}>Vielleicht passt noch etwas rein.</Text>
-            <Pressable style={({ pressed }) => [styles.outlineBtn, pressed && styles.pressed]} onPress={() => router.push('/pantry')}>
-              <Text style={styles.outlineBtnText}>Vorrat prüfen</Text>
-            </Pressable>
-          </View>
-        </View>
-      </View>
-
-      <AppBottomNav active="home" />
-
       <View style={[styles.stepFooterCard, mobile && styles.stepFooterCardMobile]}>
         <Pressable style={({ pressed }) => [styles.footerOutlineBtn, pressed && styles.pressed]} onPress={back}>
           <ArrowBack size={18} stroke={color.ink} />
-          <Text style={styles.footerBtnText}>Zurück</Text>
+          <Text style={styles.footerBtnText}>{lang === 'de' ? 'Zurück' : 'Back'}</Text>
         </Pressable>
         <View style={styles.footerMiddle}>
-          <Text style={styles.footerMiddleText}>Schritt {i + 1} von {recipe.steps.length}</Text>
+          <Text style={styles.footerMiddleText}>{lang === 'de' ? `Schritt ${i + 1} von ${recipe.steps.length}` : `Step ${i + 1} of ${recipe.steps.length}`}</Text>
           <View style={styles.footerProgressTrack}>
             <View style={[styles.footerProgressFill, { width: `${((i + 1) / recipe.steps.length) * 100}%` }]} />
           </View>
         </View>
         <Pressable style={({ pressed }) => [styles.footerOutlineBtn, pressed && styles.pressed]} onPress={() => void next()}>
-          <Text style={styles.footerBtnText}>{i === recipe.steps.length - 1 ? 'Fertig' : 'Weiter'}</Text>
+          <Text style={styles.footerBtnText}>{i === recipe.steps.length - 1 ? (lang === 'de' ? 'Fertig' : 'Finish') : (lang === 'de' ? 'Weiter' : 'Next')}</Text>
           <Chevron size={18} stroke={color.ink} />
         </Pressable>
       </View>
@@ -448,6 +388,7 @@ function formatTime(sec: number): string {
 
 const styles = StyleSheet.create({
   topBar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 },
+  cookHeader: { alignItems: 'flex-start', gap: 4, marginBottom: 14 },
 
   bottomNavMobile: { paddingHorizontal: 2 },
   stepFooterCardMobile: { flexWrap: 'wrap', justifyContent: 'center' },

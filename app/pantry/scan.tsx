@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
 import { Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { KEYBOARD_DONE_ACCESSORY_ID } from '@/components/KeyboardDoneAccessory';
 import { CameraView, type BarcodeScanningResult, useCameraPermissions } from 'expo-camera';
 import { router, useFocusEffect } from 'expo-router';
 import { AppBackground } from '@/components/AppBackground';
@@ -47,7 +48,7 @@ export default function BarcodeScannerScreen() {
   }, [openReview, scanned]);
 
   return (
-    <AppBackground>
+    <AppBackground bottomNav={<AppBottomNav active="pantry" />}>
       <View style={styles.topBar}>
         <Pressable style={({ pressed }) => [styles.backButton, pressed && styles.pressed]} onPress={() => router.back()}>
           <ArrowBack size={25} />
@@ -109,7 +110,7 @@ export default function BarcodeScannerScreen() {
         <Text style={styles.manualTitle}>Code manuell eingeben</Text>
         <Text style={styles.manualText}>Praktisch im Web, bei beschädigten Etiketten oder zum Testen des Demo-Pakets.</Text>
         <View style={styles.manualRow}>
-          <TextInput
+          <TextInput inputAccessoryViewID={KEYBOARD_DONE_ACCESSORY_ID}
             value={manualCode}
             onChangeText={(value) => { setManualCode(value); setError(null); }}
             onSubmitEditing={() => openReview(manualCode)}
@@ -132,8 +133,6 @@ export default function BarcodeScannerScreen() {
         <Text style={styles.infoTitle}>Unbekannter Barcode?</Text>
         <Text style={styles.infoText}>Du kannst ihn einmal einer vorhandenen Zutat zuordnen. Diese Zuordnung bleibt lokal gespeichert und funktioniert danach ohne Internet.</Text>
       </View>
-
-      <AppBottomNav active="pantry" />
     </AppBackground>
   );
 }
